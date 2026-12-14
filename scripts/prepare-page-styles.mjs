@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import { projectEntryName, sourcePageHost, mountEntry, projectMainLoader } from "./project-preview-host.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -64,13 +65,22 @@ export function planPageStyles({ projectRoot, pageCssPath, entryPath = null, ski
   assertDynamicPageHost(projectRoot);
   const mainFile = safe(projectRoot, "main.js");
   const sourceMain = fs.readFileSync(mainFile, "utf8");
-  const mountImport = 'import { mountGeneratedPage } from ' + JSON.stringify(specifier(mainFile, entryFile)) + ';\nmountGeneratedPage();\n';
-  const main = 'import "./styles/index.css";\n' + mountImport;
+  const mountImport = mountEntry(specifier(mainFile, entryFile));
+  const legacyMain = 'import "./styles/index.css";\n' + mountImport;
+  const usesSourceMain = sourceMain.trim() === projectMainLoader.trim();
+  const main = usesSourceMain ? projectMainLoader : legacyMain;
   if (![mountImport.trim(), main.trim()].includes(sourceMain.trim())) throw new Error("main.js contains project edits; migrate it to the standard styles entry explicitly before generation");
-  const htmlFile = safe(projectRoot, "index.html");
+  const sourceEntry = usesSourceMain ? safe(projectRoot, "src/main.js") : null;
+  const sourceMount = sourceEntry ? mountEntry(specifier(sourceEntry, entryFile)) : null;
+  if (sourceEntry && fs.readFileSync(sourceEntry, "utf8").trim() !== sourceMount.trim()) {
+    throw new Error("src/main.js contains project edits; place business logic in a declared page module");
+  }
+  const htmlEntry = projectEntryName(projectRoot);
+  const htmlFile = safe(projectRoot, htmlEntry);
   const originalHtml = fs.readFileSync(htmlFile, "utf8");
   const html = originalHtml.replace(oldInlineReset, "");
-  if (/<style\b|\bstyle\s*=|<link\b(?=[^>]*\brel\s*=\s*["']stylesheet["'])/i.test(html)) throw new Error("index.html must load styles through main.js and styles/index.css; move custom CSS into styles/page-composition.css");
+  const sourceHtml = sourcePageHost(html);
+  if (/<style\b|\bstyle\s*=|<link\b(?=[^>]*\brel\s*=\s*["']stylesheet["'])/i.test(sourceHtml)) throw new Error(htmlEntry + " must load styles through main.js and styles/index.css; move custom CSS into styles/page-composition.css");
 
   const businessComponentStyles = collectBusinessComponentStyles({
     projectRoot,
@@ -98,7 +108,8 @@ export function planPageStyles({ projectRoot, pageCssPath, entryPath = null, ski
     ["styles/index.css", indexCss],
     ["styles/base.css", baseStyles],
     ["main.js", main],
-    ["index.html", html]
+    ...(sourceEntry ? [["src/main.js", sourceMount]] : []),
+    [htmlEntry, html]
   ]);
   const manifest = {
     schemaVersion: 1, kind: "text-to-ui-page-styles",
@@ -109,9 +120,9 @@ export function planPageStyles({ projectRoot, pageCssPath, entryPath = null, ski
     loadOrder: imports,
     dependencies: dependencyHashes,
     businessComponentStyles,
-    files: Object.fromEntries([...files].map(([file, contents]) => [file, { sha256: hash(contents), ownership: "script-managed" }]))
+    files: Object.fromEntries([...files].map(([file, contents]) => [file, { sha256: hash(file === htmlEntry ? sourceHtml : contents), ownership: "script-managed" }]))
   };
-  return { projectRoot, files, manifest, canAdopt: new Set(["main.js", "index.html"]) };
+  return { projectRoot, files, manifest, htmlEntry, canAdopt: new Set(["main.js", "src/main.js", htmlEntry]) };
 }
 
 export function verifyPageStyles(options) {
@@ -140,8 +151,9 @@ export function preparePageStyles(options) {
   for (const [relative, contents] of plan.files) {
     const full = safe(plan.projectRoot, relative);
     if (!fs.existsSync(full)) continue;
-    const actual = hash(fs.readFileSync(full));
-    if (actual === hash(contents) || actual === previous?.files?.[relative]?.sha256) continue;
+    const bytes = fs.readFileSync(full);
+    const actual = hash(relative === plan.htmlEntry ? sourcePageHost(bytes.toString("utf8")) : bytes);
+    if (actual === plan.manifest.files[relative].sha256 || actual === previous?.files?.[relative]?.sha256) continue;
     if (!previous && plan.canAdopt.has(relative)) continue;
     throw new Error("Preserve edited or unowned style file: " + relative);
   }

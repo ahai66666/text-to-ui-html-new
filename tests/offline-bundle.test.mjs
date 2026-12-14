@@ -111,7 +111,7 @@ test('CLI generates all four Patterns without Vite and retains the single-file o
   const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts/page.mjs'),'generate','--project',root],{encoding:'utf8',maxBuffer:20*1024*1024});
   assert.equal(cp.status,0,cp.stderr||cp.stdout);
   const report=JSON.parse(cp.stdout.trim());
-  assert.equal(report.output,'out/'+name+'/index.html');assert.equal(report.distribution,'multi-file');
+  assert.equal(report.output,'index.hotal.html');assert.equal(report.distribution,'project');
   assert(!fs.existsSync(path.join(root,'vite.config.mjs')));
   const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
   assert(!Object.values(pkg.scripts).some(x=>x.includes('vite')));
@@ -119,9 +119,11 @@ test('CLI generates all four Patterns without Vite and retains the single-file o
   assert.match(pageModule.renderGeneratedPage(),/data-tui-pattern=/);
   const html=fs.readFileSync(path.join(root,report.output),'utf8');
   assert.doesNotMatch(html,/type="module"/);
-  new vm.Script(fs.readFileSync(path.join(root,path.dirname(report.output),'runtime/app.js'),'utf8'));
+  new vm.Script(fs.readFileSync(path.join(root,'public/library/runtime/app.js'),'utf8'));
   if(name==='settings'){
-   const source=path.join(root,path.dirname(report.output),'src');
+   const multi=spawnSync(process.execPath,[path.join(ROOT,'scripts/page.mjs'),'export','--project',root,'--format','multi-file'],{encoding:'utf8'});
+   assert.equal(multi.status,0,multi.stderr);
+   const source=path.join(root,'out/settings/src');
    const rebuilt=spawnSync(process.execPath,[path.join(ROOT,'scripts/page.mjs'),'generate','--project',source],{encoding:'utf8',maxBuffer:20*1024*1024});
    assert.equal(rebuilt.status,0,rebuilt.stderr);
    const single=spawnSync(process.execPath,[path.join(ROOT,'scripts/page.mjs'),'export','--project',root,'--format','single-file'],{encoding:'utf8'});

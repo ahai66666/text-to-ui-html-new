@@ -27,7 +27,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "a350885bec4b391dfaa5a68a7e7131227f3a14b748a0ab2cdcd3985d260b479b",
+      "materialsDigest": "d0d8f3d7638ea48acbbe6c6454d74b554bcd8be06d3e11e205d6688aab8faf38",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -105,13 +105,13 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "fb5408b90d77303f100aa2454286ad6aa0f4e7ed2289acac86d29f5ab4d1b4cc"
+          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "efb91f62e2578d8d936c29fab4affa144f01969e2073e542d37a595cf078f50a"
+          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -159,14 +159,14 @@
           "path": "skill-support/references/workflows/fast-preview.md",
           "role": "validation",
           "required": true,
-          "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d"
+          "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
         }
       ]
     },
     "micro-revision": {
       "id": "micro-revision",
       "dynamicMaterials": [],
-      "materialsDigest": "8b5e3b5aec547d610137dab568c6701e3cc6302c741900fe6b874f02abce2391",
+      "materialsDigest": "fda9bd71fd34d05147f5e969a7abefcd7b68949423846e760a7b4e87da632237",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -208,7 +208,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "fb5408b90d77303f100aa2454286ad6aa0f4e7ed2289acac86d29f5ab4d1b4cc"
+          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -251,7 +251,7 @@
     "skill-maintenance": {
       "id": "skill-maintenance",
       "dynamicMaterials": [],
-      "materialsDigest": "3d3090d05e00daf34989a1783383549a20d89437d2136a04e8df925b56e8c992",
+      "materialsDigest": "92cf5c1c8161e8617151807ff94a62936cb32741faa3b6d84b5343c911e4678d",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -299,7 +299,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "fb5408b90d77303f100aa2454286ad6aa0f4e7ed2289acac86d29f5ab4d1b4cc"
+          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -342,7 +342,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "a7ef6afbd0d898442fec9c1b8ab6800603c0c8e166253465120932c006f26897",
+      "materialsDigest": "8674bc55bdf5798a8690789bd2336063f4d6d0ae5f93ca2a6f037f5a04352c77",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -420,13 +420,13 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "fb5408b90d77303f100aa2454286ad6aa0f4e7ed2289acac86d29f5ab4d1b4cc"
+          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "efb91f62e2578d8d936c29fab4affa144f01969e2073e542d37a595cf078f50a"
+          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -474,10 +474,10 @@
           "path": "skill-support/references/workflows/fast-preview.md",
           "role": "validation",
           "required": true,
-          "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d"
+          "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
         }
       ]
     }
   },
-  "indexDigest": "079b80bb4bf87344c6c18bc3d7d846c8ec6f7b733eac893b3c742a79d77e3511"
+  "indexDigest": "60ba587a53f669d9ea88e43b55f6d6455f4f5beac972ee00c78bc4c80c7131d9"
 }

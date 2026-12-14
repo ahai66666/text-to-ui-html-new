@@ -410,10 +410,22 @@ export function resolveIcon(name) {
   if (suffixAlias && iconDefinitions[suffixAlias]) return { ...iconDefinitions[suffixAlias], resolvedAlias: suffixAlias, resolution: "semantic-suffix", requestedAlias };
   return { ...unresolvedIconDefinition, resolvedAlias: null, resolution: "unresolved-fallback", requestedAlias };
 }
+let projectIconAssets = {};
+
+export function setProjectIconAssets(assets) {
+  projectIconAssets = assets;
+}
+
 export function iconMarkup(name, { size = 20, decorative = true, ariaLabel = "", iconStyle = "regular" } = {}) {
   if (!["regular", "solid"].includes(iconStyle)) throw new Error(`Unsupported icon style: ${iconStyle}`);
   if (![16, 20, 24].includes(Number(size))) throw new Error(`Unsupported icon display size: ${size}`);
   const definition = resolveIcon(name);
   const label = decorative ? " aria-hidden=\"true\"" : ` role=\"img\" aria-label=\"${String(ariaLabel).replaceAll("\"", "&quot;")}\"`;
-  return `<svg class=\"tui-icon tui-icon--${iconStyle}\" viewBox=\"${definition.viewBox}\" width=\"${size}\" height=\"${size}\" data-icon-alias=\"${name}\" data-icon-size=\"${size}\" data-display-size-token=\"size/${size}\" data-icon-kind=\"${iconStyle}\" data-icon-source=\"${definition.source}\"${label}>${definition.content}</svg>`;
+  const pair = Object.hasOwn(projectIconAssets, definition.resolvedAlias) && projectIconAssets[definition.resolvedAlias];
+  const source = pair ? "harmonyos-iconplus" : definition.source;
+  const viewBox = pair ? "0 0 24 24" : definition.viewBox;
+  const content = pair
+    ? pair.map((url, index) => `<image class="tui-icon-theme-${index === 0 ? 'light' : 'dark'}" width="24" height="24" href="${escapeAttribute(url)}"/>`).join("")
+    : definition.content;
+  return `<svg class=\"tui-icon tui-icon--${iconStyle}\" viewBox=\"${viewBox}\" width=\"${size}\" height=\"${size}\" data-icon-alias=\"${name}\" data-icon-size=\"${size}\" data-display-size-token=\"size/${size}\" data-icon-kind=\"${iconStyle}\" data-icon-source=\"${source}\"${label}>${content}</svg>`;
 }

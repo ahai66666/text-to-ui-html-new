@@ -10,12 +10,13 @@ Unzip `text-to-ui-html-new-0.1.1.zip` under your model tool's skill directory. K
 node scripts/consumer.mjs find "button"
 node scripts/consumer.mjs describe button --context page-primary-action
 node scripts/discover-page.mjs --task "设置"
-node scripts/page.mjs generate --project /path/to/page-project
+node scripts/page.mjs init --artifact-folder /path/to/artifact-folder --name page-demo
+node scripts/page.mjs build --project /path/to/artifact-folder/page-demo
 ```
 
-The project contains a user-owned page-input.json. Read references/consumer-input.md for its format. Open `out/<page-id>/index.html` directly. Deliver its complete folder, including external runtime/app.js, styles/app.css, optional assets/, and src/ modules. It mounts the same component and Pattern implementations dynamically using classic scripts, without Vite, npm install or a server. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md. Single-file HTML remains an explicit `--format single-file` option.
+The project contains a user-owned page-input.json. Read references/consumer-input.md for its format and source structure. Open `index.hotal.html` directly. Deliver its complete folder, including the local runtime, styles and assets under `public/library/` and business code under `src/`. It mounts the same component and Pattern implementations dynamically using classic scripts, without Vite, npm install or a server. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md. Single-file HTML remains an explicit `--format single-file` option.
 
-Optional examples ZIP includes four Pattern inputs and their complete offline preview folders. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. Preview uses a local server; delivered page HTML does not.
+The examples ZIP includes Pattern inputs and a bilingual inbox with their offline preview folders. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. Preview uses a local server; delivered page HTML does not.
 
 ## Boundaries
 
@@ -25,7 +26,7 @@ The portable linker supports the static ESM subset used by the component runtime
 
 ## Maintenance
 
-The source snapshot, implementation notes, measurements and browser checks live in maintenance/. Build the consumer catalog with `node scripts/build-consumer.mjs`; pack with `node scripts/pack-consumer.mjs`. Source branches and releases are independent from the old skill.
+The source snapshot, implementation notes, measurements and browser checks live in maintenance/. Build the consumer catalog with `node scripts/build-consumer.mjs`; pack the standard runtime with `node scripts/skill-distribution.mjs pack --out <new.zip>`. The optional compact distribution uses `node scripts/pack-consumer.mjs`. Source branches and releases are independent from the old skill.
 
 ## Long tasks and small context windows
 

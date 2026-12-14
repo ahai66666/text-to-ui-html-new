@@ -93,7 +93,7 @@ test('disclosure text slots survive the complete consumer generation pipeline',t
  input.id='disclosure-slots';input.groups[1].children=[{id:'disclosure',use:'accordion',options:{contentId:'real-panel'},slots:{label:'业务分组',content:'业务内容 & 详情'},behavior:'disclose'}];
  input.interactions=[input.interactions[0],{id:'disclose',kind:'component-native',triggers:['disclosure'],outcome:'展开业务内容'}];
  fs.writeFileSync(path.join(dir,'page-input.json'),JSON.stringify(input));const response=run('page.mjs',['generate','--project',dir]);assert.equal(response.status,0,response.stderr);
- const rendered=fs.readFileSync(path.join(dir,'generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.existsSync(path.join(dir,'out/disclosure-slots/index.html')));
+ const rendered=fs.readFileSync(path.join(dir,'generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.existsSync(path.join(dir,'index.hotal.html')));
 });
 
 test('explicit Pattern B Titlebar owns the detail action and replaces the structural default', t => {
@@ -150,7 +150,7 @@ test('detailActions expands once and a copy revision inherits the resolved scene
  fs.writeFileSync(file,JSON.stringify(input));
  const revised=run('page.mjs',['generate','--project',dir,'--revision']);assert.equal(revised.status,0,revised.stderr);
  assert.deepEqual(read('.text-to-ui/layout-selection.json'),layout);
- assert.match(fs.readFileSync(path.join(dir,'out/records/runtime/app.js'),'utf8'),/修改后的正文/);
+ assert.match(fs.readFileSync(path.join(dir,'public/library/runtime/app.js'),'utf8'),/修改后的正文/);
  input.titlebarSize='xlarge';
  fs.writeFileSync(file,JSON.stringify(input));
  const rejected=run('page.mjs',['compile','--project',dir,'--revision']);

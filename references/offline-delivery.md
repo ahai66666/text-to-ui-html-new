@@ -1,31 +1,18 @@
-# 多文件离线交付
+# 本地构建与交付
 
-默认预览入口是 `out/<页面ID>/index.html`。把整个文件夹交给用户，不只给 HTML。
+新项目使用环境提供的 `artifact-folder`。显式传 `--artifact-folder` 优先，其次读 `ARTIFACT_FOLDER`，未提供时使用当前工作目录。英文短横线名称同名时追加 `-2`、`-3`。明确指定完整新目录时用 `--project-dir`，已存在会报告冲突。已有项目沿用原目录。
 
-```text
-out/<页面ID>/
-├── index.html
-├── runtime/app.js
-├── styles/app.css
-├── assets/                 # 有图片、字体等资源时生成
-├── src/                    # 实际依赖闭包和页面输入，保留模块化源码
-├── preview-manifest.json
-└── README.md
+```sh
+node "<RULES_ROOT>/scripts/page.mjs" init --artifact-folder "<artifact-folder>" --name records-demo
+node "<RULES_ROOT>/scripts/page.mjs" build --project "<初始化返回的 project>"
 ```
 
-HTML 只含挂载点，通过外部经典脚本在浏览器内动态生成 Pattern 和控件，不使用 ES module 标签或运行时 fetch。CSS、图片与字体相对路径以各自引用位置重新计算，可整体移动。浏览器预览无需 Node、服务、Vite、npm install。src/ 不是双击入口；生成或重新导出需要 Node.js 20+ 与已安装技能。
+初始化时可加 `--input <page-input.json>` 导入页面输入，双语项目加 `--i18n`。[源码、服务和 Mock](consumer-input.md#源码mock-与中英文) 保存在 `src/`。新增图标时先执行 [图标取用](icon-selection.md)。
 
-- 正常生成：`node scripts/page.mjs generate --project <项目目录>`。
-- 只重新导出：`node scripts/page.mjs export --project <项目目录>`。
-- 指定入口：`node scripts/page.mjs export --project <项目目录> --out out/mail/index.html`。
-- 可选单文件：`node scripts/page.mjs export --project <项目目录> --format single-file --out out/mail.html`。
+build 校验页面输入、组件契约、源码和词典，然后刷新 `public/library/` 的经典脚本、样式、资源与项目根目录的 `index.hotal.html`。直接双击 build 返回的 `htmlPath` 即可操作。预览无需服务、Vite 或安装依赖。源码变更后重跑 build。分享时保留整个工程。
 
-默认保留源码，不引入 Vite 配置、依赖或启动脚本。原有项目的自定义配置不自动删除。源码工程仍保留 main.js、generated-entry.js、generated-page.js、components/、business/ 和 styles/；输出包 src/ 只复制导出所需依赖及存在的页面输入，不是完整技能安装。
+已有项目可继续使用 `index.html` 或 `index.coremail.html`。`generate` 仍可用，局部变更支持 `--revision`。用 `page.mjs entry --project <目录>` 查看登记入口、状态和受变更影响的文件。构建失败保留上次成功预览。
 
-保持链接器现有静态 ESM 边界：循环依赖、可变导出、动态 import、import.meta 和运行时资源加载会明确报错；不偷偷转换业务语义。链接失败保留上次成功的预览包。多文件导出只替换由 preview-manifest.json 标识的自有输出目录。
+按需用 `page.mjs export --project <目录> --format single-file` 导出单文件，或 `--format multi-file` 导出独立多文件目录。
 
-验证时区分：生成检查、经典脚本执行、资源相对路径与整包移动检查、真实浏览器 file:// 交互、视觉检查。前几项通过不等于后两项通过。浏览器本地存储能力仍受 file:// 策略影响，不能保证跨浏览器或移动目录后保留数据。
-
-## 正式入口登记
-
-每次 generate/export 的状态和唯一正式入口记录在项目 `.text-to-ui/delivery.json`，用 `page.mjs entry --project <目录>` 查询。旧输出不会自动删除；失败结果不更新为 ready。根目录的未登记手写 HTML 需先保留为参考并迁移业务逻辑，不能以第二套实现交付。详见 [业务扩展](business-extension.md)。
+离线链接器支持静态 ES 模块和本地资源，循环模块、动态 import 和运行时资源加载会报错。构建完成后单独验证关键交互。

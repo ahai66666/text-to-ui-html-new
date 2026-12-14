@@ -13,10 +13,18 @@ HarmonyOS Symbol 全量/子集目录、字体、名称映射、导出工具和�
 1. 优先采用用户明确提供的精确 SVG。
 2. 复用现有组件的已批准语义别名和原始几何。
 3. 缺少合适图标时，在项目可用的图标来源中查找；目前默认组件风格为 Lucide Regular 线性图标。
-4. 项目需要外部 Symbol 库时，由项目提供明确来源和选中图标；只把所用 SVG 引入项目。Skill 不自动扫描整库、不自动捆绑整库，也没有内置的外部 Symbol 服务。
+4. 项目需要外部 Symbol 库时，由项目提供明确来源和选中图标；只把所用 SVG 引入项目。只取当前工程实际声明的图标别名。
 5. 无法解析时报告缺失或显式 fallback；不得把近似图形说成原图。
 
 旧名称如 close、disclosure-down、window-minimize 通过运行时兼容表解析。新增别名与预编译定义必须一起维护；仅导出一个 SVG 或只改 alias JSON，不代表组件工厂已经支持新图标。
+
+## 按需使用内网鸿蒙图标
+
+页面首次使用图标或新增图标别名时，先运行 `node scripts/fetch-icons.mjs --dir "<工程目录>"`，再 build。用组件公开参数声明规范中的语义别名，如 `action/reply` 和 `field/search`。脚本扫描页面输入和业务源码中可静态读取的标准别名。运行时拼接的动态别名可改为值均显式列出的映射。
+
+- 内网可用时，IconPlus 批量查询用到的英文名称，精确匹配优先，其次候选分数。命中后保存浅、深色 SVG 到 `src/assets/icons/harmonyos/`，深色缺失时沿用浅色。已取得的图标对可用于重建，首次取图后同名缓存保持原样。
+- 外网或图标缺失时沿用当前组件已有 SVG。用户提供的原图、组件专用本地 SVG 及窗口控件继续使用自己的资源。
+- build 将 SVG 放进离线预览，浏览器打开页面时直接读取本地资源。取图状态以 `RESOLVED`、`MISSED`、`CACHED` 为准。
 
 ## 调用边界
 
@@ -24,7 +32,7 @@ HarmonyOS Symbol 全量/子集目录、字体、名称映射、导出工具和�
 
 本机维护环境可使用 pnpm icons:search -- reply 搜索已安装的 Lucide 文件名，使用 pnpm icons:export -- --aliases action/reply,action/forward --out <PROJECT_DIR>/assets/icons.svg 导出精确几何。搜索、导出与严格审计需要已安装且版本匹配的 lucide；node_modules 不随 Skill 包分发。
 
-用于捕获的导出/展开步骤应操作单独捕获副本。index.html 继续是动态空宿主，不把整页图标精灵或组件 DOM 内联到可编辑宿主。
+用于捕获的导出/展开步骤应操作单独捕获副本。项目入口继续是动态空宿主，不把整页图标精灵或组件 DOM 内联到可编辑宿主。
 
 ## 样式与几何
 

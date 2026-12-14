@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import {projectEntryName} from "./project-preview-host.mjs";
 import {inspectHtmlArtifact} from "./html-artifact-graph.mjs";
 export const sha256=v=>crypto.createHash("sha256").update(v).digest("hex");
 export function projectFile(root,relative){
@@ -10,7 +11,7 @@ export function projectFile(root,relative){
  if(!fs.existsSync(file)||!fs.statSync(file).isFile())throw new Error("Missing project dependency: "+relative);
  return file;
 }
-export function collectProjectDependencies(root,entry="index.html",{observedLocalFiles=[]}={}){
+export function collectProjectDependencies(root,entry=projectEntryName(root),{observedLocalFiles=[]}={}){
  root=path.resolve(root);
  const initial=inspectHtmlArtifact(projectFile(root,entry),{projectRoot:root});
  const all=new Set(initial.files.map(r=>r.file));

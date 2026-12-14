@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "text-to-ui-resource-index",
   "policy": "Machine index; query projections only. Edit resource fragments and rebuild, never edit compatibility aggregates.",
-  "digest": "a7964aa186018b29d6f942c5bbdeb07da248818ab2d42cc1dccb14ada1a0aba4",
+  "digest": "6499b97be0043cf9bae02db28c82354aab31b78648851958d07b086380bca381",
   "aliases": {
     "patterns.global-title-layer": "patterns.left-brand-anchor",
     "patterns.approved-shell-patterns": "patterns.reusable-pattern-primary-navigation-shell",
@@ -300,7 +300,7 @@
     },
     {
       "path": "references/index/task-routes.source.json",
-      "sha256": "efb91f62e2578d8d936c29fab4affa144f01969e2073e542d37a595cf078f50a"
+      "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
     },
     {
       "path": "references/interaction-spec.md",
@@ -772,7 +772,7 @@
     },
     {
       "path": "references/workflows/fast-preview.md",
-      "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d"
+      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
     },
     {
       "path": "references/workflows/release-validation.md",
@@ -804,7 +804,7 @@
     },
     {
       "path": "scripts/stage-context-lib.mjs",
-      "sha256": "15acdd074346e0ef759801bc68945dfc54a82fd8dd9287976b0406f710456da9"
+      "sha256": "a0d2ce4ba56ad81ba5f0232e1b79e48d6216b570090cd6396f1928c00b836246"
     },
     {
       "path": "scripts/workflow-policy.mjs",
@@ -2730,8 +2730,8 @@
         "core.delivery"
       ],
       "readPolicy": "stage",
-      "bytes": 1322,
-      "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d",
+      "bytes": 1346,
+      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011",
       "kind": "document"
     },
     {

@@ -1,6 +1,6 @@
 ---
 name: text-to-ui-html-new
-description: Generate or revise HarmonyOS PC HTML prototypes with controlled component interfaces and canonical Patterns. Use compact page inputs and deliver multi-file offline packages that render dynamically without a server or Vite.
+description: Generate or revise HarmonyOS PC HTML prototypes with controlled component interfaces and canonical Patterns. Use canonical page inputs and generate projects that open directly through their root index.hotal.html without a server.
 ---
 
 # Text to UI HTML New
@@ -14,12 +14,10 @@ description: Generate or revise HarmonyOS PC HTML prototypes with controlled com
 ## 最短流程
 
 1. 读 [消费输入](references/consumer-input.md)，确认用户任务与必要业务事实。修改本技能生成的页面时，沿用原 page-input.json；规范化外部 Demo 时先读 [Demo 保留](references/consumer-normalize.md)。
-2. 用 `discover-page.mjs --task "<任务>"` 获取当前 Pattern 的分段、槽位和滚动归属。用 `consumer.mjs find "<用途>" --pattern <ID> --region <窗格>`，再 `describe <精确ID...> --context <语义>`。只读当前查询，默认不读完整索引、源码或机器追溯文件。有多个场景时必须选 context，精确能力别名可自动确定场景。
-3. 模型只写 PROJECT_DIR/page-input.json；已有规则固定的参数不要填写。不造业务默认值。
-4. `node "<RULES_ROOT>/scripts/page.mjs" generate --project "<PROJECT_DIR>"`。局部修改加 `--revision` 继承布局。
-5. 打开返回的 `out/<页面ID>/index.html`，直接 file:// 动态运行。默认交付整个多文件文件夹：外部经典脚本、CSS、本地资源与 `src/` 模块化源码；无需服务、Vite 或 npm install。分享时打包整个文件夹。
-
-导出与交付结构见 [离线交付](references/offline-delivery.md)；只在需要单文件时加 `--format single-file`。
+2. 沿 Workflow → Task → Pattern 路由。用 `discover-page.mjs --task "<任务>"` 获取当前 Pattern 的用途、窗格、槽位和滚动归属。需要复用组合时，从 `blockCandidates` 选匹配用途的条目，加 `--block <ID>` 读取该项。涉及二级页面时加 `--interaction secondary-page` 获取组合规则和设计系统入口。用 `consumer.mjs find "<用途>" --pattern <ID> --region <窗格>` 查组件，再 `describe <ID> --context <场景>` 读公开接口。查找方向和高频使用边界见 [资产用途索引](references/components_index.md)。
+3. 新项目按 [构建与交付](references/offline-delivery.md) 初始化到 `artifact-folder`。已有项目沿用原目录。页面结构写入 `page-input.json`，按 [源码、Mock 与中英文](references/consumer-input.md#源码mock-与中英文) 编写实际需要的业务模块。
+4. 页面首次使用图标或新增图标时，按 [图标选择](references/icon-selection.md) 执行 `fetch-icons.mjs --dir "<PROJECT_DIR>"`。然后运行 `node "<RULES_ROOT>/scripts/page.mjs" build --project "<PROJECT_DIR>"`。局部修改加 `--revision` 继承布局。
+5. 双击 build 返回的 `htmlPath`。新项目入口为根目录 `index.hotal.html`，配套运行文件位于 `public/library/`。检查页面和关键交互后交付整个工程。
 
 ## 能力缺口与正式入口
 

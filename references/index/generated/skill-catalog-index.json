@@ -13,7 +13,7 @@
       "files": [
         {
           "path": ".gitignore",
-          "sha256": "bc9b570946d175529170084c669d779d9037041629aab6f053bbf7de45687617",
+          "sha256": "9fef4a084f0da741b4797135b03ff3d0a209c93e649844fde1ce6ff011b36221",
           "availability": "local"
         },
         {
@@ -23,12 +23,12 @@
         },
         {
           "path": "README.md",
-          "sha256": "557b4529eb373fdd31b60c47b6ff34a7a365f490b26e2cc9293747025629ca49",
+          "sha256": "46573680dd77b2953e827527280a2439c5ce3c7c27a27116e0bae564cc772474",
           "availability": "local"
         },
         {
           "path": "SKILL.md",
-          "sha256": "43a5770ea8fc2059ed7e51b12b79de652a3254d8a75156263687f192ebc20dd6",
+          "sha256": "d2400795f6399b192c7f4a5f25c2d990bc98834411c6dc2f411c0778bebdef42",
           "availability": "local"
         },
         {
@@ -347,6 +347,26 @@
           "availability": "local"
         },
         {
+          "path": "assets/project-scaffold/README.md",
+          "sha256": "6240306e7c80728e9585b12f6755baf0847774cbd9c4480229476f9b08b2bc59",
+          "availability": "local"
+        },
+        {
+          "path": "assets/project-scaffold/i18n/index.js",
+          "sha256": "9c4b9c4f3e3c317ca60af73db62c45e5aba647c36382b9ab530c13e0d6efbd2c",
+          "availability": "local"
+        },
+        {
+          "path": "assets/project-scaffold/i18n/locales/en.js",
+          "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+          "availability": "local"
+        },
+        {
+          "path": "assets/project-scaffold/i18n/locales/zh-cn.js",
+          "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+          "availability": "local"
+        },
+        {
           "path": "consumer/catalog.json",
           "sha256": "17bc434facb8d4728bed3d40dcef51366cb6e27c5c1d34ae9bc7fed15748ce98",
           "availability": "local"
@@ -357,13 +377,8 @@
           "availability": "local"
         },
         {
-          "path": "docs/text-to-ui-html-new-规范汇总.md",
-          "sha256": "1a29a1853f675d4c7ea69dbe956db346fb8be5fdc3fe6297ebf3a1e714ec51dc",
-          "availability": "local"
-        },
-        {
           "path": "package.json",
-          "sha256": "e0d552f1c7af0ce5a7b447cd6b332fdd2e632b99044a568164f9aa41ff4f66f0",
+          "sha256": "9d6d94b3a8455b6e14401688cd9271276d42af38273a2d3de6dfb2314452ac72",
           "availability": "local"
         },
         {
@@ -1038,7 +1053,7 @@
         },
         {
           "path": "packages/components-html/src/icon-map.js",
-          "sha256": "33677ce4ed5d1712e122aed8872f653e253ad7b164e039a76e5859b369e17257",
+          "sha256": "7ef7b66e821ac0c2d39f759382479adfa57290c24c1f82175fdfbae6aade30d9",
           "availability": "local"
         },
         {
@@ -1487,8 +1502,13 @@
           "availability": "local"
         },
         {
+          "path": "references/blocks/index.json",
+          "sha256": "0bf5f264a69e6b7e811409640d047cd112caa43f3720999c71c115dba7bc65eb",
+          "availability": "local"
+        },
+        {
           "path": "references/business-extension.md",
-          "sha256": "e6808a5a95102283b27472c6cb6e6ea5d133660cc57fb9845784dee0b8aa6d3c",
+          "sha256": "af1e3233d0ff0d90589f3f607965c5c10a5587d73889a645d270f1881668ed24",
           "availability": "local"
         },
         {
@@ -1557,8 +1577,13 @@
           "availability": "local"
         },
         {
+          "path": "references/components_index.md",
+          "sha256": "caf3b1a1260f80911e66aa1c7545e39c386e39dcaccbf8bda4d1764fb18cf5e2",
+          "availability": "local"
+        },
+        {
           "path": "references/consumer-input.md",
-          "sha256": "8eba5f83a69e031fbd12cac8abc1fab13576aec9809f57bc09e2d54e115acb96",
+          "sha256": "3e1020a812152c8e2b03446c6f8abab14ded7a30c918350a8df431c729bed1bf",
           "availability": "local"
         },
         {
@@ -1618,7 +1643,7 @@
         },
         {
           "path": "references/html-draft-delivery.md",
-          "sha256": "e56748dc7b0be8d2b6f4d5b2f40ed4cac62ae958650965e17902f4ac45c3b6f4",
+          "sha256": "5f0b3f8056094135b498d597fab4719e3102c67c85aa1255d88e3b693134faaf",
           "availability": "local"
         },
         {
@@ -1628,7 +1653,7 @@
         },
         {
           "path": "references/icon-selection.md",
-          "sha256": "8dc4e4da9988cc924ee70e143229d032bc046c731a0caca74a4bc3da2e238397",
+          "sha256": "f5233c5021480acc0b9c895a65026dee746734f3a70c93c9cb07908b11da5528",
           "availability": "local"
         },
         {
@@ -1643,7 +1668,7 @@
         },
         {
           "path": "references/index/task-routes.source.json",
-          "sha256": "efb91f62e2578d8d936c29fab4affa144f01969e2073e542d37a595cf078f50a",
+          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293",
           "availability": "local"
         },
         {
@@ -1668,7 +1693,7 @@
         },
         {
           "path": "references/offline-delivery.md",
-          "sha256": "4c62f3168765b500a67cd99f7d7faa47dde3de12ea4ff8600856ddc599129196",
+          "sha256": "d548cbc8bb651be1a8b5d41f3ef448d31d663fa6b6b0f39898d2dc6476bc7440",
           "availability": "local"
         },
         {
@@ -2318,7 +2343,7 @@
         },
         {
           "path": "references/workflows/fast-preview.md",
-          "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d",
+          "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011",
           "availability": "local"
         },
         {
@@ -2333,12 +2358,17 @@
         },
         {
           "path": "scripts/artifact-dependencies.mjs",
-          "sha256": "84fca6966ee5ae340cc3f4a8fb7ac90e82ff75c1f056430a8757aec35b49742a",
+          "sha256": "294e31bcff66d1a21e70aea797ffdeb23caf8155a57903fca4047a82e3c3f0ef",
           "availability": "local"
         },
         {
           "path": "scripts/audit-icons.mjs",
           "sha256": "96a172c7993cbcd4d27999175f0159bbac94fcf9e54ed85c739e1862a352f3ab",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/block-route.mjs",
+          "sha256": "15e80b638e55b51645b3eb4ab902d98bbfbf2dadf0383403fffe8bfee0bb7c48",
           "availability": "local"
         },
         {
@@ -2383,7 +2413,7 @@
         },
         {
           "path": "scripts/business-module.mjs",
-          "sha256": "8284d78b22ee381d7fb6bcce34f917ce67861bb5205d8d65deb16459fbe158f4",
+          "sha256": "7677891c812c1582bef73f042f33df4e41ed04f9279b4ce160b2d5ba0ccbfcdc",
           "availability": "local"
         },
         {
@@ -2423,12 +2453,12 @@
         },
         {
           "path": "scripts/delivery-entry.mjs",
-          "sha256": "b4d8f54b03673b54e85e2f95fb46fc6a4120d52f10728d695ece937206be580f",
+          "sha256": "f2d09d37d2bac4011848d1c79237aea6f5743d5436f2de14a15c7de85ff2a022",
           "availability": "local"
         },
         {
           "path": "scripts/discover-page.mjs",
-          "sha256": "b77f3380f793654b804afd617aca738113f0dc6036f52f7dcddbe756156cea8b",
+          "sha256": "0b43682eeb22411830796117b7e17702bd45b500d048fa5938f8aa5b25fc8f21",
           "availability": "local"
         },
         {
@@ -2437,8 +2467,13 @@
           "availability": "local"
         },
         {
+          "path": "scripts/fetch-icons.mjs",
+          "sha256": "282f95536704cff5c8293f6cda5102c935340f3695b796cb590e58713e96701c",
+          "availability": "local"
+        },
+        {
           "path": "scripts/generate-compliant-page.mjs",
-          "sha256": "a8543a0e8ef55bc55a9bbc8da83c52350297f5c1002588004290991a9882eefc",
+          "sha256": "95ee23e30351d2d47ba3900042e1490097dd11b72bd1ca6c2ca1c7686fdb8d8a",
           "availability": "local"
         },
         {
@@ -2458,7 +2493,7 @@
         },
         {
           "path": "scripts/html-handoff.mjs",
-          "sha256": "797f079f3b3387db80b60a6e591993b2cf263070da9d059cbf2d3950ed2349f6",
+          "sha256": "3b71c337630bea76b86a55558f8be2f6dd708ce23db4428f129789f89e48c0bb",
           "availability": "local"
         },
         {
@@ -2483,12 +2518,12 @@
         },
         {
           "path": "scripts/offline.mjs",
-          "sha256": "23d2511a692a869a7f93ace4b6eddbeaee3093e130fc82c871e8460a557abbbe",
+          "sha256": "03360877db338eb2a06e2c94e3c3e88f719455beb5f36d809c64ecd17a680a89",
           "availability": "local"
         },
         {
           "path": "scripts/pack-consumer.mjs",
-          "sha256": "a55d94e6f02feebc6b81fad2b85a8b56c8e615657edf1116c03a676fafdd5fed",
+          "sha256": "429aa49e4a2d73657a0a492f66ae1fcf25b164fe5173fe44515d706aa9972b6a",
           "availability": "local"
         },
         {
@@ -2528,7 +2563,7 @@
         },
         {
           "path": "scripts/page.mjs",
-          "sha256": "cb8c5f52b5414c46641c10618fdb933273ff7a307bf7c16fdabeee267f53a52c",
+          "sha256": "5a7de620a07df1b7df3c5b63e0998a9d2b31d4268043b831e83d0ac5fd8ec827",
           "availability": "local"
         },
         {
@@ -2538,12 +2573,12 @@
         },
         {
           "path": "scripts/prepare-page-components.mjs",
-          "sha256": "a5b1c5be87379bcb424918ac3322a796061eda62133727c64e9beaa292fd42b9",
+          "sha256": "689728b1fd8ecf10978680d5a229d51a2b2b98f8bc3e5379402cf738570566a3",
           "availability": "local"
         },
         {
           "path": "scripts/prepare-page-styles.mjs",
-          "sha256": "da63c8c6bbdf1f397cc20ad55ac9cc71bce7a193449870f7729ebf3a7a66afdb",
+          "sha256": "9795a421c8a03943befaaa56e05d57ced83fe0beb3288552a8752e3bbb0c7244",
           "availability": "local"
         },
         {
@@ -2553,7 +2588,27 @@
         },
         {
           "path": "scripts/preview-page.mjs",
-          "sha256": "f3f0299081fec531f2594d17a0a8ed4c9391537ac7223e8ce678f94493234c31",
+          "sha256": "2b229247c2a690127889840b8ea55de5798696ba6c975333406ab2e48270544c",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/project-icons.mjs",
+          "sha256": "9fcd841f3184a76091967959adb659b7d5deb2fadf021afd4ecf529bbaef9942",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/project-init.mjs",
+          "sha256": "2958373d2bca51d69698e812dbc34a942ed785dab8bd55653ba35630218196ad",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/project-locales.mjs",
+          "sha256": "245923bc60b86717eebab257ef357a5b4f4710b9992548611bee18eea42f8f1d",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/project-preview-host.mjs",
+          "sha256": "fc47b4df67041944b12128af6998e8bd997e4208f080baf2c41e6b6b60f18003",
           "availability": "local"
         },
         {
@@ -2583,7 +2638,7 @@
         },
         {
           "path": "scripts/resolve-context.mjs",
-          "sha256": "dab939b5d1362d9353dface85a1fe9a6cc7c4da32c9a61d20665517cd57469c3",
+          "sha256": "1355e463624b9cd10c3a0ad73d97fb70dbbc70b9cfa942c37c71bbf522c1a511",
           "availability": "local"
         },
         {
@@ -2613,7 +2668,7 @@
         },
         {
           "path": "scripts/scaffold-standalone-project.mjs",
-          "sha256": "415e23e4e676d23ba26ae7e90b8824dc0f56fce6cfda05b9443256c1ffef8bc7",
+          "sha256": "227603155c2b71f43d29fe2a8851532183d7a539f3fb326eb958695fedd9ebee",
           "availability": "local"
         },
         {
@@ -2628,7 +2683,7 @@
         },
         {
           "path": "scripts/stage-context-lib.mjs",
-          "sha256": "15acdd074346e0ef759801bc68945dfc54a82fd8dd9287976b0406f710456da9",
+          "sha256": "a0d2ce4ba56ad81ba5f0232e1b79e48d6216b570090cd6396f1928c00b836246",
           "availability": "local"
         },
         {
@@ -2673,7 +2728,7 @@
         },
         {
           "path": "scripts/validate-page-project.mjs",
-          "sha256": "9d943fb18e5e2bbe2170d7f8b5ca4214eaeda0889972345b0c7b45c0c1ff36e1",
+          "sha256": "f93c99747bf4ddc8910dd51e64954b517c194e2b01192762ca428dc67b64a1f3",
           "availability": "local"
         },
         {

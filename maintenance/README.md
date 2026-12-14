@@ -12,7 +12,7 @@ node scripts/build-resource-index.mjs --repo .
 node scripts/build-skill-catalog-index.mjs
 node scripts/build-navigation-index.mjs --repo . --skill-root .
 node --test tests/*.test.mjs
-node scripts/pack-consumer.mjs
+node scripts/skill-distribution.mjs pack --out outputs/text-to-ui-html-new.zip
 ```
 
 Runtime title-slot composition lives in Pattern Runtime; generators provide values only. Empty consumed slots retain cardinality without repeating controls. Text-only content recipes cannot contain component or custom UI nodes.

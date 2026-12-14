@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { projectPreviewDirectory } from "./project-preview-host.mjs";
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import crypto from 'node:crypto';import {spawnSync} from 'node:child_process';import {parse} from '../vendor/acorn.mjs';import {ROOT,read} from './consumer-lib.mjs';
 const args=process.argv.slice(2),i=args.indexOf('--out-dir'),out=path.resolve(i<0?path.join(ROOT,'outputs'):args[i+1]);
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
@@ -31,7 +32,7 @@ try{
  copy('scripts/build-consumer.mjs',path.join(root,'scripts/build-consumer.mjs'));
  const rebuildConsumer=spawnSync(process.execPath,[path.join(root,'scripts/build-consumer.mjs')],{cwd:root,encoding:'utf8'});if(rebuildConsumer.status!==0)throw Error(rebuildConsumer.stderr);fs.rmSync(path.join(root,'scripts/build-consumer.mjs'));
  const compatibility=read(path.join(root,'references/components/compatibility-modules.json'));compatibility.modules=[];fs.writeFileSync(path.join(root,'references/components/compatibility-modules.json'),JSON.stringify(compatibility,null,2)+'\n');
- const pkg=read(path.join(root,'package.json'));pkg.scripts=Object.fromEntries(Object.entries(pkg.scripts).filter(([k])=>['page:module','page:entry','page:plan','consumer:query','page:compile','page:generate','page:validate','page:handoff','preview'].includes(k)));delete pkg.dependencies;fs.writeFileSync(path.join(root,'package.json'),JSON.stringify(pkg,null,2)+'\n');
+ const pkg=read(path.join(root,'package.json'));pkg.scripts=Object.fromEntries(Object.entries(pkg.scripts).filter(([k])=>['page:module','page:entry','page:plan','consumer:query','page:compile','page:init','page:build','page:generate','page:validate','page:handoff','preview'].includes(k)));delete pkg.dependencies;fs.writeFileSync(path.join(root,'package.json'),JSON.stringify(pkg,null,2)+'\n');
  const profile=read(path.join(root,'skill-profile.json'));profile.distribution='consumer';fs.writeFileSync(path.join(root,'skill-profile.json'),JSON.stringify(profile,null,2)+'\n');
  for(const script of ['build-resource-index.mjs','build-skill-catalog-index.mjs','build-navigation-index.mjs']){const cp=spawnSync(process.execPath,[path.join(root,'scripts',script),'--repo',root,'--skill-root',root],{cwd:root,encoding:'utf8'});if(cp.status!==0)throw Error(cp.stderr||cp.stdout);}
  fs.rmSync(path.join(root,'references/index/generated/skill-catalog-index.json'),{force:true});
@@ -39,6 +40,30 @@ try{
  function archive(name,dir){const list=files(dir),manifest={schemaVersion:1,name,version:'0.1.1',files:Object.fromEntries(list.map(f=>[f,sha(fs.readFileSync(path.join(dir,f)))]))};fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(manifest));const zip=path.join(out,name+'-0.1.1.zip');if(fs.existsSync(zip))fs.rmSync(zip);const py='import os,sys,zipfile\nroot,out=sys.argv[1:]\nwith zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:\n for d,ds,fs in os.walk(root):\n  ds.sort()\n  for f in sorted(fs):\n   p=os.path.join(d,f); info=zipfile.ZipInfo(os.path.join(os.path.basename(root),os.path.relpath(p,root)),(2026,10,31,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,open(p,"rb").read())';const cp=spawnSync('python3',['-c',py,dir,zip],{encoding:'utf8'});if(cp.status!==0)throw Error(cp.stderr);const item={name,files:list.length+1,bytes:list.reduce((n,f)=>n+fs.statSync(path.join(dir,f)).size,0)+fs.statSync(path.join(dir,'manifest.json')).size,zipBytes:fs.statSync(zip).size,sha256:sha(fs.readFileSync(zip))};fs.writeFileSync(zip+'.sha256',item.sha256+'  '+path.basename(zip)+'\n');report.push(item);}
  archive('text-to-ui-html-new',root);
  const preview=path.join(stage,'text-to-ui-html-new-preview');fs.mkdirSync(preview);for(const file of files(ROOT))if(file.startsWith('apps/')||file==='scripts/preview-components.mjs'||file.startsWith('packages/components-html/')&&!selected.has(file))copy(file,path.join(preview,file));fs.writeFileSync(path.join(preview,'README.md'),'Optional preview overlay for text-to-ui-html-new 0.1.1. Copy this directory contents into the consumer skill, then run node scripts/preview-components.mjs. Page output does not need a server; the optional gallery does.\n');archive('text-to-ui-html-new-preview',preview);
- const examples=path.join(stage,'text-to-ui-html-new-examples');fs.mkdirSync(examples);for(const file of files(path.join(ROOT,'examples')))if(file.endsWith('page-input.json')||file.includes('/out/'))copy('examples/'+file,path.join(examples,file));archive('text-to-ui-html-new-examples',examples);
+ const examples=path.join(stage,'text-to-ui-html-new-examples');
+ fs.mkdirSync(examples);
+ for(const entry of fs.readdirSync(path.join(ROOT,'examples'),{withFileTypes:true})){
+  if(!entry.isDirectory())continue;
+  const source=path.join('examples',entry.name);
+  if(!fs.existsSync(path.join(ROOT,source,'page-input.json')))continue;
+  const project=fs.mkdtempSync(path.join(stage,'example-build-'));
+  const sourceFiles=['page-input.json', ...files(path.join(ROOT,source)).filter(file=>file.startsWith('src/'))];
+  for(const relative of sourceFiles)copy(path.join(source,relative),path.join(project,relative));
+  const result=spawnSync(process.execPath,[path.join(root,'scripts/page.mjs'),'generate','--project',project],{cwd:root,encoding:'utf8'});
+  if(result.status!==0)throw Error('Example '+entry.name+' failed to generate: '+(result.stderr||result.stdout));
+  const destination=path.join(examples,entry.name);
+  fs.mkdirSync(destination);
+  const {output: htmlEntry}=JSON.parse(result.stdout);
+  for(const file of [htmlEntry,...new Set([...sourceFiles,"src/main.js","src/README.md"])]){
+   const outputFile=path.join(destination,file);
+   fs.mkdirSync(path.dirname(outputFile),{recursive:true});
+   fs.copyFileSync(path.join(project,file),outputFile);
+  }
+  const previewPath=projectPreviewDirectory(htmlEntry);
+  fs.cpSync(path.join(project,previewPath),path.join(destination,previewPath),{recursive:true});
+  // A copied example can be regenerated in place.
+  fs.writeFileSync(path.join(destination,previewPath,'preview-manifest.json'),JSON.stringify({skill:pkg.name,distribution:'project'})+'\n');
+ }
+ archive('text-to-ui-html-new-examples',examples);
  fs.writeFileSync(path.join(out,'package-report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({ok:true,packages:report},null,2));
 }finally{fs.rmSync(stage,{recursive:true,force:true});}

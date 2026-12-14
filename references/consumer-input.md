@@ -2,6 +2,13 @@
 
 读取本文件一次，再按需 describe 当前组件。查询结构：`consumer.mjs list|find|describe`；使用 `describe toolbar-icon-action --context toolbar-action` 区分有歧义的工具栏按钮。
 
+## 源码、Mock 与中英文
+
+- `page-input.json` 声明页面、组件和交互。业务源码写入 `src/`。应用入口为 `src/main.js`，页面业务放 `src/pages/<页面 ID>/`，独立区域放该页的 `components/`。入口负责装配和跨区域协调。同构列表及菜单使用一份模板与稳定业务 ID。素材放 `src/assets/uploads/`。
+- 页面通过返回 Promise 的服务读取业务记录。页面专用服务放 `src/pages/<页面 ID>/api/`，跨页服务放 `src/api/`；Mock 放在对应的 `api/mock/` 并由服务层导入。接口形状、筛选、分页和错误反馈与真实接入约定一致。UI 配置留在所属模块。业务记录和静态配置分开维护。
+- 单语言默认直接写中文。需要中英文时初始化加 `--i18n`，在 `src/i18n/locales/zh-cn.js` 和 `en.js` 维护成对的 `msg.页面.分类.语义` 键。界面文案、可访问名称与封闭枚举调用 `t()`，语言变化时更新原页面。记录标题、姓名及描述照服务返回原值渲染；如项目明示需要双语业务记录，由服务按语言选择数据。语言切换控件按需求提供。
+- 运行文件由 build 写入 `public/library/`。跑完 build 后从正式入口检查功能。可参考 [双语示例](../examples/coremail-inbox/) 和 [构建与交付](offline-delivery.md)。
+
 ## 页面输入
 
 page-input.json 顶层：
@@ -84,4 +91,4 @@ Pattern B 的当前对象级操作优先写在顶层，例如 `"detailActions": 
 
 静态 JS import/export、项目内图片和 CSS url 自动打包。默认使用经典脚本；不支持循环模块、可变导出、运行时资源加载、动态 import、import.meta。未支持依赖明确报错。复杂业务模块需遵守这些边界。
 
-修改只编辑 page-input.json 和声明的业务文件，再运行同一 generate。`out/<页面ID>/` 是生成的多文件离线交付包，不直接编辑。修改输入后重新生成；单文件 HTML 是可选导出。
+修改只编辑 page-input.json 和声明的业务文件，再运行同一 generate。新建项目的 `index.hotal.html` 和 `public/library/` 由构建管理。修改输入后重新生成；单文件 HTML 是可选导出。

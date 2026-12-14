@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "coremail-inbox",
+  "title": "Coremail",
+  "task": "邮箱工作台",
+  "user": "桌面邮箱用户",
+  "workObject": "示例邮件",
+  "primaryJob": "搜索邮件并阅读正文",
+  "entities": [
+    {
+      "id": "mail",
+      "fields": [
+        "id",
+        "subject",
+        "sender",
+        "body",
+        "receivedAt"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "mail-navigation",
+      "region": "primary-navigation",
+      "purpose": "定位收件箱",
+      "children": [
+        {
+          "id": "mail-folders",
+          "use": "sidebar",
+          "context": "secondary-navigation",
+          "options": {
+            "items": [
+              {
+                "label": "收件箱",
+                "icon": "navigation/inbox",
+                "selected": true
+              }
+            ]
+          },
+          "behavior": "choose-folder"
+        }
+      ]
+    },
+    {
+      "id": "mail-list",
+      "region": "secondary-list",
+      "purpose": "搜索和选择本地示例邮件",
+      "children": [
+        {
+          "id": "mail-search",
+          "use": "search",
+          "context": "search-standard",
+          "options": {
+            "placeholder": "搜索邮件"
+          },
+          "behavior": "search-mail"
+        },
+        {
+          "id": "language",
+          "use": "toolbar-icon-text-action",
+          "options": {
+            "label": "English",
+            "icon": "action/settings"
+          },
+          "behavior": "change-locale"
+        },
+        {
+          "id": "mail-row",
+          "use": "list-card",
+          "context": "repeated-list-row",
+          "options": {
+            "title": "示例邮件"
+          },
+          "behavior": "read-mail"
+        }
+      ],
+      "module": {
+        "source": "src/pages/coremail-inbox/inbox.js",
+        "stylesheet": "src/pages/coremail-inbox/styles.css",
+        "missingCapability": "通过异步服务筛选邮件、同步当前邮件与语言。",
+        "registryQueries": [
+          "异步邮件搜索与列表选中项联动",
+          "界面语言切换时保留邮件选择"
+        ],
+        "reviewedCandidates": []
+      }
+    },
+    {
+      "id": "mail-reader",
+      "region": "main-detail",
+      "purpose": "阅读当前邮件",
+      "children": [],
+      "module": {
+        "source": "src/pages/coremail-inbox/reader.js",
+        "stylesheet": "src/pages/coremail-inbox/styles.css",
+        "missingCapability": "随列表选中项更新正文和界面文案。",
+        "registryQueries": [
+          "读取相同邮件对象"
+        ],
+        "reviewedCandidates": []
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "search-mail",
+      "kind": "component-native",
+      "triggers": [
+        "mail-search"
+      ],
+      "outcome": "查看服务返回的匹配邮件"
+    },
+    {
+      "id": "read-mail",
+      "kind": "component-native",
+      "triggers": [
+        "mail-row"
+      ],
+      "outcome": "查看选中邮件正文"
+    },
+    {
+      "id": "change-locale",
+      "kind": "component-native",
+      "triggers": [
+        "language"
+      ],
+      "outcome": "即时切换中英文界面"
+    },
+    {
+      "id": "choose-folder",
+      "kind": "component-native",
+      "triggers": [
+        "mail-folders"
+      ],
+      "outcome": "选择收件箱"
+    }
+  ],
+  "successCriteria": [
+    "可以按邮件主题或发件人筛选并阅读示例邮件",
+    "切换语言后操作文案更新，已选邮件正文保持原文"
+  ],
+  "recoveryPaths": [
+    "清空搜索恢复示例邮件列表"
+  ]
+}
