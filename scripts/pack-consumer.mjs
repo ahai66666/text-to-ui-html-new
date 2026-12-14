@@ -31,7 +31,7 @@ try{
  copy('scripts/build-consumer.mjs',path.join(root,'scripts/build-consumer.mjs'));
  const rebuildConsumer=spawnSync(process.execPath,[path.join(root,'scripts/build-consumer.mjs')],{cwd:root,encoding:'utf8'});if(rebuildConsumer.status!==0)throw Error(rebuildConsumer.stderr);fs.rmSync(path.join(root,'scripts/build-consumer.mjs'));
  const compatibility=read(path.join(root,'references/components/compatibility-modules.json'));compatibility.modules=[];fs.writeFileSync(path.join(root,'references/components/compatibility-modules.json'),JSON.stringify(compatibility,null,2)+'\n');
- const pkg=read(path.join(root,'package.json'));pkg.scripts=Object.fromEntries(Object.entries(pkg.scripts).filter(([k])=>['page:module','page:entry','page:plan','consumer:query','page:compile','page:generate','page:validate','page:handoff','preview'].includes(k)));delete pkg.dependencies;fs.writeFileSync(path.join(root,'package.json'),JSON.stringify(pkg,null,2)+'\n');
+ const pkg=read(path.join(root,'package.json'));pkg.scripts=Object.fromEntries(Object.entries(pkg.scripts).filter(([k])=>['page:module','page:entry','page:plan','consumer:query','page:compile','page:init','page:build','page:generate','page:validate','page:handoff','preview'].includes(k)));delete pkg.dependencies;fs.writeFileSync(path.join(root,'package.json'),JSON.stringify(pkg,null,2)+'\n');
  const profile=read(path.join(root,'skill-profile.json'));profile.distribution='consumer';fs.writeFileSync(path.join(root,'skill-profile.json'),JSON.stringify(profile,null,2)+'\n');
  for(const script of ['build-resource-index.mjs','build-skill-catalog-index.mjs','build-navigation-index.mjs']){const cp=spawnSync(process.execPath,[path.join(root,'scripts',script),'--repo',root,'--skill-root',root],{cwd:root,encoding:'utf8'});if(cp.status!==0)throw Error(cp.stderr||cp.stdout);}
  fs.rmSync(path.join(root,'references/index/generated/skill-catalog-index.json'),{force:true});
@@ -43,15 +43,21 @@ try{
  fs.mkdirSync(examples);
  for(const entry of fs.readdirSync(path.join(ROOT,'examples'),{withFileTypes:true})){
   if(!entry.isDirectory())continue;
-  const input=path.join('examples',entry.name,'page-input.json');
-  if(!fs.existsSync(path.join(ROOT,input)))continue;
+  const source=path.join('examples',entry.name);
+  if(!fs.existsSync(path.join(ROOT,source,'page-input.json')))continue;
   const project=fs.mkdtempSync(path.join(stage,'example-build-'));
-  copy(input,path.join(project,'page-input.json'));
+  const sourceFiles=['page-input.json', ...files(path.join(ROOT,source)).filter(file=>file.startsWith('src/'))];
+  for(const relative of sourceFiles)copy(path.join(source,relative),path.join(project,relative));
   const result=spawnSync(process.execPath,[path.join(root,'scripts/page.mjs'),'generate','--project',project],{cwd:root,encoding:'utf8'});
   if(result.status!==0)throw Error('Example '+entry.name+' failed to generate: '+(result.stderr||result.stdout));
   const destination=path.join(examples,entry.name);
   fs.mkdirSync(destination);
-  for(const file of ['index.html','page-input.json'])fs.copyFileSync(path.join(project,file),path.join(destination,file));
+  const {output: htmlEntry}=JSON.parse(result.stdout);
+  for(const file of [htmlEntry,...sourceFiles]){
+   const outputFile=path.join(destination,file);
+   fs.mkdirSync(path.dirname(outputFile),{recursive:true});
+   fs.copyFileSync(path.join(project,file),outputFile);
+  }
   const previewPath='.text-to-ui/preview';
   fs.cpSync(path.join(project,previewPath),path.join(destination,previewPath),{recursive:true});
   // A copied example can be regenerated in place.

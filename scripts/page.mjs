@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';
 import {assertSingleEntry,markDelivery,inspectDelivery} from './delivery-entry.mjs';
-import {hasProjectPreviewHost} from './project-preview-host.mjs';
+import {initPageProject} from './project-init.mjs';
+import {verifyProjectLocales} from './project-locales.mjs';
+import {parseArgs} from './navigation-index-lib.mjs';
+import {hasProjectPreviewHost,projectEntryName} from './project-preview-host.mjs';
 import {checkBusinessLayoutCss} from './business-css.mjs';
 import {navigationSlotRequired,primaryNavigationItemCountError} from './pattern-contract-lib.mjs';
 import {pageTitlebarPolicy,assertTitlebarSize} from './titlebar-scene.mjs';
 import {ROOT,read,select,optionsFor,checkSlots} from './consumer-lib.mjs';import {exportOffline} from './offline.mjs';
-const args=process.argv.slice(2),command=args.shift()||'help';const value=k=>{const i=args.indexOf(k);return i<0?null:args[i+1];};
+const args=process.argv.slice(2),requestedCommand=args.shift()||'help';
+const command=requestedCommand==='build'?'generate':requestedCommand;
+const value=k=>{const i=args.indexOf(k);return i<0?null:args[i+1];};
 const project=path.resolve(value('--project')||'.');
 function run(script,args){const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:20*1024*1024});fs.mkdirSync(path.join(project,'.text-to-ui/logs'),{recursive:true});fs.writeFileSync(path.join(project,'.text-to-ui/logs',script+'.log'),cp.stdout+cp.stderr);if(cp.status!==0)throw Error(script+': '+(cp.stderr||cp.stdout).slice(-4500));return cp.stdout;}
 const json=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');};
@@ -15,12 +20,13 @@ function exportPreview(){
  const readIf=name=>fs.existsSync(path.join(project,name))?read(path.join(project,name)):{};
  const input=readIf('page-input.json'),blueprint=readIf('page-blueprint.json'),bindings=readIf('page-bindings.json');
  const requestedOutput=value('--out');
- const format=value('--format')||(requestedOutput&&path.resolve(project,requestedOutput)!==path.join(project,'index.html')?'multi-file':'project');
+ const htmlEntry=projectEntryName(project);
+ const format=value('--format')||(requestedOutput&&path.resolve(project,requestedOutput)!==path.join(project,htmlEntry)?'multi-file':'project');
  const id=input.id||blueprint.id||'page';
  const title=value('--title')||input.title||bindings.componentBindings?.find(b=>b.id==='system-title')?.options?.label||'页面';
- const output=requestedOutput||(format==='project'?'index.html':format==='single-file'?'out/'+id+'.html':'out/'+id+'/index.html');
+ const output=requestedOutput||(format==='project'?htmlEntry:format==='single-file'?'out/'+id+'.html':'out/'+id+'/index.html');
  if(format!=='project'&&path.dirname(path.resolve(project,output))===project)throw Error('DELIVERY_OUTPUT: explicit exports belong in an output folder');
- if(command==='generate'&&format!=='project'&&hasProjectPreviewHost(fs.readFileSync(path.join(project,'index.html'),'utf8'))){
+ if(command==='generate'&&format!=='project'&&hasProjectPreviewHost(fs.readFileSync(path.join(project,htmlEntry),'utf8'))){
   exportOffline(project,{title,format:'project'});
  }
  const report=exportOffline(project,{title,output,format,includeSources:!args.includes('--no-sources')});
@@ -300,13 +306,22 @@ function compile(){
  return {input,common,expanded,pattern:pattern.id,navigationMode:navigation?.id,layoutSelection};
 }
 try{
- if(command==='entry'){console.log(JSON.stringify(inspectDelivery(project),null,2));}
+ if(command==='init'){
+  const options=parseArgs(args);
+  for(const [key,argument] of Object.entries(options)){
+   if(key==='i18n' ? argument!==true : !['artifact-folder','project-dir','name','input'].includes(key)||typeof argument!=='string'||!argument.trim()){
+    throw Error('Unknown or incomplete init option: --'+key);
+   }
+  }
+  console.log(JSON.stringify(initPageProject({artifactFolder:options['artifact-folder'],projectDir:options['project-dir'],name:options.name,inputFile:options.input,multilingual:options.i18n===true}),null,2));
+ }
+ else if(command==='entry'){console.log(JSON.stringify(inspectDelivery(project),null,2));}
  else if(command==='compile'||command==='generate'){
  let layoutSelection;
- if(command==='generate'){markDelivery(project,'building');assertSingleEntry(project);}
+ if(command==='generate'){markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);}
  if(args.includes('--low-level')){if(args.includes('--revision'))throw Error('--revision is for page-input projects');if(command==='compile')throw Error('Low-level mode uses existing inputs directly');if(fs.existsSync(path.join(project,'.text-to-ui/input-mode.json'))&&read(path.join(project,'.text-to-ui/input-mode.json')).mode==='consumer')throw Error('INPUT_MODE_CONFLICT');const task=value('--task');if(!task)throw Error('--low-level requires --task');run('generate-compliant-page.mjs',['--project',project,'--repo',ROOT,'--skill-root',ROOT,'--task',task,...(value('--pattern')?['--pattern',value('--pattern')]:[])]);}
  else {const c=compile();layoutSelection=c.layoutSelection;if(command==='compile'){console.log(JSON.stringify({ok:true,skill:'text-to-ui-html-new',pattern:c.pattern,navigationMode:c.navigationMode,compiled:'.text-to-ui/compiled'}));process.exit(0);}run('generate-compliant-page.mjs',[...c.common,'--project',project,'--blueprint',path.join(c.expanded,'page-blueprint.json'),'--content-recipes',path.join(c.expanded,'page-content-recipes.json'),'--bindings',path.join(c.expanded,'page-bindings.json'),'--page-css',path.join(project,'styles/page-composition.css')]);}
  const report=exportPreview();if(layoutSelection)json(path.join(project,'.text-to-ui/layout-selection.json'),layoutSelection);json(path.join(project,'.text-to-ui/skill.json'),{name:'text-to-ui-html-new',version:'0.1.1'});console.log(JSON.stringify({ok:true,...report}));
- }else if(command==='export'){markDelivery(project,'building');assertSingleEntry(project);console.log(JSON.stringify({ok:true,...exportPreview()}));}
- else console.log('page.mjs entry --project <dir> | compile|generate --project <dir> | generate [--revision] | generate --low-level --task <task> | export --project <dir> [--format project|multi-file|single-file] [--out <path>]');
+ }else if(command==='export'){markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);console.log(JSON.stringify({ok:true,...exportPreview()}));}
+ else console.log('page.mjs init --name <slug> [--artifact-folder <dir> | --project-dir <dir>] [--input <page-input.json>] [--i18n] | build --project <dir> | entry --project <dir> | compile|generate --project <dir> | generate [--revision] | generate --low-level --task <task> | export --project <dir> [--format project|multi-file|single-file] [--out <path>]');
 }catch(e){if(['generate','export'].includes(command)){try{markDelivery(project,'failed',null,e.message);}catch{}}console.error(e.message);if(/RUNTIME_RESOURCE_LOAD|EXTERNAL_RESOURCE/.test(e.message))console.error('下一步：离线交付不支持真实服务调用；明确原型演示与服务接入边界，不另写整页 HTML 绕过。');else if(/UNKNOWN_COMPOSITION|unsupported kind|bypasses the component|module requires/.test(e.message))console.error('下一步：先查询公开接口；若缺少业务编排，使用 business-module.mjs init 在现有分组内扩展，再重新生成同一项目。');process.exitCode=1;}

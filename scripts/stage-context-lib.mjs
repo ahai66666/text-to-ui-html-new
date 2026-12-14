@@ -43,7 +43,7 @@ export function makePageBrief(packet, contextPath = null) {
     query: 'node "<RULES_ROOT>/scripts/query-resources.mjs" --workflow '+packet.route.workflowRouteId+' --stage "<stage>" --context "<context.json>" --view api --out-dir "<task-pack-dir>"',
     stages: packet.workflowPolicy?.stages || Object.keys(stageCards),
     modelInputs: ["page-blueprint.json", "page-content-recipes.json", "page-bindings.json", "styles/page-composition.css"],
-    scriptOutputs: ["components/", "styles/index.css", "styles/base.css", "styles/style-manifest.json", "index.html", "main.js", "generated-page.js", "generated-entry.js"],
+    scriptOutputs: ["components/", "styles/index.css", "styles/base.css", "styles/style-manifest.json", "index.coremail.html", "main.js", "generated-page.js", "generated-entry.js"],
     delivery: "动态页面引用独立组件；main.js 统一加载 styles/index.css；Pattern 与组件内部由共享运行时负责。",
     handoff: "验收页面后生成 html-handoff.json；需要画板时交给独立 text-to-ui-pixso。"
   };

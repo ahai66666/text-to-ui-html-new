@@ -138,7 +138,7 @@ test('disclosure text slots survive the complete consumer generation pipeline',t
  input.id='disclosure-slots';input.groups.find(group=>group.id==='preferences').children=[{id:'disclosure',use:'accordion',options:{contentId:'real-panel'},slots:{label:'业务分组',content:'业务内容 & 详情'},behavior:'disclose'}];
  input.interactions=[{id:'disclose',kind:'component-native',triggers:['disclosure'],outcome:'展开业务内容'}];
  fs.writeFileSync(path.join(dir,'page-input.json'),JSON.stringify(input));const response=run('page.mjs',['generate','--project',dir]);assert.equal(response.status,0,response.stderr);
- const rendered=fs.readFileSync(path.join(dir,'generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.existsSync(path.join(dir,'index.html')));
+ const rendered=fs.readFileSync(path.join(dir,'generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.existsSync(path.join(dir,'index.coremail.html')));
 });
 
 test('explicit Pattern B Titlebar owns the detail action and replaces the structural default', t => {

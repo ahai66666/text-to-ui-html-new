@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { parseArgs } from "./navigation-index-lib.mjs";
 import { assertDynamicPageHost, verifyPageComponents } from "./prepare-page-components.mjs";
-import { hasProjectPreviewHost, projectPreviewDirectory } from "./project-preview-host.mjs";
+import { hasProjectPreviewHost, projectEntryName, projectPreviewDirectory } from "./project-preview-host.mjs";
 import { verifyPageStyles } from "./prepare-page-styles.mjs";
 import { inspectHtmlArtifact } from "./html-artifact-graph.mjs";
 import { readPageBlueprint } from "./page-blueprint.mjs";
@@ -68,8 +68,9 @@ for(const module of manifest.pageModules||[]) {
   if(hash(fs.readFileSync(resolve(module.path)))!==module.sha256)throw new Error("Business module changed: "+module.path);
   run("validate-page-composite-boundaries.mjs",["--source",resolve(module.path)]);
 }
-const graph=inspectHtmlArtifact(path.join(root,"index.html"),{projectRoot:root});
-const projectPreview = hasProjectPreviewHost(fs.readFileSync(path.join(root,"index.html"), "utf8"));
+const htmlEntry=path.join(root,projectEntryName(root));
+const graph=inspectHtmlArtifact(htmlEntry,{projectRoot:root});
+const projectPreview = hasProjectPreviewHost(fs.readFileSync(htmlEntry, "utf8"));
 const graphStyles = projectPreview ? projectPreviewDirectory + "/styles/app.css" : "styles/index.css";
 if (!graph.stylesheets.includes(path.join(root, graphStyles))) throw new Error("Page graph does not load " + graphStyles);
 if (projectPreview) {

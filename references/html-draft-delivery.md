@@ -6,7 +6,7 @@ temporary file that can remain hidden while Pixso is being generated.
 ## Required order
 
 1. Write the draft to the approved delivery directory, normally
-   `<workspace>/outputs/<slug>/index.html` (or the user-configured output root).
+   `<artifact-folder>/<slug>/index.coremail.html`. Existing projects use the path returned by `page.mjs entry`.
    The draft uses dynamic rendering from the start: index.html is an empty host, components/ is separate, and page/mount modules are external. Styles live in styles/ and load once through main.js; model-authored CSS is styles/page-composition.css. Keep asset and module references relative to the project.
 2. Run `node scripts/verify-html-artifact.mjs <absolute-html-path>` and fix
    every missing local asset before browser verification.

@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 import {parse} from '../vendor/acorn.mjs';
-import {projectPreviewDirectory,projectPreviewHost,sourcePageHost} from "./project-preview-host.mjs";
+import {projectEntryName,projectPreviewDirectory,projectPreviewHost,sourcePageHost} from "./project-preview-host.mjs";
 import {pageRuntimePaths} from './page-runtime-paths.mjs';
 const mime={'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf'};
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
@@ -8,10 +8,11 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 export function exportOffline(project,{title='页面',output,format='multi-file',includeSources=true}={}){
  if(!['project','multi-file','single-file'].includes(format))throw Error('OFFLINE_FORMAT: use project, multi-file or single-file');
  const inProject = format==='project';
- output ??= inProject?'index.html':format==='multi-file'?'out/preview/index.html':'out/页面.html';
  const outputFiles=new Map();
  const addFile=(name,content)=>{outputFiles.set(name,Buffer.isBuffer(content)?content:Buffer.from(content));};
  const root=fs.realpathSync(project),modules=new Map(),cssSeen=new Set(),assets=new Set(),active=new Set();
+ const htmlEntry=projectEntryName(root);
+ output ??= inProject?htmlEntry:format==='multi-file'?'out/preview/index.html':'out/页面.html';
  const inside=file=>{const real=fs.realpathSync(file);if(!real.startsWith(root+path.sep))throw Error('OFFLINE_PATH_ESCAPE: '+file);return real;};
  const resource=(ref,owner,target='html')=>{
   if(/^(data:|#)/.test(ref))return ref;
@@ -72,12 +73,12 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
  // Parse the final classic script as a syntax check before committing the artifact.
  parse(runtime,{ecmaVersion:'latest',sourceType:'script'});
  const head=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-to-ui-skill" content="text-to-ui-html-new@0.1.1"><title>${esc(title)}</title>`;
- const rootEntry=path.join(root,'index.html');
+ const rootEntry=path.join(root,htmlEntry);
  const html=inProject?projectPreviewHost(fs.readFileSync(inside(rootEntry),'utf8')):format==='single-file'
   ? `${head}<style>${style.replace(/<\/style/gi,'<\\/style')}</style></head><body><div id="app"></div><script>${runtime.replace(/<\/script/gi,'<\\/script')}</script></body></html>\n`
   : `${head}<link rel="stylesheet" href="./styles/app.css"></head><body><div id="app"></div><script defer src="./runtime/app.js"></script></body></html>\n`;
  const out=path.resolve(root,output);
- if(inProject ? out!==rootEntry : !out.startsWith(root+path.sep)||!out.endsWith('.html')||out===rootEntry)throw Error('OFFLINE_OUTPUT: project mode uses index.html; explicit exports use a separate HTML path');
+ if(inProject ? out!==rootEntry : !out.startsWith(root+path.sep)||!out.endsWith('.html')||out===rootEntry)throw Error('OFFLINE_OUTPUT: project mode uses '+htmlEntry+'; explicit exports use a separate HTML path');
  const outDir=inProject?path.join(root,projectPreviewDirectory):path.dirname(out);
  if(inProject && [rootEntry,outDir,path.dirname(outDir)].some(file=>fs.lstatSync(file,{throwIfNoEntry:false})?.isSymbolicLink()))throw Error('OFFLINE_OUTPUT_ESCAPE: '+output);
  if(format==='multi-file'&&path.basename(out)!=='index.html')throw Error('OFFLINE_OUTPUT: multi-file entry must be <preview-directory>/index.html');
@@ -97,7 +98,7 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
  }else if(includeSources){
   const sourceFiles=new Set([...modules.keys(),...cssSeen,...assets]);
   // Retain the authored inputs as well as the exact executable dependency closure.
-  for(const name of ['index.html','page-input.json','page-blueprint.json','page-bindings.json','page-content-recipes.json','components/component-manifest.json','styles/style-manifest.json']){
+  for(const name of [htmlEntry,'page-input.json','page-blueprint.json','page-bindings.json','page-content-recipes.json','components/component-manifest.json','styles/style-manifest.json']){
    const file=path.join(root,name);if(fs.existsSync(file))sourceFiles.add(inside(file));
   }
   const componentManifest=path.join(root,'components/component-manifest.json');
@@ -114,7 +115,7 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
  }
  if(!inProject)addFile('README.md',`# ${title}\n\n直接用浏览器打开 index.html。无需服务、Vite 或 npm install；分享时请保留整个文件夹。\n\n界面仍由 runtime/app.js 在浏览器内动态生成，styles/app.css 和 assets/ 使用相对路径。${includeSources?' src/ 保留原始 ES 模块、CSS、资源及页面输入，用于维护；它不是双击预览入口。':''}\n\n重新导出：在已安装 text-to-ui-html-new 技能的环境中运行：\n\n\`\`\`sh\nnode "$HOME/.codex/skills/text-to-ui-html-new/scripts/page.mjs" export --project ./src --out out/preview/index.html\n\`\`\`\n\n浏览器可能限制 file:// 下的本地存储；是否支持跨次打开保留数据由具体业务实现与浏览器决定。\n`);
  const previewFiles=inProject
-  ? [['index.html',Buffer.from(html)],...[...outputFiles].map(([name,data])=>[projectPreviewDirectory+'/'+name,data])]
+  ? [[htmlEntry,Buffer.from(html)],...[...outputFiles].map(([name,data])=>[projectPreviewDirectory+'/'+name,data])]
   : [...outputFiles];
  report.files=Object.fromEntries(previewFiles.sort(([a],[b])=>a.localeCompare(b)).map(([name,data])=>[name,{sha256:digest(data),bytes:data.length}]));
  report.bundleSha256=digest(JSON.stringify(report.files));
@@ -129,7 +130,7 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
  }
  const parent=path.dirname(outDir),stage=fs.mkdtempSync(path.join(parent,'.offline-preview-'));
  let backup=null;
- const stagedHost=inProject?path.join(stage,'index.html'):null;
+ const stagedHost=inProject?path.join(stage,htmlEntry):null;
  try{
   for(const [name,data]of outputFiles){const file=path.join(stage,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,data);}
   fs.writeFileSync(path.join(stage,'preview-manifest.json'),JSON.stringify(report,null,2)+'\n');
@@ -137,7 +138,7 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
   backup=fs.mkdtempSync(path.join(parent,'.offline-previous-'));fs.rmdirSync(backup);fs.renameSync(outDir,backup);
   try{
    fs.renameSync(stage,outDir);
-   if(stagedHost)fs.renameSync(path.join(outDir,'index.html'),rootEntry);
+   if(stagedHost)fs.renameSync(path.join(outDir,htmlEntry),rootEntry);
   }catch(error){
    fs.rmSync(outDir,{recursive:true,force:true});
    fs.renameSync(backup,outDir);backup=null;throw error;

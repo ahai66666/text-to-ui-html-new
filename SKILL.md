@@ -1,6 +1,6 @@
 ---
 name: text-to-ui-html-new
-description: Generate or revise HarmonyOS PC HTML prototypes with controlled component interfaces and canonical Patterns. Use compact page inputs and generate projects that open directly through their root index.html without a server or Vite.
+description: Generate or revise HarmonyOS PC HTML prototypes with controlled component interfaces and canonical Patterns. Use compact page inputs and generate projects that open directly through their root index.coremail.html without a server or Vite.
 ---
 
 # Text to UI HTML New
@@ -19,9 +19,9 @@ description: Generate or revise HarmonyOS PC HTML prototypes with controlled com
 2. 按 Workflow → Task → Pattern 发现规则。Workflow 确定怎么做，Task 确定主要业务任务，Pattern 决定主页面布局。新页用 `discover-page.mjs --task "<任务>"`，Demo 规范化附加 `--workflow-route normalize-demo`；局部修改用已有项目的 Task 和 Pattern。发现结果提供当前 Pattern 的分段、槽位和滚动归属。新页或结构调整先确定区域职责、内容优先级和实际栏宽下的组合，再用 `consumer.mjs find "<用途>" --pattern <ID> --region <窗格>` 及 `describe <精确ID...> --context <语义>` 查询当前所需控件。有多个场景时选 context，精确能力别名可自动确定场景。
    涉及进入二级页面时，用同一发现命令加 `--interaction secondary-page`，读取第三级的二级页面组合规则和共享设计系统入口，保留主页面的 Pattern。
    发现结果含 `blockCandidates` 时，按页面实际需求用同一发现命令加 `--block <ID>` 提取一个组合规范。Task 与 Pattern 共同限定候选；局部修改沿用原组合。
-3. 将设计和组件选择写入 `page-input.json`，需要跨模块状态或动态内容时添加已声明的业务模块。系统固定参数由脚本补全；业务事实来自需求。
-4. 运行 `node "<RULES_ROOT>/scripts/page.mjs" generate --project "<PROJECT_DIR>"`。
-5. 双击项目根目录的 `index.html`，按 [离线预览检查](references/consumer-preview-check.md) 核对画面和关键操作。直接交付项目文件夹，预览与源码在同一目录。
+3. 新项目按 [本地构建与预览](references/offline-delivery.md) 初始化到产物目录，已有项目沿用原目录。将设计和组件选择写入 `page-input.json`。业务源码、Mock 和按需中英文资源采用 [消费输入的项目约定](references/consumer-input.md#项目代码mock-与中英文)。
+4. 运行 `node "<RULES_ROOT>/scripts/page.mjs" build --project "<PROJECT_DIR>"`。
+5. 用 `page.mjs entry` 确认正式入口并双击打开。新项目入口为 `index.coremail.html`。按 [离线预览检查](references/consumer-preview-check.md) 核对画面和关键操作。直接交付项目文件夹，预览与源码在同一目录。
 
 需要另外分享时，可按 [离线交付](references/offline-delivery.md) 导出单文件或独立文件夹。
 

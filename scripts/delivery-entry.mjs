@@ -1,8 +1,9 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+import {projectEntryName} from './project-preview-host.mjs';
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 function local(root,relative){if(typeof relative!=='string'||path.isAbsolute(relative))throw Error('DELIVERY_PATH_ESCAPE');const f=path.resolve(root,relative);if(!f.startsWith(root+path.sep))throw Error('DELIVERY_PATH_ESCAPE');let p=f;while(p!==root){if(fs.existsSync(p)&&fs.lstatSync(p).isSymbolicLink())throw Error('DELIVERY_SYMLINK');p=path.dirname(p);}return f;}
-export function competingHtml(project){return fs.readdirSync(project,{withFileTypes:true}).filter(e=>e.isFile()&&/\.html?$/i.test(e.name)&&e.name!=='index.html').map(e=>e.name);}
+export function competingHtml(project){const entry=projectEntryName(project);return fs.readdirSync(project,{withFileTypes:true}).filter(e=>e.isFile()&&/\.html?$/i.test(e.name)&&e.name!==entry).map(e=>e.name);}
 export function assertSingleEntry(project){const files=competingHtml(project);if(files.length)throw Error('UNMANAGED_HTML: '+files.join(', ')+'; migrate business logic into a declared module. Preserve reference pages under .text-to-ui/reference-pages/; do not delete user work.');}
 export function markDelivery(project,status,report=null,message=null){
  project=fs.realpathSync(project);const file=local(project,'.text-to-ui/delivery.json');fs.mkdirSync(path.dirname(file),{recursive:true});const old=fs.existsSync(file)?read(file):{};

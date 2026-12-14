@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import { sourcePageHost } from "./project-preview-host.mjs";
+import { projectEntryName, sourcePageHost } from "./project-preview-host.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -147,15 +147,16 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
 }
 
 export function assertDynamicPageHost(projectRoot) {
-  const file = path.join(projectRoot, "index.html");
-  if (!fs.existsSync(file)) throw new Error("Dynamic page requires index.html with #app and an external module");
+  const entry = projectEntryName(projectRoot);
+  const file = path.join(projectRoot, entry);
+  if (!fs.existsSync(file)) throw new Error("Dynamic page requires " + entry + " with #app and an external module");
   const html = sourcePageHost(fs.readFileSync(file, "utf8"));
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body\s*>/i)?.[1];
-  if (body === undefined || !/<script\b(?=[^>]*\btype=["']module["'])(?=[^>]*\bsrc=["'][^"']+["'])[^>]*>\s*<\/script>/i.test(body)) throw new Error("index.html must load an external ES module");
+  if (body === undefined || !/<script\b(?=[^>]*\btype=["']module["'])(?=[^>]*\bsrc=["'][^"']+["'])[^>]*>\s*<\/script>/i.test(body)) throw new Error(entry + " must load an external ES module");
   const mount = /<div\b(?=[^>]*\bid=["']app["'])[^>]*>\s*<\/div>/gi;
-  if (!mount.test(body)) throw new Error("index.html requires an empty #app mount");
+  if (!mount.test(body)) throw new Error(entry + " requires an empty #app mount");
   const remainder = body.replace(/<!--[\s\S]*?-->/g, "").replace(mount, "").replace(/<script\b(?=[^>]*\bsrc=["'][^"']+["'])[^>]*>\s*<\/script>/gi, "").trim();
-  if (remainder) throw new Error("index.html must be a host only; move screen markup into dynamic page/component modules");
+  if (remainder) throw new Error(entry + " must be a host only; move screen markup into dynamic page/component modules");
   return { host: file, mount: "#app", rendering: "dynamic-local-components" };
 }
 

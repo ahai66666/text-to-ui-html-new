@@ -4,7 +4,7 @@
 
 公开接口能表达 → 使用标准组件；能通过组合表达 → 组合现有组件；需要独立状态/事件/动态内容 → 在现有业务分组声明模块。仍不支持时报告准确缺口、保留进度，不能另写第二套完整 HTML。
 
-源码根 index.html、输出包 index.html 以及输出 src/ 中的源码快照可以并存，它们不是三套业务实现。正式预览以 `.text-to-ui/delivery.json` 登记的唯一入口为准。
+新项目的预览入口是项目根目录的 `index.coremail.html`。额外导出的离线目录和源码快照供分享与维护。正式预览以 `.text-to-ui/delivery.json` 登记的唯一入口为准。
 
 ## 创建业务模块
 
@@ -17,7 +17,7 @@ node <RULES_ROOT>/scripts/business-module.mjs init --project <PROJECT_DIR> \
   --query "实际检索用途"
 ```
 
-脚本先查询公开目录，保留原有 children 与控件，创建 page-components/ai-assistant/index.js、styles.css，并填写该组 module 声明。查询结果不等于候选已被拒绝；如有被审查拒绝的候选，记录真实原因。已有模块不会被覆盖，也不允许用此入口接管主导航外壳。
+脚本先查询公开目录，保留原有 children 与控件，在 `src/pages/<页面 ID>/components/ai-assistant/` 创建 `index.js` 和 `styles.css`，并填写该组 module 声明。已有 `index.html` 工程沿用 `page-components/`。查询结果不等于候选已被拒绝；如有被审查拒绝的候选，记录真实原因。已有模块不会被覆盖，也不允许用此入口接管主导航外壳。
 
 只编辑声明的业务模块与私有 CSS。使用 host 范围内的 DOM；保留标准控件身份、调用与样式，不手写按钮、输入框、SVG 或 Pattern。新增标准控件应先在当前组 children 中登记；动态渲染用 api.renderComponent(id, options, context?)，复用同组的消费场景。有多个场景时指明 context。
 
@@ -52,7 +52,7 @@ node <RULES_ROOT>/scripts/page.mjs entry --project <PROJECT_DIR>
 
 entry 返回正式路径及 ready/building/failed/stale 状态。它核对输出文件与源快照摘要，不代表自动完成业务或视觉验证。generate/export 成功才登记新的正式入口，失败保留此前产物并标记 failed，不能把旧页面当作本次成功。
 
-根目录除源码 index.html 外出现未登记 HTML，会阻止发布并提示迁移。已有手写页面先保留为参考，可放在 `.text-to-ui/reference-pages/`；提取其中业务逻辑到声明模块，再统一生成。不要直接删掉用户已有功能。该保护检查项目根目录，不声称扫描了所有深层业务资产。
+根目录出现正式入口以外的 HTML，会阻止发布并提示迁移。已有手写页面先保留为参考，可放在 `.text-to-ui/reference-pages/`；提取其中业务逻辑到声明模块，再统一生成。不要直接删掉用户已有功能。该保护检查项目根目录，不声称扫描了所有深层业务资产。
 
 单文件导出仍为显式选项；最后一次成功的生成/导出决定唯一正式入口。其他旧输出作为历史保留，不自动删除。分享交付清单指定的完整文件夹，而不是让用户在多个“最终版”之间猜选。
 

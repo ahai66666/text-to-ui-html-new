@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { prepareProjectSources } from "./project-init.mjs";
+import { coremailEntryName, projectEntryName } from "./project-preview-host.mjs";
 
 const args = process.argv.slice(2);
 const valueFor = (flag) => { const index = args.indexOf(flag); return index >= 0 ? args[index + 1] : null; };
@@ -27,12 +29,16 @@ fs.mkdirSync(scriptsRoot, { recursive: true });
 const writeNew = (name, content) => { const file = path.join(projectRoot, name); if (!fs.existsSync(file)) fs.writeFileSync(file, content); };
 const entry = valueFor('--entry') || './generated-entry.js';
 if (path.isAbsolute(entry) || entry.split(/[\\/]/).includes('..')) throw new Error('--entry must be inside the project');
-writeNew('index.html', '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作台</title></head><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>');
+const htmlEntry = projectEntryName(projectRoot);
+const pageId = valueFor("--page-id");
+if (htmlEntry === coremailEntryName && pageId) prepareProjectSources(projectRoot, pageId);
+writeNew(htmlEntry, '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作台</title></head><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>');
 writeNew('main.js', `import "./styles/index.css";\nimport { mountGeneratedPage } from ${JSON.stringify(entry.startsWith('./') ? entry : './' + entry)};\nmountGeneratedPage();\n`);
 const verifyPath = path.join(scriptsRoot, "verify.mjs");
 if (!fs.existsSync(verifyPath)) fs.writeFileSync(verifyPath, `import fs from "node:fs";
 import path from "node:path";
-const required = ["index.html", "html-page-manifest.json", "page-bindings.json", "page-blueprint.json", "page-content-recipes.json"];
+const inputRoot = fs.existsSync(path.resolve(".text-to-ui/compiled/page-blueprint.json")) ? ".text-to-ui/compiled" : ".";
+const required = [${JSON.stringify(htmlEntry)}, "html-page-manifest.json", ...["page-bindings.json", "page-blueprint.json", "page-content-recipes.json"].map(file => path.join(inputRoot, file))];
 const missing = required.filter((file) => !fs.existsSync(path.resolve(file)));
 if (missing.length) { console.error(JSON.stringify({ status: "blocked", gate: "generated-artifacts", missing }, null, 2)); process.exit(1); }
 console.log(JSON.stringify({ status: "preflight-ready", message: "Artifact inputs are complete. This command does not start a browser or replace verify-fast-preview runtime evidence." }, null, 2));

@@ -224,6 +224,7 @@ if (flag("scaffold") || !fs.existsSync(path.join(projectRoot, "package.json"))) 
     "--project", projectRoot,
     "--repo", repoRoot,
     "--components-root", projectRoot,
+    "--page-id", readJson(blueprintPath).id,
     "--entry", `./${path.relative(projectRoot, finalPaths.entry).replaceAll(path.sep, "/")}`
   ], "project scaffold");
 }

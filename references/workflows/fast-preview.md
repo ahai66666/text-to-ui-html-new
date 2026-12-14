@@ -8,6 +8,6 @@ Every preview follows the dynamic component workflow in references/routes/new-pa
 4. Install/build with the available environment, open the HTTP preview, and await #app.__tuiReady.
 5. Inspect Pattern geometry, component evidence, primary interaction, overlays and keyboard recovery. Show the same preview for feedback.
 
-Required outputs include an empty-host index.html, components/component-manifest.json, generated-page.js, generated-entry.js, styles/index.css, styles/base.css, styles/page-composition.css, styles/style-manifest.json, component-usage.json and html-page-manifest.json. Full Context Packets and material receipts remain machine inputs.
+Required outputs include a managed HTML host (index.coremail.html for new projects, index.html for existing projects), components/component-manifest.json, generated-page.js, generated-entry.js, styles/index.css, styles/base.css, styles/page-composition.css, styles/style-manifest.json, component-usage.json and html-page-manifest.json. Full Context Packets and material receipts remain machine inputs.
 
 Generation or build success is not browser evidence. Provisional components stay provisional. Formal release follows workflows/release-validation.md after direction approval.

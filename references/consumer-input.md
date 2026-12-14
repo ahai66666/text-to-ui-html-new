@@ -2,6 +2,13 @@
 
 读取本文件一次，再按需 describe 当前组件。查询结构：`consumer.mjs list|find|describe`；使用 `describe toolbar-icon-action --context toolbar-action` 区分有歧义的工具栏按钮。
 
+## 项目代码、Mock 与中英文
+
+- 项目根目录的 `page-input.json` 声明页面、组件和交互。页面模块与私有样式放 `src/pages/<页面 ID>/`；工具生成的业务分组模块放在其中的 `components/`。项目素材放 `src/assets/uploads/`。生成器管理的 `main.js`、`generated-*.js`、`components/` 和 `styles/` 用于构建。
+- 页面通过 `src/api/<业务>.js` 的异步接口获取业务数据，Mock 放在 `src/api/mock/`，由服务模块导入。保持筛选、分页与返回形状一致，页面按同一接口处理加载、空结果和错误。静态菜单等 UI 配置可留在所属模块。离线预览使用本地 Mock。
+- 需要中英双语时，初始化加 `--i18n`。在 `src/i18n/locales/zh-cn.js` 和 `en.js` 维护成对的 `msg.页面.分类.语义` 键。build 校验两份词典的键集。词典放界面文案、提示、空态、可访问名称和枚举显示名；邮件主题、正文、联系人等使用服务返回的原文。页面模块调用 `createI18n()` 的 `t()` 与 `subscribe()`，在语言变更时更新已有控件并保持业务状态。语言切换控件通过当前组声明的标准组件渲染。中文单语工程可以直接写中文。
+- `examples/coremail-inbox/` 演示服务、Mock、词典和页面模块的协作。构建与正式入口见 [本地构建与预览](offline-delivery.md)。
+
 ## 页面输入
 
 page-input.json 顶层：
@@ -107,4 +114,4 @@ Pattern B 的当前对象级操作优先写在顶层，例如 `"detailActions": 
 
 静态 JS import/export、项目内图片和 CSS url 自动打包。默认使用经典脚本；不支持循环模块、可变导出、运行时资源加载、动态 import、import.meta。未支持依赖明确报错。复杂业务模块需遵守这些边界。
 
-修改时编辑 page-input.json 和声明的业务文件，重新运行 generate 后打开项目根目录的 `index.html`。需要独立文件夹或单文件 HTML 时按需导出。
+修改时编辑 page-input.json 和声明的业务文件，重新运行 build 后按 `page.mjs entry` 打开项目根目录的正式预览。需要独立文件夹或单文件 HTML 时按需导出。

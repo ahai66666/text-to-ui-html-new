@@ -27,7 +27,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "97ba4e59fed3acdcedeeb2fe2c3322e522493f97a60fe319544182c8bded2752",
+      "materialsDigest": "23aa9e8d50a71d1e9eec39507b4ba685dd1e2e8229bbe3bee99586ce31d27c63",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -105,7 +105,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "ed2373f076bbd61d55748ad708c0557a297ca936bd58ab4a6bcf25f9d67336b3"
+          "sha256": "df45b24a6a4a7ad15a4126502e4317bf7f56cbfd2c090008e1ad86d7df8279aa"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
@@ -159,14 +159,14 @@
           "path": "skill-support/references/workflows/fast-preview.md",
           "role": "validation",
           "required": true,
-          "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d"
+          "sha256": "22c43654275a46f959fcc0972103e97fdf8ad3ad5a693dff6200414f413808e8"
         }
       ]
     },
     "micro-revision": {
       "id": "micro-revision",
       "dynamicMaterials": [],
-      "materialsDigest": "9b52fe24fe9e0f51f58c015939e59e111d61d154321afdee1dae6c510bc4d744",
+      "materialsDigest": "8b06e855a94f7ed4f109d1a7151580b450cd6b208877f0edd3ae83b35cbba01e",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -208,7 +208,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "ed2373f076bbd61d55748ad708c0557a297ca936bd58ab4a6bcf25f9d67336b3"
+          "sha256": "df45b24a6a4a7ad15a4126502e4317bf7f56cbfd2c090008e1ad86d7df8279aa"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -251,7 +251,7 @@
     "skill-maintenance": {
       "id": "skill-maintenance",
       "dynamicMaterials": [],
-      "materialsDigest": "7d91eff4067fa3be52bfe836b5921aa6ff9c71e47f5ef434b438f98d8935274b",
+      "materialsDigest": "50a25a328b4e03d69289c244e5cf586edb7cdbbde05df6d5d6e5f1e3786e87e1",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -299,7 +299,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "ed2373f076bbd61d55748ad708c0557a297ca936bd58ab4a6bcf25f9d67336b3"
+          "sha256": "df45b24a6a4a7ad15a4126502e4317bf7f56cbfd2c090008e1ad86d7df8279aa"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -342,7 +342,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "1afd6692d49f0adb1835a355211e50b080f594ad7b8b5eca58c37818a4f92576",
+      "materialsDigest": "8c4549d378d83ac5ae562f6c6e3ce28ba71d7c66050af931b19f293a59c70fe3",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -420,7 +420,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "ed2373f076bbd61d55748ad708c0557a297ca936bd58ab4a6bcf25f9d67336b3"
+          "sha256": "df45b24a6a4a7ad15a4126502e4317bf7f56cbfd2c090008e1ad86d7df8279aa"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
@@ -474,10 +474,10 @@
           "path": "skill-support/references/workflows/fast-preview.md",
           "role": "validation",
           "required": true,
-          "sha256": "df11e0ea0417ac8be1fbf072ad6f2183be6c6f1a3075e30df55446ef40c5264d"
+          "sha256": "22c43654275a46f959fcc0972103e97fdf8ad3ad5a693dff6200414f413808e8"
         }
       ]
     }
   },
-  "indexDigest": "2603fa3836a430ef7979f3901af4557ccec19353704748fb6f24e68376097d77"
+  "indexDigest": "2ae1abd41b3018b8d458230621928612f8aba4ba77feb85c5e64c5f42d579720"
 }

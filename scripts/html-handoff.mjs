@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {spawnSync} from "node:child_process";
+import {projectEntryName} from "./project-preview-host.mjs";
 import {collectProjectDependencies,projectFile,sha256} from "./artifact-dependencies.mjs";
 import {verifySharedData} from "./shared-data.mjs";
 const ownRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -40,7 +41,7 @@ export function verifyHandoff({projectRoot,handoffPath,skillRoot=ownRoot}){
  }
  return h;
 }
-export function createHandoff({projectRoot,url,evidencePath,entry="index.html",output=null,skillRoot=ownRoot}){
+export function createHandoff({projectRoot,url,evidencePath,entry=projectEntryName(projectRoot),output=null,skillRoot=ownRoot}){
  projectRoot=path.resolve(projectRoot);
  if(!url||!/^https?:\/\//.test(url))throw new Error("Provide actual HTTP --url");
  if(!evidencePath)throw new Error("Provide --evidence <validation-evidence.json>");
@@ -67,7 +68,7 @@ export function createHandoff({projectRoot,url,evidencePath,entry="index.html",o
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const command=process.argv[2],args=process.argv.slice(3),at=k=>{const i=args.indexOf(k);return i<0?null:args[i+1];};
  const projectRoot=path.resolve(at("--project")||process.cwd());
- if(command==="create")console.log(json({ok:true,...createHandoff({projectRoot,url:at("--url"),evidencePath:at("--evidence"),entry:at("--entry")||"index.html",output:at("--out")})}));
+ if(command==="create")console.log(json({ok:true,...createHandoff({projectRoot,url:at("--url"),evidencePath:at("--evidence"),entry:at("--entry")||projectEntryName(projectRoot),output:at("--out")})}));
  else if(command==="check"){const h=verifyHandoff({projectRoot,handoffPath:at("--handoff")});console.log(json({ok:true,producer:h.producer,dependencyDigest:h.dependencies.digest,viewport:h.viewport}));}
  else throw new Error("html-handoff.mjs create --project <root> --url <url> --evidence <relative-json> | check --project <root> --handoff <file>");
 }

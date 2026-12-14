@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+import {coremailEntryName,projectEntryName} from './project-preview-host.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export function initBusinessModule({project,group,name,reason,query}) {
  project=fs.realpathSync(project);
@@ -8,10 +9,15 @@ export function initBusinessModule({project,group,name,reason,query}) {
  if(!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(group||'')||!/^[a-z][a-z0-9-]*$/.test(name||'')||!reason?.trim()||!query?.trim())throw Error('Provide --name, --reason and --query');
  const groups=input.groups?.filter(g=>g.id===group)||[];if(groups.length!==1)throw Error('Choose exactly one existing group');
  const target=groups[0];if(target.region==='primary-navigation')throw Error('MODULE_PATTERN_OWNED: choose a business content group, not the navigation shell');if(target.module)throw Error('MODULE_EXISTS: edit the declared module');
- const dir=safe('page-components/'+name);if(fs.existsSync(dir))throw Error('Preserve existing module directory');
+ const pageId=input.id;
+ if(!/^[a-z][a-z0-9-]*$/.test(pageId||''))throw Error('Invalid page id');
+ const moduleBase=projectEntryName(project)===coremailEntryName?'src/pages/'+pageId+'/components':'page-components';
+ const relativeDir=moduleBase+'/'+name;
+ const dir=safe(relativeDir);if(fs.existsSync(dir))throw Error('Preserve existing module directory');
  const found=spawnSync(process.execPath,[path.join(root,'scripts/consumer.mjs'),'find',query],{encoding:'utf8'});if(found.status!==0)throw Error(found.stderr);
- const source='page-components/'+name+'/index.js',stylesheet='page-components/'+name+'/styles.css';
- const code=`import {createModuleState} from '../../components/_runtime/packages/components-html/src/shared/business-module.js';
+ const source=relativeDir+'/index.js',stylesheet=relativeDir+'/styles.css';
+ const statePath=path.relative(dir,safe('components/_runtime/packages/components-html/src/shared/business-module.js')).split(path.sep).join('/');
+ const code=`import {createModuleState} from ${JSON.stringify(statePath)};
 
 // Extend this group's business behavior; the compiler renders its existing controls.
 export function mount(host, api) {

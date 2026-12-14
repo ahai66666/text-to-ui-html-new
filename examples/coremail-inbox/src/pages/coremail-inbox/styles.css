@@ -1,0 +1,18 @@
+[data-composition-id="mail-list"] .coremail-language {
+  margin-block: var(--space-2);
+}
+[data-composition-id="mail-list"] .coremail-list-status,
+[data-composition-id="mail-reader"] .coremail-sender {
+  color: var(--color-text-muted);
+  margin-block: var(--space-3);
+}
+[data-composition-id="mail-list"] .coremail-message-list {
+  display: grid;
+  gap: var(--space-1);
+}
+[data-composition-id="mail-reader"] .coremail-subject {
+  margin-block: var(--space-3);
+}
+[data-composition-id="mail-reader"] .coremail-body {
+  color: var(--color-text);
+}

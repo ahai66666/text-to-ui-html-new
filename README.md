@@ -10,12 +10,14 @@ Unzip `text-to-ui-html-new-0.1.1.zip` under your model tool's skill directory. K
 node scripts/consumer.mjs find "button"
 node scripts/consumer.mjs describe button --context page-primary-action
 node scripts/discover-page.mjs --task "设置"
-node scripts/page.mjs generate --project /path/to/page-project
+node scripts/page.mjs init --artifact-folder /path/to/artifacts --name coremail-inbox
+# Author page-input.json and the business files before building.
+node scripts/page.mjs build --project /path/to/artifacts/coremail-inbox
 ```
 
-The project contains a user-owned page-input.json. Read references/consumer-input.md for its format. Open the project's root `index.html` directly. It mounts the component and Pattern implementations using local assets in `.text-to-ui/preview/`. Keep the project folder together. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md for optional single-file and separate-folder exports.
+The project contains a user-owned page-input.json. Read references/consumer-input.md for its format. Write the authored business code under `src/`. Open the project's root `index.coremail.html` directly. Existing projects with `index.html` keep that root entry. It mounts the component and Pattern implementations using local assets in `.text-to-ui/preview/`. Keep the project folder together. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md for optional single-file and separate-folder exports.
 
-The optional examples ZIP includes four Pattern inputs and their root `index.html` previews. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. Preview uses a local server; delivered page HTML does not.
+The optional examples ZIP includes the Pattern samples and a bilingual Coremail inbox, each with its root `index.coremail.html` preview. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. Preview uses a local server; delivered page HTML does not.
 
 ## Boundaries
 
