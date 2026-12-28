@@ -323,7 +323,7 @@ try{
   if(fs.existsSync(outDir))throw Error('PACKAGE_OUTPUT_EXISTS: '+outDir);
   fs.mkdirSync(outDir,{recursive:true});
   const copied=[];
-  for(const item of [entryName,previewDir,'src','page-input.json','README.md']){
+  for(const item of [entryName,previewDir,'src','page-input.json','README.md','AGENTS.md']){
    const srcPath=path.join(realProject,item);
    if(!fs.existsSync(srcPath))continue;
    const destPath=path.join(outDir,item);
