@@ -25,6 +25,11 @@
       "pixsoTarget": "Badge"
     },
     {
+      "id": "status-tag",
+      "logicalName": "Status Tag/Default",
+      "pixsoTarget": "Status Tag"
+    },
+    {
       "id": "breadcrumb",
       "logicalName": "Breadcrumb/Default",
       "pixsoTarget": "Breadcrumb"
@@ -68,11 +73,6 @@
       "id": "input",
       "logicalName": "Input/White Surface/Default",
       "pixsoTarget": "Input"
-    },
-    {
-      "id": "menubar",
-      "logicalName": "Menubar/Default",
-      "pixsoTarget": "Menubar"
     },
     {
       "id": "number-selector",

@@ -6,7 +6,7 @@ import { iconDirectory, iconKeyword, iconPair, projectIconFile, requestedIcons, 
 
 const defaultBase = "https://octo.hdesign.huawei.com";
 
-export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout = 10000 } = {}) {
+export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout = 10000, offline = false } = {}) {
   root = fs.realpathSync(root);
   const aliases = requestedIcons(root);
   const cached = aliases.filter(alias => iconPair(root, alias));
@@ -18,6 +18,10 @@ export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout =
     directory: path.join(root, iconDirectory)
   });
   if (!newAliases.length) return summary();
+  if (offline || process.env.TUI_OFFLINE_ICONS === "1") {
+    provider = "offline-skipped";
+    return summary();
+  }
 
   function request(endpoint, params = {}, ms = timeout) {
     const url = new URL("/assetRepository/iconPlus/" + endpoint, baseUrl);
@@ -28,7 +32,8 @@ export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout =
     });
   }
 
-  // Outside the intranet the existing icon geometry is the fallback.
+  // Connectivity probe (5s, aligned with gts-ep-coder): returns parsed config, or null when unreachable.
+  // Outside the intranet, automatically falls back to built-in Lucide icons without failing.
   const config = await request("getConfig", {}, Math.min(timeout, 5000)).catch(() => null);
   provider = config ? "reachable" : "unreachable";
   if (!config) return summary();
@@ -37,7 +42,11 @@ export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout =
   const array = value => Array.isArray(value) ? value : value ? [value] : [];
   const search = await request("getIconInfo", {
     keyword: [...keywords].join(","), topK: "5", source_id: "6", group_id: "74,77,93"
-  });
+  }).catch(() => null);
+  if (!search) {
+    provider = "search-unavailable";
+    return summary();
+  }
   const byKeyword = new Map();
   for (const { keyword, icons } of array(search)) {
     const requested = [...keywords].find(name => name.toLowerCase() === String(keyword).toLowerCase());
@@ -97,21 +106,29 @@ export async function fetchProjectIcons(root, { baseUrl = defaultBase, timeout =
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2), options = new Map();
-    for (let index = 0; index < args.length; index += 2) {
-      const [flag, value] = args.slice(index, index + 2);
+    if (!args.length || args.includes("--help") || args.includes("-h")) {
+      console.log('Usage: fetch-icons.mjs --dir "<project>" [--base-url <url>] [--timeout <ms>] [--offline]');
+      process.exit(0);
+    }
+    let offline = false;
+    for (let index = 0; index < args.length; index++) {
+      const flag = args[index];
+      if (flag === "--offline") { offline = true; continue; }
+      const value = args[++index];
       if (!["--dir", "--base-url", "--timeout"].includes(flag) || !value || value.startsWith("--")) {
         throw new Error("Unknown or incomplete option " + flag);
       }
       options.set(flag, value);
     }
-    if (!options.has("--dir")) throw new Error('Usage: fetch-icons.mjs --dir "<project>" [--base-url <url>] [--timeout <ms>]');
+    if (!options.has("--dir")) throw new Error('Usage: fetch-icons.mjs --dir "<project>" [--base-url <url>] [--timeout <ms>] [--offline]');
     const timeout = Number(options.get("--timeout") ?? 10000);
     if (!Number.isInteger(timeout) || timeout < 1 || timeout > 120000) throw new Error("Invalid icon request timeout");
-    const report = await fetchProjectIcons(options.get("--dir"), { baseUrl: options.get("--base-url"), timeout });
+    const report = await fetchProjectIcons(options.get("--dir"), { baseUrl: options.get("--base-url"), timeout, offline });
     console.log("RESULT: OK");
     console.log(`RESOLVED: ${report.resolved.length}, MISSED: ${report.missed.length}, CACHED: ${report.cached.length}`);
     if (report.missed.length) console.log("MISSED_LIST: " + report.missed.join(", "));
     console.log("ICONPLUS: " + report.provider);
+    if (report.missed.length || report.provider !== "reachable") console.log("FALLBACK: lucide");
     console.log("ICONS_DIR: " + report.directory);
   } catch (error) {
     console.error("RESULT: FAIL | " + error.message);

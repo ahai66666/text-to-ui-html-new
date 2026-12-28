@@ -89,7 +89,8 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
  parse(runtime,{ecmaVersion:'latest',sourceType:'script'});
  const head=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-to-ui-skill" content="text-to-ui-html-new@0.1.1"><title>${esc(title)}</title>`;
  const rootEntry=path.join(root,htmlEntry);
- const html=inProject?projectPreviewHost(fs.readFileSync(inside(rootEntry),'utf8'),previewDirectory):format==='single-file'
+ const hostedHtml=inProject?projectPreviewHost(fs.readFileSync(inside(rootEntry),'utf8'),previewDirectory).replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(title)}</title>`):null;
+ const html=inProject?hostedHtml:format==='single-file'
   ? `${head}<style>${style.replace(/<\/style/gi,'<\\/style')}</style></head><body><div id="app"></div><script>${runtime.replace(/<\/script/gi,'<\\/script')}</script></body></html>\n`
   : `${head}<link rel="stylesheet" href="./styles/app.css"></head><body><div id="app"></div><script defer src="./runtime/app.js"></script></body></html>\n`;
  const out=path.resolve(root,output);
@@ -128,7 +129,7 @@ export function exportOffline(project,{title='页面',output,format='multi-file'
   }
   addFile('src/package.json',JSON.stringify({private:true,type:'module'},null,2)+'\n');
  }
- if(!inProject)addFile('README.md',`# ${title}\n\n直接用浏览器打开 index.html。无需服务、Vite 或 npm install；分享时请保留整个文件夹。\n\n界面仍由 runtime/app.js 在浏览器内动态生成，styles/app.css 和 assets/ 使用相对路径。${includeSources?' src/ 保留原始 ES 模块、CSS、资源及页面输入，用于维护；它不是双击预览入口。':''}\n\n重新导出：在已安装 text-to-ui-html-new 技能的环境中运行：\n\n\`\`\`sh\nnode "$HOME/.codex/skills/text-to-ui-html-new/scripts/page.mjs" export --project ./src --out out/preview/index.html\n\`\`\`\n\n浏览器可能限制 file:// 下的本地存储；是否支持跨次打开保留数据由具体业务实现与浏览器决定。\n`);
+ if(!inProject)addFile('README.md',`# ${title}\n\n直接用浏览器打开 index.html。无需服务、Vite 或 npm install；分享时请保留整个文件夹。\n\n界面仍由 runtime/app.js 在浏览器内动态生成，styles/app.css 和 assets/ 使用相对路径。${includeSources?' src/ 保留原始 ES 模块、CSS、资源及页面输入，用于维护；它不是双击预览入口。':''}\n\n重新导出：在已安装 text-to-ui-html-new 技能的环境中运行（将 \`<RULES_ROOT>\` 替换为技能安装目录）：\n\n\`\`\`sh\nnode "<RULES_ROOT>/scripts/page.mjs" export --project ./src --out out/preview/index.html\n\`\`\`\n\n浏览器可能限制 file:// 下的本地存储；是否支持跨次打开保留数据由具体业务实现与浏览器决定。\n`);
  const previewFiles=inProject
   ? [[htmlEntry,Buffer.from(html)],...[...outputFiles].map(([name,data])=>[previewDirectory+'/'+name,data])]
   : [...outputFiles];

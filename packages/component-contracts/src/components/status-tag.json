@@ -1,0 +1,88 @@
+{
+  "id": "status-tag",
+  "logicalName": "Status Tag/Default",
+  "variants": [
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "neutral"
+  ],
+  "states": [
+    "default"
+  ],
+  "props": [
+    "label",
+    "tone",
+    "className"
+  ],
+  "slots": [
+    "label"
+  ],
+  "tokenRoles": [
+    "color.text",
+    "color.success",
+    "color.warning",
+    "color.danger",
+    "color.info",
+    "typography.body-m",
+    "spacing.component-gap"
+  ],
+  "source": "canonical-custom",
+  "status": "partial",
+  "implementations": {
+    "html": "packages/components-html/src/status-tag/index.js#render"
+  },
+  "visualAuthority": "apps/component-gallery/index.html#runtime-view",
+  "sourceStrategy": "canonical-custom",
+  "frameworks": {
+    "html": {
+      "status": "partial",
+      "source": "packages/components-html/src/status-tag/index.js#render"
+    }
+  },
+  "pixso": {
+    "status": "logical-mapping",
+    "libraryPage": "NewComponents",
+    "resolveGuidsAtRuntime": true,
+    "linkedInstanceRequired": true,
+    "variableReadbackRequired": true
+  },
+  "contractNotes": "圆点状态标签（8×8 语义圆点 + 4px 间距 + 一级文本色文字），无底色，语义颜色复用 Skill 标准状态色 Token（success / warning / danger / info / neutral）。",
+  "category": "display",
+  "categoryLabel": "展示类",
+  "order": 217,
+  "canonicalSection": "[data-runtime-category=\"display\"]",
+  "canonicalSelector": "#runtime-view [data-runtime-category=\"display\"] .tui-runtime-card__preview[data-fixture-id=\"fixture-status-tag\"]",
+  "specimens": [
+    {
+      "id": "default",
+      "variant": "success",
+      "state": "default"
+    }
+  ],
+  "fixtureId": "fixture-status-tag",
+  "surface": "white",
+  "sizing": "intrinsic",
+  "behaviors": [],
+  "iconSemantic": null,
+  "readiness": {
+    "sourceReady": true,
+    "contractReady": true,
+    "visualParity": false,
+    "behaviorParity": false,
+    "accessibilityParity": false,
+    "tokenParity": true
+  },
+  "legacyVisualGroup": "data-display",
+  "canonicalSpecimen": "gallery:display:status-tag",
+  "allowedStates": [
+    "default"
+  ],
+  "textRoles": [
+    "label:body-m"
+  ],
+  "iconSlots": [],
+  "iconAliases": [],
+  "comparisonGroup": "display"
+}

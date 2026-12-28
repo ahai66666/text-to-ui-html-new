@@ -1,8 +1,6 @@
-import { escapeHtml } from "./advanced-escapeHtml.js";
-import { closeOverlayHandler } from "./advanced-closeOverlayHandler.js";
-import { openOverlayHandler } from "./advanced-openOverlayHandler.js";
-import { attrs } from "./advanced-attrs.js";
-import { escapeOverlayHandler } from "./advanced-escapeOverlayHandler.js";
+import { escapeHtml } from "./core-escapeHtml.js";
+import { openOverlayHandler, closeOverlayHandler, escapeOverlayHandler } from "./overlay-handlers.js";
+import { attrs } from "./core-attrs.js";
 import { icon } from "./advanced-icon.js";
 
 export const overlayLayer = ({ id, componentId = id, triggerLabel, role = "dialog", title, subtitle = "", description, modifier = "", actions, actionSlot = "", titlebarSlot = "", content = "", extra = "" }) => {

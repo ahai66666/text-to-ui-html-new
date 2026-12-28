@@ -1,5 +1,5 @@
 import { renderMarkup } from '../shared/render-markup.js';
-import { attrs } from "../shared/advanced-attrs.js";
+import { attrs } from "../shared/core-attrs.js";
 
 export const kbd = () => `<kbd class="tui-component tui-kbd" ${attrs("kbd", "Kbd/Default")} data-typography-role="body-m">⌘ K</kbd>`;
 

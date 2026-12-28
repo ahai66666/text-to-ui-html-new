@@ -56,7 +56,6 @@
           "sub-tabs",
           "tree-view",
           "breadcrumb",
-          "menubar",
           "pagination",
           "accordion",
           "collapsible"
@@ -83,6 +82,7 @@
           "hover-card",
           "avatar",
           "badge",
+          "status-tag",
           "color-picker",
           "table",
           "progress"
@@ -147,5 +147,5 @@
       "specialized"
     ]
   },
-  "sourceDigest": "3fdc86e8aef0c7bbc9cb9454a3da9e11f23a9566bc41e8f723f8b66636e710c6"
+  "sourceDigest": "1d7bf3e751cd0f7e822eabd57ea884e406a0acf5749f5426a1faf0f9e0827797"
 }

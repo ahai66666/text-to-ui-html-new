@@ -1,13 +1,50 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT,catalog} from './consumer-lib.mjs';
 import {pageTitlebarPolicy} from './titlebar-scene.mjs';
 import {navigationSlotRequired} from './pattern-contract-lib.mjs';
-const pretty=process.argv.includes('--pretty');
-const args=process.argv.slice(2).filter(arg=>arg!=='--pretty');
+const rawArgs=process.argv.slice(2);
+if(!rawArgs.length||rawArgs.includes('--help')||rawArgs.includes('-h')){
+ console.log('discover-page.mjs --task "<任务>" [--pattern <ID>] [--pattern-reason "<原因>"] [--block <ID>] [--interaction secondary-page] [--capabilities <cap,...>] [--pretty]');
+ process.exit(0);
+}
+const pretty=rawArgs.includes('--pretty');
+const args=rawArgs.filter(arg=>arg!=='--pretty');
 const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts/resolve-context.mjs'),...args,'--discover','--repo',ROOT,'--skill-root',ROOT],{cwd:ROOT,encoding:'utf8',maxBuffer:20*1024*1024});
-if(cp.status!==0){console.error(cp.stderr||cp.stdout);process.exit(1);}
+if(cp.status!==0){
+ const err=cp.stderr||cp.stdout;
+ const taskIdx=args.indexOf('--task');
+ const query=taskIdx>=0?args[taskIdx+1]:'';
+ if(/No task route matches/.test(err)){
+  const routes=JSON.parse(fs.readFileSync(path.join(ROOT,'references/index/task-routes.source.json'),'utf8')).routes;
+  console.log(JSON.stringify({
+   matched:false,
+   query,
+   error:'NO_TASK_ROUTE_MATCH',
+   availableRoutes:routes.map(r=>({id:r.id,defaultPattern:r.layout,allowedPatterns:r.allowedPatterns,sampleAliases:r.aliases.slice(0,5)})),
+   next:`Choose a matching --task-route <id> or pass explicit --pattern <pattern-id> --capabilities <cap,...>, e.g.: node scripts/discover-page.mjs --task ${JSON.stringify(query||'自定义页面')} --pattern pattern-a-two-pane --capabilities titlebar,primary-navigation-item,button`
+  },null,pretty?2:0));
+  process.exit(0);
+ }
+ if(/Ambiguous task route/.test(err)){
+  const match=err.match(/Candidates:\s*([^.]+)/);
+  const candidates=match?match[1].split(',').map(s=>s.trim()).filter(Boolean):[];
+  console.log(JSON.stringify({
+   matched:false,
+   ambiguous:true,
+   query,
+   error:'AMBIGUOUS_TASK_ROUTE',
+   candidates,
+   next:candidates.length?`Rerun with --task-route ${candidates[0]} (or another candidate from candidates)`:'Rerun with --task-route <route-id>'
+  },null,pretty?2:0));
+  process.exit(0);
+ }
+ const errorLine=err.split('\n').find(line=>/^Error:/.test(line.trim()))||err.trim();
+ console.error(errorLine);
+ process.exit(1);
+}
 const c=JSON.parse(cp.stdout);
 if(!c.route?.allowedPatterns?.length)throw Error('Missing allowed Pattern decisions in resolved context');
 const pattern = c.layout.contract;

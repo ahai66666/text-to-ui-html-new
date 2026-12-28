@@ -28,12 +28,12 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "d2400795f6399b192c7f4a5f25c2d990bc98834411c6dc2f411c0778bebdef42",
+          "sha256": "6f6aebe81ffec3a551b9f2322b33990d2e2f707288bb69572b25dba87caa4eb0",
           "availability": "local"
         },
         {
           "path": "agents/openai.yaml",
-          "sha256": "f4a266079c501546395d58db8e550220b2445ba43b241bdc022b0c86ca928777",
+          "sha256": "6c63e55c025fbfa4bb5327477c732a6dc29e92d221ca5f30747691a8cd3cc4c3",
           "availability": "local"
         },
         {
@@ -58,52 +58,52 @@
         },
         {
           "path": "apps/component-gallery/contract-inspector.js",
-          "sha256": "6fc41d26e63829eaea5372104bca1a9c005a9379e201f7192ceff6a9eaff7f6a",
+          "sha256": "97d7e78c69bcd8776a4ca3297bc03b4520bdc01c5b17c89c895cc1036a46647e",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/design-component-mappings.json",
-          "sha256": "6ef01aa493aff241c8771e805f52c70d8312cf97637bdf724a1f30d65e60cc30",
+          "sha256": "8b59848d8b4c40ec848e7120dd23b635a59f9823adaf8c68c445714639640804",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/index.html",
-          "sha256": "0aa7d89254ef2d710b080e79a2d2e553766ffd0f1aea2f966d8de66dd46f3b1b",
+          "sha256": "660af365dd52b8d77cf6082f544817b5160232eb6eb790d9197c5798bd0eeaf9",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/main.js",
-          "sha256": "16ca8a18fcd75cace83cb2aa10772eae01ae40275f6741226ae56da185e50fbf",
+          "sha256": "748596f95f064b158a8d8ad282c3a71485513c240d8534a1d2f7a730e6c748e6",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/pattern-baseline.js",
-          "sha256": "b2984dc6a5d670c91825d9735e9918b154cd0cb6f97cbe4c20277d7d43e03a74",
+          "sha256": "44d1c472b22fd8cffb626d172c07a7aa58674f3f28f4fee2359862488e9a2821",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/preview-interactions.js",
-          "sha256": "a11da04a9596e34d16642c64d90f0b537b9b8ffdcbd49284db66cc9071a2177a",
+          "sha256": "0b9c19c287442ff560e4dd7c68689e8519706c2761569ca48d976864aa22b4e5",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/styles/canonical-runtime.css",
-          "sha256": "fbca27200738c90fd158b02dacb46cd8d32b94cab3d28833c18b6899ec967fe6",
+          "sha256": "7f2ed5706e1774fe5adf3c31e438120b20e9aff02e731e9f3b0550a70365087d",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/styles/canonical-shell.css",
-          "sha256": "09f4aa8bad3c229959cdb19d1b577ef4627a6ff83bd2198a7d2e4c294551124d",
+          "sha256": "d2297b2705f1c1c3dc15f0fa1cde3123729aef67fdf24b3b83c01c2b72c9a0dc",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/styles/compact-adaptations.css",
-          "sha256": "d761b3ec6b9ed59a9606ddcb8749fcede93743953566a6f785b47c8dc67bdb7d",
+          "sha256": "d0b9adb9725e5b85177aaa6a5bace7dbd2734a1644b808a73d4b70d4e6b7c4fd",
           "availability": "local"
         },
         {
           "path": "apps/component-gallery/styles/gallery.css",
-          "sha256": "39be5157cb3e4562538ba86df8fdaff69e6e7de9e915858175b598536446e1f1",
+          "sha256": "59f6abfdb66869d96fd6949fd94927f01b27abef29194533e368dc3bd3030c52",
           "availability": "local"
         },
         {
@@ -368,17 +368,17 @@
         },
         {
           "path": "consumer/catalog.json",
-          "sha256": "17bc434facb8d4728bed3d40dcef51366cb6e27c5c1d34ae9bc7fed15748ce98",
+          "sha256": "86f0493d28eef185632f2ab6fed7f6637b295b2798d0643ff21799cbd5d8e2f5",
           "availability": "local"
         },
         {
           "path": "consumer/coverage.json",
-          "sha256": "edf4041b590f6ba8d1f405cbe1490b3e5063e96b450e43e593ecb45e56e4366c",
+          "sha256": "15ce2f973d88f4407bb1d2405551ceb83401ce72d46557e89dc24ff5f7e85c8e",
           "availability": "local"
         },
         {
           "path": "package.json",
-          "sha256": "9d6d94b3a8455b6e14401688cd9271276d42af38273a2d3de6dfb2314452ac72",
+          "sha256": "840f1b61d16f602ecf28c48afbe6ca147caae5cf3ad55c6bb3ecb6867dd4980d",
           "availability": "local"
         },
         {
@@ -388,7 +388,7 @@
         },
         {
           "path": "packages/component-contracts/src/components.json",
-          "sha256": "3fdc86e8aef0c7bbc9cb9454a3da9e11f23a9566bc41e8f723f8b66636e710c6",
+          "sha256": "1d7bf3e751cd0f7e822eabd57ea884e406a0acf5749f5426a1faf0f9e0827797",
           "availability": "local"
         },
         {
@@ -512,11 +512,6 @@
           "availability": "local"
         },
         {
-          "path": "packages/component-contracts/src/components/menubar.json",
-          "sha256": "65474143ea766a7f5e58218101542b40e4162ae981bbb327e3945994aa7fc4dd",
-          "availability": "local"
-        },
-        {
           "path": "packages/component-contracts/src/components/native-select.json",
           "sha256": "01f2a549f7ceb676251aa75ee2b8c0a9f5020972b51a951cf31f3a3ada83d75e",
           "availability": "local"
@@ -592,6 +587,11 @@
           "availability": "local"
         },
         {
+          "path": "packages/component-contracts/src/components/status-tag.json",
+          "sha256": "1ff658d9aa6022b40ce4da6b106e621484d2de2fc5ec1507fb4d621abb0ee24d",
+          "availability": "local"
+        },
+        {
           "path": "packages/component-contracts/src/components/sub-tabs.json",
           "sha256": "af999c0e5d86a427e904fdbe5b188f83973cdbf89136f32e4c9d76d7ef060d61",
           "availability": "local"
@@ -643,12 +643,12 @@
         },
         {
           "path": "packages/component-contracts/src/registry.json",
-          "sha256": "c0f920d5db334af58a85483a38b5ffb45b20f3d89b7b7d7d64316c2685c92aee",
+          "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9",
           "availability": "local"
         },
         {
           "path": "packages/component-contracts/src/titlebar-segments.js",
-          "sha256": "f845ee76d7b26a95d9166a4e3881e58a67f831716b7aefa7dc7dfdb56d19699b",
+          "sha256": "42bd064530b8c1cb27a4b5401cddc2574ed6563fef4ab16143f1e83a3d226c87",
           "availability": "local"
         },
         {
@@ -658,12 +658,12 @@
         },
         {
           "path": "packages/component-styles/src/index.css",
-          "sha256": "9a76f400e495004ad78b33c4dc7d854a919c21e879989a93f066579d73a90ecc",
+          "sha256": "60aae51ce605892212ea8f07878de9fea91f48d410f5245dd14c110d5fc1884d",
           "availability": "local"
         },
         {
           "path": "packages/components-html/package.json",
-          "sha256": "85b5b7accba65fb8b1899be97366d5a1b956db968d6e60984f587610e41db4b5",
+          "sha256": "2bebdbb027ec54adae4bd70587df67d251012bd95dd931d59a15eab3625f550b",
           "availability": "local"
         },
         {
@@ -672,28 +672,23 @@
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/advanced.js",
-          "sha256": "863a724e46c0b7ee0c6cc13a66161186e14926e3f82f1e9b21ab660f44d84ba7",
-          "availability": "local"
-        },
-        {
           "path": "packages/components-html/src/alert-dialog/index.js",
-          "sha256": "dfc7fd081966dac98f6a817d5151104ae07cf8a5535aba48e2b1b3400f8c5e8d",
+          "sha256": "9f9799143ad7ee18a48fe07321ae8e48a8a78710902d8dfefd39511dced550ec",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/alert/index.js",
-          "sha256": "5ab31bb9eece6420616e169f29a31b2c13b76e65b8832454ef31c899b81b1f9c",
+          "sha256": "a50e5cb5d1b6ed66b8a3f5d3e19c8bcec270d1f04964d882c5a3eb99ee73bb3f",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/attachment/index.js",
-          "sha256": "27abefcd05b87ea5687a895d5c74ce77fdd9176690c0b624ebf5f8dd8bc9fc38",
+          "sha256": "550f8ab0ac4678005f0869367f557091d78d22e49aa7081ffac6c4a275f73ba8",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/avatar/index.js",
-          "sha256": "3b9c0f3e6eb823f365ce1710aef6beb727ea2a7486ba15945e5e431cd28684f7",
+          "sha256": "e84afddb9c32f4e96cb22dbb996005445bd2b44943cea5bf2a8f0db668385184",
           "availability": "local"
         },
         {
@@ -702,28 +697,53 @@
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/breadcrumb/index.js",
-          "sha256": "e284a2d213f0dc6cce78c0bcaefb765e930bdee4a0f5ede223d3eb2fffbafa56",
+          "path": "packages/components-html/src/blocks/card.js",
+          "sha256": "fd1d12a9455acb10ef7d6e1bbbadf9c3d07804033ece38aa35b331669d844337",
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/button.html",
-          "sha256": "70122a7953ea03e8eaee01bf9f51c6d2a04f0473895ba8a2d6c5c7c78d48eb28",
+          "path": "packages/components-html/src/blocks/collapsible-navigation-group.js",
+          "sha256": "cc6c142780b25982458540d25b0ee915f907e455c7b7e907d57a0523f477ba15",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/blocks/grouped-mail-list.js",
+          "sha256": "54f1634b12c96bbfca4e4d2110ca53b3ed184cd35bf9f70353b6f42d6ef8e41f",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/blocks/icon-button-group.js",
+          "sha256": "a618ae377e7a81f71be660f4516a124fd6e6130beb2191c7a4fe3e65edcfd9d5",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/blocks/primary-navigation-sidebar.js",
+          "sha256": "872cb69db8f502df59a8bdd2e1e38517fa50b299f7ab01b5afd98f97441be647",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/blocks/titlebar-action-overflow.js",
+          "sha256": "72c5ce2339d4834ece3246a6893e94bf1ce60f30a44b644f16c06f125cb49cc0",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/breadcrumb/index.js",
+          "sha256": "102df913a13b758013f095d9bedb5e4406c6d4c22bd03033c10c6105060d46b8",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/button/index.js",
-          "sha256": "6b738de0d45d1a8a9f527132522a05ce3864166b1435ba681d3d80e6edb101b4",
+          "sha256": "59700ca6f124f9a570af01316f694b7d17fb92e1109e7a4f0e8ca522c7c4f205",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/calendar/index.js",
-          "sha256": "c16a540848e45b6231ebfc3e48b07000af0b68ec7b550973d5fb0798502698a8",
+          "sha256": "caf260762c68b1e87cab011560213ee3a84c245bc28682fc6f9cf1352b912488",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/chart/index.js",
-          "sha256": "e0c8f5c4f106fbbe85890a4b14211080d2818af9ecc4e982165e6f823883b984",
+          "sha256": "a7f41c6a2045eb1b9a35042ffaa7313a49278856bd234a818a8d2d3100a3f792",
           "availability": "local"
         },
         {
@@ -743,7 +763,7 @@
         },
         {
           "path": "packages/components-html/src/color-picker/index.js",
-          "sha256": "3d48c85070cec0d199d6eaba3bc96e43813038bb76e7518fd404697623d4f9f5",
+          "sha256": "3609d9d49ca3e45a4cfd9ab71ed93c86cbcd19c9c76c503d1dc153841b9c25f3",
           "availability": "local"
         },
         {
@@ -763,7 +783,7 @@
         },
         {
           "path": "packages/components-html/src/combobox/index.js",
-          "sha256": "181781abe4b66d94bc0db00edb52d4baff84c3378ab6d8df175c494dcb321186",
+          "sha256": "d4bcfd1e8452aac3bf524dc955a781c71d5a47191c687f605091083ce12e47a6",
           "availability": "local"
         },
         {
@@ -778,7 +798,7 @@
         },
         {
           "path": "packages/components-html/src/context-menu/index.js",
-          "sha256": "9f261476925ced4ce9b69ed54b23a9c8f75ed61af9465ff5368ab6eec2697666",
+          "sha256": "194cbc0aad2a6eb1e0c56f47d3ca48eb320303467b1bfb68be3f3b5d5828f88e",
           "availability": "local"
         },
         {
@@ -788,17 +808,17 @@
         },
         {
           "path": "packages/components-html/src/date-picker/index.js",
-          "sha256": "ab9827e70ac0845252dc1ba88a4e49d6b8f151009f2427b9e455e0fb71b893bc",
+          "sha256": "ae0b2280bdf6fda1ccbed420b01df40f8adc828725e9eab209b8c77efa6cd140",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/dialog/index.js",
-          "sha256": "c2f49d910ed0410953d1f16642088a04e2a15e9dd39f16c6d055e42301bf5c15",
+          "sha256": "0f6ba644670075144fc7c5a4875359b39176261c83f9e305773ec746a6befbda",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/dropdown-menu/index.js",
-          "sha256": "33638975e6367f42f65fefb0e431483e3c1db4c1b99ce4144148315711501d24",
+          "sha256": "841e32a6945edbec3592bd04171e2c9d7e321e2de41073c10aa3043b49ed6d23",
           "availability": "local"
         },
         {
@@ -808,247 +828,22 @@
         },
         {
           "path": "packages/components-html/src/field/index.js",
-          "sha256": "091e24a95fbf3e658ea7e21a315ee5e12bc6213275539e65c821f5bb495f180c",
+          "sha256": "06ecb04ea47eeea741ab6673bab84268da72d802c72894b57c402d2e1ab859bf",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/form-field/index.js",
-          "sha256": "a7634eb6db7c8d98824e2815db2728a2a499a19b88bfad5a7a5b0c3dc9c98ee1",
+          "sha256": "da016d40503a6aba6e978b0ee57cb530b0346e33349c0053b0de34b1449ed28b",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/gallery.js",
-          "sha256": "d51a3abfafd4567768cf6ffbbc68a260693c501994d7d43c6ddc600fd78d2848",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/alert-dialog.html",
-          "sha256": "3a5c42aba6493917191942cc03a9533598302117c64d28df4fa4cbdc2e94e07f",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/alert.html",
-          "sha256": "b99cc54a2fe65716f93f39fe66d4e6d190b7667df069e057cf667a6e169740a9",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/attachment.html",
-          "sha256": "6e8c57610547a03aab923305255edd951747c1839bc95f6f838a727dbd7f9a1d",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/avatar.html",
-          "sha256": "d8724ac59e3ca4c01d1a7799535789bdd676724e00c56765cfbc5c87fb7e001e",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/badge.html",
-          "sha256": "4d3e31355ecbd3f348ddf453f5212c7acb4defc6661e0157db915187bf46cfbf",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/breadcrumb.html",
-          "sha256": "c14a33bacad2187b4aaa06c911526beceda001fda8e6d03810c23f82e6a310ef",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/calendar.html",
-          "sha256": "a12b77341b8298ed4df12d0b466cfe09b777d25f94a4062655757d8dfa945d66",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/chart.html",
-          "sha256": "1716765fe965641b83a12e0a411ff34817665a3efc35298d8f9ef7138e43e652",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/checkbox.html",
-          "sha256": "cbc7231e1185d9bb7f9746952d813de0f2b2827cf1b6eb70ce144e1d7b74a112",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/collapsible.html",
-          "sha256": "591c9509f170954cdbec4553007054cbedb6d76da0eb80a4b1a3f6a194b857bd",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/color-picker.html",
-          "sha256": "0c50d5996f6fea325b7c75e904509b12c46c45df7207b8498d3976b8cd394bef",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/combobox.html",
-          "sha256": "2058a3dbed708d80b84a2c658264fcca74a9c3125199290365e9afb3e072cb89",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/context-menu.html",
-          "sha256": "5cd81464b85798fc76bc4ddc59949265ee7fc095b841b897be0ce5189494f7d8",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/data-table.html",
-          "sha256": "26812679423afe2a210b40e3c25368d336250d0117889c993771880e1b86122b",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/date-picker.html",
-          "sha256": "286cab1d02733e0af3f87b7207ae88383760816079600a9721c6674836f2c953",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/dialog.html",
-          "sha256": "1f3d3f17ee2ac99e718d50f67319e3103e95f031392e6e46327aadd902573edc",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/dropdown-menu.html",
-          "sha256": "1987433dde3df9a01c60f019056d6d04065d681ea192debff5912ad9a6a790ad",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/empty.html",
-          "sha256": "8d091c1becc1395544a15d7480d90affbeb78c78ee4fb6bf2f25377751687051",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/field.html",
-          "sha256": "4eaf5bc16eb9eed96ed1d4b448045d8e72484947b611958245d4f5879ed9efbf",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/form-field.html",
-          "sha256": "527ff5ea4d8d42f0fd06560ebd20d3d5a8e571f8a9306787bc1db58aaf78364f",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/gallery.js",
-          "sha256": "65448ac69c7b9f17886ea61a49fa3b1435bd96e2519c935ac0427f5f539928c1",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/hover-card.html",
-          "sha256": "ddd0b7d9f5df8d5f4f655ed1abdce98f5adef93742f2cb7af36d01dc8793cc80",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/index.js",
-          "sha256": "e3b2ef56954888a8859d46925a49775ac099cf1694604d2f9471695c5d1ce761",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/input-otp.html",
-          "sha256": "7f6c4d86fef93a37ef9d3d062e5a2b577aceeca84ddf5c45db470433a4d99f14",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/kbd.html",
-          "sha256": "8b592ef59d2c0bc5a2194a22dd00fe9bc6704acc2ffc9467f53a189c81394bb0",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/label.html",
-          "sha256": "ec5d7682928b51a984bd50b63f434dd972465c000f7e16bb3195f15e9c2e6173",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/menubar.html",
-          "sha256": "8a85b8436b315fa323435809e5a190b85c28c51954f596e47e45c35aa3c9cc93",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/native-select.html",
-          "sha256": "2dc7f467405fc74215041b9304264b422822d991ef4130e6b6ef7973ce1c8082",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/number-selector.html",
-          "sha256": "d4d3d7170a7d095f14c41096be6cf591623820bd15a8e85e88f5ebbe17205f8e",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/pagination.html",
-          "sha256": "31948200d5167e9940c206b7d284106ce50eb4ee20b593f22bc52a1fb6d0c937",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/popover.html",
-          "sha256": "284b4b477bda265e09cee91fced1538ef37099a473c5fb0393eddafc8901e7dc",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/progress.html",
-          "sha256": "cb1dee855a62eb48d39e7103f7e85ac5967cecb01e2afd1ce40cf9f5a40fc111",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/radio-group.html",
-          "sha256": "a3a5f3851975509977dcd1e50be444c161500237455230d97648793f4f8d27fb",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/segmented-button.html",
-          "sha256": "8ec3ba68ed925d0e3bcd7e4f0258a93a9fa5d79e8cb148b6db912b57373ef6ad",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/select.html",
-          "sha256": "c92422617c62ca9274fa1af5195f672bd778b6606fe42a27dac48dd08313f331",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/semi-modal.html",
-          "sha256": "0a837e1be904b7b447555146a4e7a7e5aa33c51bcc15a07d3e5c7405ae3fab90",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/slider.html",
-          "sha256": "f4463e1390df05b40305ce308e1ab5bb11de10f35cf888092f928f13935f4e1d",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/switch.html",
-          "sha256": "461d00beddea5b56c4c36fb585413f69fe9e404512ea06164731041469fe13c8",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/table.html",
-          "sha256": "8d890453cf22957f9a559045bb97bb3384ee71b363c70190c1cebe0dc2414c2e",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/tabs.html",
-          "sha256": "b5d452aacd1ae1e077baa40ac800c9310c590ec6b2c5ef7e9a401b1162dd2bda",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/textarea.html",
-          "sha256": "e1f27bfd80bfb16b9fb31a524b97952a88f1b0467881eeb073e17c63a0917d21",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/time-picker.html",
-          "sha256": "2067a387e7c5a855016099a395588e31391b5b6790bb6bd2add0b2f6464045c4",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/titlebar.html",
-          "sha256": "6ec73907e522a4ae894b03dbc776e8d3e568379f422fba5c519770c4d817114e",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/toast.html",
-          "sha256": "051a93197c7224b97795dfc22ea52854564d811535e04c947ca70f45389b5b45",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/generated/tooltip.html",
-          "sha256": "3e08857452b4c08a6166489695fa4eda737b24c12e8c3e58a7f4913147cb8fe5",
+          "sha256": "16819a9817f2430ba6d929df8735e84e1c97fec5124e4bde11553aeac639b0f1",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/hover-card/index.js",
-          "sha256": "bc10a89ffb1d8ba31d1dac78b3c4548e78939e90f12b732531c5b329a8f6ea21",
+          "sha256": "92db41568a0fd6107f754d352b87c05e9aec11d376b7e3257921eec64830e50b",
           "availability": "local"
         },
         {
@@ -1063,27 +858,22 @@
         },
         {
           "path": "packages/components-html/src/index.js",
-          "sha256": "8722b45ed898c2f87ea34b39da9a9e859bb4267089797fd80cf91267de00d291",
+          "sha256": "fe6e7af82c54ccd4a2a0d88671d5ab168442bc0c49dbb23cb30599f4103f634e",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/input-otp/index.js",
-          "sha256": "521326f9ac3254fe278781861a55c9da34b74699492353844b0d1ffa796c27d2",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/input.html",
-          "sha256": "e0f2b6aa64233cc56ccaf0f4c6ec8e9a5d6d6db1b23d9643e76ed40a7ad9da70",
+          "sha256": "441721e7e601577852679e61c3457f16137e6829643cdcf44da064a45c4a8433",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/input/behavior.js",
-          "sha256": "78780cc4c9d89421c5ce92f6e781b8a55a24696002a50404db8b0e7abd11890f",
+          "sha256": "401b9ddfaca194178e14cb6a5aeea705116b0a31255ac727ce92cb3f9e851a39",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/input/index.js",
-          "sha256": "aca9aafa55491bad7d413caca483c0501174915826308c317742b2dc77e25329",
+          "sha256": "992287a88872123da9851746934a494f373dde24d455951139a7566a82651c69",
           "availability": "local"
         },
         {
@@ -1093,7 +883,7 @@
         },
         {
           "path": "packages/components-html/src/kbd/index.js",
-          "sha256": "9ee4b868f4cd323983354d01dfe10c9e8bdd002b0ae33fbea65aba24aa398f8d",
+          "sha256": "bfabe8ccff05b930f71b8499a97f78572081ba78c54bda9152de4eb32ed147f5",
           "availability": "local"
         },
         {
@@ -1102,18 +892,8 @@
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/list-card.html",
-          "sha256": "401e2d3dd1428808e529a1c65e4adbbd80e5c17876d33ae2b8628f23c7b65cce",
-          "availability": "local"
-        },
-        {
           "path": "packages/components-html/src/list-card/index.js",
           "sha256": "f6f27e2bcaac0d9002913b7768239e18fcfa9945dc599447f46c597a56d27269",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/menubar/index.js",
-          "sha256": "2e781b28fee9d5ece9f91fbb71d84a826627ed23cd959b09dd2e6d5426903337",
           "availability": "local"
         },
         {
@@ -1128,7 +908,7 @@
         },
         {
           "path": "packages/components-html/src/pagination/index.js",
-          "sha256": "ba33f118b26adc94f2bd79d66f4fdc7bb52d96695f4eaa2169f217bf2e02fa7b",
+          "sha256": "0998684b79f0fffb29f7c9cb682f21976118f9b5d1e2fe69475c224d97a0ae0c",
           "availability": "local"
         },
         {
@@ -1138,17 +918,12 @@
         },
         {
           "path": "packages/components-html/src/popover/index.js",
-          "sha256": "3278a1f7467cdec5745f28f556a19136301d0e0097c364d39d30bc395714c3c7",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/primary-navigation-item.html",
-          "sha256": "6637eaff55f6ae4d407edc23431e19fe86a5d53ef6ec41f3af954cbf9b5fb269",
+          "sha256": "e77db4d5a8eee4369304f6cd3621fcca2b0e10fcc96df998bc76f39a86c7b1e7",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/primary-navigation-item/index.js",
-          "sha256": "66c962646afcaeca5d7869880b43edb1b3184be559fe47124460d2781dae6f0b",
+          "sha256": "74b3b14da1e0a6ac88421fa4941f6453e3ef363df063d00fc8514e975d91f977",
           "availability": "local"
         },
         {
@@ -1167,13 +942,13 @@
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/runtime.js",
-          "sha256": "6e724b5ef5807842973a59b01390d950692b704fa3781311eb7f37408c5a7a14",
+          "path": "packages/components-html/src/registry.js",
+          "sha256": "5339612ae2bb8491070b35f9a4084a38cb4b281b5d0530fc3634144a21efcd98",
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/search.html",
-          "sha256": "661e331ce8079355a9d747ecf602d04b6893d75ce3fc1547f3c253d6ffc9fb17",
+          "path": "packages/components-html/src/runtime.js",
+          "sha256": "6e724b5ef5807842973a59b01390d950692b704fa3781311eb7f37408c5a7a14",
           "availability": "local"
         },
         {
@@ -1188,52 +963,12 @@
         },
         {
           "path": "packages/components-html/src/select/index.js",
-          "sha256": "ebb34b9750f5d2da550bd6dd78d884787113b45f8a9e185e8b9fd4e243f79405",
+          "sha256": "1761615eafc76f276d3612ac74be4cdbcda1d34234ec0956bdca7ab058b98f11",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/semi-modal/index.js",
-          "sha256": "7143fc4b364e1e56e913f414ffedfdacdbf848c0e9c2d505d54ca5245509898d",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-attrs.js",
-          "sha256": "9063006dc4eed52e49f173728d59704cd55cbae6f23992f5801cd851f25b351a",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-calendarDayMarkup.js",
-          "sha256": "a43eb62a04e927efec6f0b801dc1f570ff8e424552f56628fec280019efe2139",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-calendarDays.js",
-          "sha256": "5eb1f75452bacd4cce59ac79e328358a41286923f6c4446c409f212d119f7d50",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-calendarWeekMarkup.js",
-          "sha256": "92d4789be9346a24b2b3b75d7d87b8cfeb799ab701fc43dd6945e1c94996b758",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-calendarWeekdays.js",
-          "sha256": "bf1071da7ca8cb49bec32f05fc92ed70352c9768c37948761e7af933fdb6f74d",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-closeOverlayHandler.js",
-          "sha256": "0e895dd58e44f8888280d6e7213d670db2b805c5926062a6095e15dd2657bd21",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-escapeHtml.js",
-          "sha256": "4e027031c361b1f384d146e98bcff519e078f6010e6190042dbd3d00b193d7f6",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-escapeOverlayHandler.js",
-          "sha256": "7389f446d4456207f30d18a0321855fd34b19b4e6ce91ab1e2ecd92e7456e0de",
+          "sha256": "86738e4dbc5aa4774679e3216b43037313e261da1b324a49a2c8faad2e316725",
           "availability": "local"
         },
         {
@@ -1243,32 +978,37 @@
         },
         {
           "path": "packages/components-html/src/shared/advanced-menu.js",
-          "sha256": "f9aa82594402837ddee3e12ec3b48872470ee876811e868e7e5099973328fc17",
+          "sha256": "4b900323cfed2baf95a0d37be6a22fbc929e7cb457505fbd623902945ccb70f5",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/advanced-menuComponent.js",
-          "sha256": "dd138d66b8362501737666392dd2f0dca543ec967813768dee1528e886d25df1",
-          "availability": "local"
-        },
-        {
-          "path": "packages/components-html/src/shared/advanced-openOverlayHandler.js",
-          "sha256": "d18729c58683222e9c34b8ed3fb982d721f54a2b16a44f165c1b4d068ec44527",
+          "sha256": "acb063b794dc23649e06e5402c72ef0508510698d35567997a10dc7a18fad7ea",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/advanced-overlayLayer.js",
-          "sha256": "8dd0af84671f76830a31be1864afa1c8a0f9277a662d496c3cb12038d9b82e0c",
+          "sha256": "74ce9ce01d82ef75b954882e7ebc42976146451c1d4bb97fe2b2313abfd41296",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/advanced-picker.js",
-          "sha256": "3b7fb5eb59fab967067aaf8ab4cc62daeeb1142b69803bb867b2bf149a06d526",
+          "sha256": "69ecf07a9edab40510c0ba1df3645f32be4f22b1a631f69638d339194e1ae35a",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/business-module.js",
           "sha256": "a75a98479e4bfa97d82c38daeb657998d189506ca9f202f722961bb4e88e3034",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/shared/calendar-helpers.js",
+          "sha256": "7905f1fb5ecd16f7d72b0f8a78270808736f4fd7f550710108864274d44a0ec5",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/shared/component-interactions.js",
+          "sha256": "adbf2e440385d267ce6107f0636879d47fd9c0d0019c51e39d5ee346083e635e",
           "availability": "local"
         },
         {
@@ -1278,12 +1018,12 @@
         },
         {
           "path": "packages/components-html/src/shared/core-attrs.js",
-          "sha256": "188a7b61604b7fa9455460b53eb2f9c5ecbe4343f3d09f56938abbd5e4fc4c49",
+          "sha256": "192385a7b82dbf565eda9d9bd9915f7a29b5f53b6324cb454a64b3c0c9c2bf39",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/core-disclosureState.js",
-          "sha256": "ae52c1a305233f6396c8f1846c223b054debd7486a416af75871b0d95db1f10c",
+          "sha256": "cfab6aada1b273ed016df320876bfef63e75cd60286d5178e83eef6c05cd6c72",
           "availability": "local"
         },
         {
@@ -1312,6 +1052,11 @@
           "availability": "local"
         },
         {
+          "path": "packages/components-html/src/shared/overlay-handlers.js",
+          "sha256": "c2171ceccbd23f1750c7f3f0c3f11c5db97b86fc912a8c320d22784d574e0653",
+          "availability": "local"
+        },
+        {
           "path": "packages/components-html/src/shared/render-markup.js",
           "sha256": "b80948ac09d3cf5869fd993150c20eec2ef2cc99d51243043ae9c3338637d276",
           "availability": "local"
@@ -1322,23 +1067,23 @@
           "availability": "local"
         },
         {
-          "path": "packages/components-html/src/sidebar.html",
-          "sha256": "6b6d114d3f5b1d73d13ee0c477dc9d5524b7011f2ddb0d1fc26dc2ae7cae829d",
-          "availability": "local"
-        },
-        {
           "path": "packages/components-html/src/sidebar/index.js",
-          "sha256": "1f17541317392077eb2b0ae86f1c86c4adab835f7a49078f41f1adb5e4571e63",
+          "sha256": "6ade17d03d6e08ee819a0154648d809de71e8a01e4ab15e6faff4f05d08cfd6e",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/slider/index.js",
-          "sha256": "99b26f39fe7e56eef1c7baee28541d90a4a88b457289b4c3a091f9494d3072a4",
+          "sha256": "9ece61c6bb0c5252c8af288c971ff5ebcbd55240fe829fc8c18236a385debd1d",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/snackbar/index.js",
           "sha256": "abed52dd5de2b1673de1fd9caa01620f50598609c296bc1418c20a63ec2d969c",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/status-tag/index.js",
+          "sha256": "d385cacc1c02dfea40b2dbc9dd05c603ba2e6397bb3638f54f11f4fedef2faf5",
           "availability": "local"
         },
         {
@@ -1353,7 +1098,7 @@
         },
         {
           "path": "packages/components-html/src/switch/index.js",
-          "sha256": "bcac3d761e075ad2bc9027501d61b8fae33767aba1c184ab9a03bbcde31f43b4",
+          "sha256": "b5b6c58bf7826ae9ce1e10d3e9b12a70b36b8df659a2e62f7cfc5b84b69f2004",
           "availability": "local"
         },
         {
@@ -1363,7 +1108,7 @@
         },
         {
           "path": "packages/components-html/src/tabs/index.js",
-          "sha256": "ab9af728ff040e5e8a70c82d2b5de77e03cf042597ce1deaff6d5a0b5ecb0757",
+          "sha256": "58f6176156df01fc33e1ba597b6732b59f97d945446a86657cc93fe5a249e500",
           "availability": "local"
         },
         {
@@ -1373,27 +1118,27 @@
         },
         {
           "path": "packages/components-html/src/time-picker/index.js",
-          "sha256": "9b3bcf0e33d775cc94d9591b8beaadde71d0693542382083f9c276a43fe470f9",
+          "sha256": "937f67830ac9ee2281913f369173ed73e4dbad1304a0113bdc97594b4f840997",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/titlebar-overflow.js",
-          "sha256": "f6443c7c97736d75efba9e4b259964c4dcd317dd410f4a50eaaf2653e522a198",
+          "sha256": "f96d95a08c6285650d74d5f34da58dcbc00e22c2ff0a8b5106952df31fc8dcc0",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/titlebar/index.js",
-          "sha256": "87a1d3b2229b59c55409398a56caee00073cbf02e5e0c0f7aec4d4b7fd15b60e",
+          "sha256": "092bfa12e633d6354f14d9870c03bbdb3813e0ddcb8dda8a8a97cfa606e3965f",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/tooltip/index.js",
-          "sha256": "33a784a92ab80ae019942ce9dc05bb5afcae6a60524e85f6e24d91e5b1da30ec",
+          "sha256": "cb792c3fc43128b32f572eb60acbecc5d50e6cea3260c120f918fbc2c5d48380",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/tree-view/index.js",
-          "sha256": "0987ba80eb19ded910500326ae6f5b0dc7df44788600ae0a0e51ac97651bc450",
+          "sha256": "8f1c35a4917ae766b616cf226729dc181c92fcab5804de865fb084c4a7ad5dc9",
           "availability": "local"
         },
         {
@@ -1408,12 +1153,12 @@
         },
         {
           "path": "packages/pattern-runtime/src/index.js",
-          "sha256": "f5965a00ebf44b355912a41a3587a97ece77d5c5bdb0837d07dd0d4920f2fde5",
+          "sha256": "371c04441f3955f5dcc0ff230bb1103bb7e9b39afaf4efee0efa8f291bdb0990",
           "availability": "local"
         },
         {
           "path": "packages/pattern-runtime/src/styles.css",
-          "sha256": "8c84e792179e03e1aa9ebc2269783bd0a6768b44dc717883008ad81887d8f12a",
+          "sha256": "5894deb8322449be63dae0c7e9fb1af634ccc0167b3256af62fcc9902d62ad63",
           "availability": "local"
         },
         {
@@ -1468,7 +1213,7 @@
         },
         {
           "path": "packages/tokens/src/tokens.size.css",
-          "sha256": "71a36eb06f88daaf395900c1e419f4bad8f4826b5aaa16d0e05490a98e95a6fe",
+          "sha256": "28ab6f7e85e29bfdca31b70b03f640539690f88af3a4240e9129947e4dc8f653",
           "availability": "local"
         },
         {
@@ -1492,6 +1237,26 @@
           "availability": "local"
         },
         {
+          "path": "preview/assets/app.css",
+          "sha256": "b181f843111c5e4aa7cd79903d085754e6cb80543f983f47bd2475e020fe2de6",
+          "availability": "local"
+        },
+        {
+          "path": "preview/assets/app.js",
+          "sha256": "e0a2013a5d703563fc19c320501ce42ad89c9be51a93c4960684b6e46bdfb9b9",
+          "availability": "local"
+        },
+        {
+          "path": "preview/assets/gallery-data.js",
+          "sha256": "07aed02e4c7f4f366e5d56ab084a93e5a6fcaf99508537172e85bf85b243a9cc",
+          "availability": "local"
+        },
+        {
+          "path": "preview/index.text.html",
+          "sha256": "04acd7a2cc0b671b117f5dd0edb5abd539208a915724c93f8d62bdc1a6fd7b30",
+          "availability": "local"
+        },
+        {
           "path": "references/approved-pages/README.md",
           "sha256": "358dd8a359f321bbc75722fd409604bf59bce0b6d6d8a04f0602fc6257b2902e",
           "availability": "local"
@@ -1503,12 +1268,12 @@
         },
         {
           "path": "references/blocks/index.json",
-          "sha256": "0bf5f264a69e6b7e811409640d047cd112caa43f3720999c71c115dba7bc65eb",
+          "sha256": "a0d4ebd5f7d26de20f82191297db6ff62f1513b5affef47a42759f82abbbc45c",
           "availability": "local"
         },
         {
           "path": "references/business-extension.md",
-          "sha256": "af1e3233d0ff0d90589f3f607965c5c10a5587d73889a645d270f1881668ed24",
+          "sha256": "419897d0105ded2d5047a0701859fa744d485395f377194cdecdea11b6024d18",
           "availability": "local"
         },
         {
@@ -1548,7 +1313,7 @@
         },
         {
           "path": "references/components/consumer-search.json",
-          "sha256": "e578787ac33840ccbecab2b4d064d8750556e8735ef4cb86f81b1b00df7d3419",
+          "sha256": "15360d7710e086545f7b63275b3e6a1deaa276ac4377d04a6b0c0262548c5994",
           "availability": "local"
         },
         {
@@ -1578,12 +1343,12 @@
         },
         {
           "path": "references/components_index.md",
-          "sha256": "caf3b1a1260f80911e66aa1c7545e39c386e39dcaccbf8bda4d1764fb18cf5e2",
+          "sha256": "16de6b9272fb325f1e812fb507757a6a876d4db246ee9c5285db64bd047ba3ac",
           "availability": "local"
         },
         {
           "path": "references/consumer-input.md",
-          "sha256": "3e1020a812152c8e2b03446c6f8abab14ded7a30c918350a8df431c729bed1bf",
+          "sha256": "e5901d8d4798f10b933a4b7cdbc8b9f43ac043d4ed3a79294f15cc21e9169732",
           "availability": "local"
         },
         {
@@ -1623,7 +1388,7 @@
         },
         {
           "path": "references/harmonyos-component-mapping-table.md",
-          "sha256": "b5b8c3ff5d97616d9b587a9f72916905d797b230857becbb883057abd615e7e7",
+          "sha256": "6798adbfaf96ce977c602bf7cec5018588ae98bd6d5111e82081ce422811b944",
           "availability": "local"
         },
         {
@@ -1643,17 +1408,17 @@
         },
         {
           "path": "references/html-draft-delivery.md",
-          "sha256": "5f0b3f8056094135b498d597fab4719e3102c67c85aa1255d88e3b693134faaf",
+          "sha256": "f92b1d915856ac93c894e21a2eda9a393abb7d81c0bea0fd6d81120ebfb61057",
           "availability": "local"
         },
         {
           "path": "references/html-output-rules.md",
-          "sha256": "ec81f792b8223b4ae0e2c936b253d7d54ca9b2996cae2a9def4cd460823c2f29",
+          "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025",
           "availability": "local"
         },
         {
           "path": "references/icon-selection.md",
-          "sha256": "f5233c5021480acc0b9c895a65026dee746734f3a70c93c9cb07908b11da5528",
+          "sha256": "8fe7c0c051fddad79fa4f538ff1280417cce3e3d5a772c6df1f3b51ef1027eba",
           "availability": "local"
         },
         {
@@ -1668,7 +1433,7 @@
         },
         {
           "path": "references/index/task-routes.source.json",
-          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293",
+          "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e",
           "availability": "local"
         },
         {
@@ -1692,8 +1457,13 @@
           "availability": "local"
         },
         {
+          "path": "references/motion-rules.md",
+          "sha256": "c47a772ed4027de63f90f7f041ce8b20a47e566c055ebf9369c97ee0b1378dba",
+          "availability": "local"
+        },
+        {
           "path": "references/offline-delivery.md",
-          "sha256": "d548cbc8bb651be1a8b5d41f3ef448d31d663fa6b6b0f39898d2dc6476bc7440",
+          "sha256": "4804927d58fc4cd7e3bf206bfa700ae78627e51a5ac8a61d2c62f2d6798a2f43",
           "availability": "local"
         },
         {
@@ -1703,7 +1473,7 @@
         },
         {
           "path": "references/page-contract.md",
-          "sha256": "a91cd0f6a505bc34a33eeb99cdf613ff6288d97faf43f919cb62d10c568fbc53",
+          "sha256": "65ce5abf35cb22af2fb5b714b5e3b101a7e01b4d70fe2ebc54d783be23b99324",
           "availability": "local"
         },
         {
@@ -1717,8 +1487,18 @@
           "availability": "local"
         },
         {
+          "path": "references/prd-to-page.md",
+          "sha256": "853673087d4671a988160e97efdba7b0a405d5528b05fb9be0c47cb82f51f0fb",
+          "availability": "local"
+        },
+        {
           "path": "references/progressive-review-gates.md",
           "sha256": "79826749a8f64aadcbb6e7077fbbb8e8f3323e9e0d2b74567ded7c920d36040c",
+          "availability": "local"
+        },
+        {
+          "path": "references/reference-reconstruction.md",
+          "sha256": "a3ac46b1a021316051abc36fe620bf6f5dc9e07ceba29fc43def176cfb2bbe8d",
           "availability": "local"
         },
         {
@@ -2313,7 +2093,7 @@
         },
         {
           "path": "references/routing-guide.md",
-          "sha256": "31632a38873ea0501b24effe3004071d60259d014486b1bc4762345772522df1",
+          "sha256": "bb0ab88f4354ff7b6372d034e2c60b58dd389e7d55a4571602ce76de5ba4348f",
           "availability": "local"
         },
         {
@@ -2343,7 +2123,7 @@
         },
         {
           "path": "references/workflows/fast-preview.md",
-          "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011",
+          "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7",
           "availability": "local"
         },
         {
@@ -2388,7 +2168,7 @@
         },
         {
           "path": "scripts/build-consumer.mjs",
-          "sha256": "b356e370d1610900de1ca65e2c2e3f3fc909a643cca22b63bf1f1fdbef0f26ec",
+          "sha256": "252b29873c0e63e83283c533f15764d358f64fa1c53c56cc75afd794209c25e2",
           "availability": "local"
         },
         {
@@ -2413,7 +2193,12 @@
         },
         {
           "path": "scripts/business-module.mjs",
-          "sha256": "7677891c812c1582bef73f042f33df4e41ed04f9279b4ce160b2d5ba0ccbfcdc",
+          "sha256": "6165655037ec0e7bc85004983e440c72cf9b843d0bef4249ce87df1aeb7c3214",
+          "availability": "local"
+        },
+        {
+          "path": "scripts/check-project.mjs",
+          "sha256": "d7f5f68cb957e959856bd15f592ae0912d871794faecedbfa8741ef0e5bad9f6",
           "availability": "local"
         },
         {
@@ -2448,7 +2233,7 @@
         },
         {
           "path": "scripts/consumer.mjs",
-          "sha256": "fa608cee91b1e5c572cd8461249d492885ed515c50cde3e42531d7d371bc57ba",
+          "sha256": "dce948419a5dc5f7384ea1ed792c2a27b22a720800d1e36bb3ff76fbf2769387",
           "availability": "local"
         },
         {
@@ -2458,7 +2243,7 @@
         },
         {
           "path": "scripts/discover-page.mjs",
-          "sha256": "0b43682eeb22411830796117b7e17702bd45b500d048fa5938f8aa5b25fc8f21",
+          "sha256": "0e6ff1689fb5e2bc667b688700b129cb68bf9eeb61c4d61efd96b297f7a0f017",
           "availability": "local"
         },
         {
@@ -2468,7 +2253,7 @@
         },
         {
           "path": "scripts/fetch-icons.mjs",
-          "sha256": "282f95536704cff5c8293f6cda5102c935340f3695b796cb590e58713e96701c",
+          "sha256": "7b0bc05bb2ccce06d92ec7e42d2a13910e1fd55312cc066b7e81f0f44f4a489f",
           "availability": "local"
         },
         {
@@ -2478,7 +2263,7 @@
         },
         {
           "path": "scripts/generate-html-page.mjs",
-          "sha256": "5725a7a5c2b9111a6d3c3e676549af97dbf78fddcd8a645568231a5f25c3987a",
+          "sha256": "5be650cd7f2689b379810345d421913bd99eb2a0b9c73bf97bd949f15fd874cf",
           "availability": "local"
         },
         {
@@ -2518,7 +2303,7 @@
         },
         {
           "path": "scripts/offline.mjs",
-          "sha256": "03360877db338eb2a06e2c94e3c3e88f719455beb5f36d809c64ecd17a680a89",
+          "sha256": "b019cdee336094eb17f36143cea06dc3cb268e64b248a00ad1e08707d593002e",
           "availability": "local"
         },
         {
@@ -2563,7 +2348,7 @@
         },
         {
           "path": "scripts/page.mjs",
-          "sha256": "5a7de620a07df1b7df3c5b63e0998a9d2b31d4268043b831e83d0ac5fd8ec827",
+          "sha256": "e384184036047082a9413597ab07ffd248957402d936f38f943e4cdbb517588b",
           "availability": "local"
         },
         {
@@ -2573,7 +2358,7 @@
         },
         {
           "path": "scripts/prepare-page-components.mjs",
-          "sha256": "689728b1fd8ecf10978680d5a229d51a2b2b98f8bc3e5379402cf738570566a3",
+          "sha256": "8209b9f2ba1bc0143b2da312afa25c90db00d78526c3edca82c55c1171775c23",
           "availability": "local"
         },
         {
@@ -2583,7 +2368,7 @@
         },
         {
           "path": "scripts/preview-components.mjs",
-          "sha256": "06c20eb27f2e669ebe69e16aee08d82b39fc367d1e459ff17420cfd3e0810e1c",
+          "sha256": "6fc89c613d8cecb40b7139cd2346b2b1672ac958c32dec47ac29a36c7906b8a4",
           "availability": "local"
         },
         {
@@ -2593,12 +2378,12 @@
         },
         {
           "path": "scripts/project-icons.mjs",
-          "sha256": "9fcd841f3184a76091967959adb659b7d5deb2fadf021afd4ecf529bbaef9942",
+          "sha256": "0988f28bedfe9bcbfbb877707583d00f0ae61197c675152693721d5d72698056",
           "availability": "local"
         },
         {
           "path": "scripts/project-init.mjs",
-          "sha256": "2958373d2bca51d69698e812dbc34a942ed785dab8bd55653ba35630218196ad",
+          "sha256": "782b3f8f57e4dd5100b97fc389242c275a5b04e788af1d3bcfd92ba5aa50a5ed",
           "availability": "local"
         },
         {
@@ -2608,7 +2393,7 @@
         },
         {
           "path": "scripts/project-preview-host.mjs",
-          "sha256": "fc47b4df67041944b12128af6998e8bd997e4208f080baf2c41e6b6b60f18003",
+          "sha256": "0d0361d24af75f3bb51f249859e3c4b19110f39ded15779845c8afbea5be7857",
           "availability": "local"
         },
         {
@@ -2617,18 +2402,13 @@
           "availability": "local"
         },
         {
-          "path": "scripts/query-layouts.mjs",
-          "sha256": "5548c08094c859a10e611a1983d8e637f96e18cfa4a1313bdfb605ec6d225be4",
-          "availability": "local"
-        },
-        {
           "path": "scripts/query-resources.mjs",
           "sha256": "b3fed12bb37fcc031ae3fcaf17fdec063eb8339e33a11b451ad97e6b9af95876",
           "availability": "local"
         },
         {
-          "path": "scripts/query-tokens.mjs",
-          "sha256": "3b40e5eb932e9f2ab0ca405d1e9efc3d0481bb190c2ff009184c36231a943b37",
+          "path": "scripts/rebuild-skill.mjs",
+          "sha256": "3aa6982312c1ace25e8ffa600724dacbf4350977cea6d8d25cbf87c1b5b18d7e",
           "availability": "local"
         },
         {
@@ -2639,11 +2419,6 @@
         {
           "path": "scripts/resolve-context.mjs",
           "sha256": "1355e463624b9cd10c3a0ad73d97fb70dbbc70b9cfa942c37c71bbf522c1a511",
-          "availability": "local"
-        },
-        {
-          "path": "scripts/resolve-pattern-contract.mjs",
-          "sha256": "1514c5f58ddb865879128b2a0d237fa95623998e215d0b422aae389a43bec52a",
           "availability": "local"
         },
         {
@@ -2668,7 +2443,7 @@
         },
         {
           "path": "scripts/scaffold-standalone-project.mjs",
-          "sha256": "227603155c2b71f43d29fe2a8851532183d7a539f3fb326eb958695fedd9ebee",
+          "sha256": "960f793a96f285f289d6a5e17edafbc5361298c5096feda2842777ff925e9a2f",
           "availability": "local"
         },
         {
@@ -2693,7 +2468,7 @@
         },
         {
           "path": "scripts/task-route-lib.mjs",
-          "sha256": "a0cf99197a1d868d9bd46faa2068cd540218a09586f77b0343b79e5dea380745",
+          "sha256": "6ff4a7e3250a075e6f02e5adb09928b63d311930830a33ab7a4d912b4c57ccb4",
           "availability": "local"
         },
         {
@@ -2704,16 +2479,6 @@
         {
           "path": "scripts/ui-scene-core.mjs",
           "sha256": "f96f6abfa3889b9632c87215c6ba7cd692e0b44a2950016db4f7ee5db147995b",
-          "availability": "local"
-        },
-        {
-          "path": "scripts/validate-component-identity.mjs",
-          "sha256": "cc2ea6826f11b06652ab7938cfbec1978b11ba6ba047bcc141cbb7aca8b306d4",
-          "availability": "local"
-        },
-        {
-          "path": "scripts/validate-navigation-index.mjs",
-          "sha256": "c6611dd514a746eeebe66147606b43590566486e242b20cfd3f2ad8488bce535",
           "availability": "local"
         },
         {
@@ -2737,11 +2502,6 @@
           "availability": "local"
         },
         {
-          "path": "scripts/validate-pattern-contracts.mjs",
-          "sha256": "6d53ecbda62ac2a1483ef3acc707273e88896fd3f3a59ab6b268d55428a1971f",
-          "availability": "local"
-        },
-        {
           "path": "scripts/validate-pc-framework-layout.mjs",
           "sha256": "4edff8f5877eb501683fa50ff5578e44fb7e330fe4e7c6f9235cff80521eea0a",
           "availability": "local"
@@ -2762,11 +2522,6 @@
           "availability": "local"
         },
         {
-          "path": "scripts/verify-fast-preview.mjs",
-          "sha256": "e88d8c69eced9a3afda4829b5bd9cb47d84ea70723c1a304f773e223e7bb7420",
-          "availability": "local"
-        },
-        {
           "path": "scripts/verify-html-artifact.mjs",
           "sha256": "1c1c6457c8f6203a4c5e7f685085a55da0b264c5b2a682b9d352c36851664494",
           "availability": "local"
@@ -2778,7 +2533,7 @@
         },
         {
           "path": "scripts/work-plan.mjs",
-          "sha256": "94b33ed4a567f052219ec451952d1fd8c183885e8efeb944ff76540a4376101b",
+          "sha256": "60ae2153a46a39fc13f822d4543cb303087816ff9f968b6490c827d9ee5f9da1",
           "availability": "local"
         },
         {

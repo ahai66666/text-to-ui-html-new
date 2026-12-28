@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "text-to-ui-resource-index",
   "policy": "Machine index; query projections only. Edit resource fragments and rebuild, never edit compatibility aggregates.",
-  "digest": "6499b97be0043cf9bae02db28c82354aab31b78648851958d07b086380bca381",
+  "digest": "a19eedb768102073121fb5aff8e12632ea3082632111709baea52890567dc1ad",
   "aliases": {
     "patterns.global-title-layer": "patterns.left-brand-anchor",
     "patterns.approved-shell-patterns": "patterns.reusable-pattern-primary-navigation-shell",
@@ -111,10 +111,6 @@
       "sha256": "2c67d674bb10d52b87ee29d458bf31352743c60f1a74c630c6f80d63a58c07ad"
     },
     {
-      "path": "packages/component-contracts/src/components/menubar.json",
-      "sha256": "65474143ea766a7f5e58218101542b40e4162ae981bbb327e3945994aa7fc4dd"
-    },
-    {
       "path": "packages/component-contracts/src/components/native-select.json",
       "sha256": "01f2a549f7ceb676251aa75ee2b8c0a9f5020972b51a951cf31f3a3ada83d75e"
     },
@@ -175,6 +171,10 @@
       "sha256": "78ebb419553e79dab0cc36407cd623b3b7fe2dbcc1169b61785aa1a1bbc45a27"
     },
     {
+      "path": "packages/component-contracts/src/components/status-tag.json",
+      "sha256": "1ff658d9aa6022b40ce4da6b106e621484d2de2fc5ec1507fb4d621abb0ee24d"
+    },
+    {
       "path": "packages/component-contracts/src/components/sub-tabs.json",
       "sha256": "af999c0e5d86a427e904fdbe5b188f83973cdbf89136f32e4c9d76d7ef060d61"
     },
@@ -212,7 +212,7 @@
     },
     {
       "path": "packages/component-contracts/src/registry.json",
-      "sha256": "c0f920d5db334af58a85483a38b5ffb45b20f3d89b7b7d7d64316c2685c92aee"
+      "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9"
     },
     {
       "path": "packages/tokens/src/index.css",
@@ -244,7 +244,7 @@
     },
     {
       "path": "packages/tokens/src/tokens.size.css",
-      "sha256": "71a36eb06f88daaf395900c1e419f4bad8f4826b5aaa16d0e05490a98e95a6fe"
+      "sha256": "28ab6f7e85e29bfdca31b70b03f640539690f88af3a4240e9129947e4dc8f653"
     },
     {
       "path": "packages/tokens/src/tokens.spacing.css",
@@ -300,7 +300,7 @@
     },
     {
       "path": "references/index/task-routes.source.json",
-      "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
+      "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
     },
     {
       "path": "references/interaction-spec.md",
@@ -772,7 +772,7 @@
     },
     {
       "path": "references/workflows/fast-preview.md",
-      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011"
+      "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7"
     },
     {
       "path": "references/workflows/release-validation.md",
@@ -2730,8 +2730,8 @@
         "core.delivery"
       ],
       "readPolicy": "stage",
-      "bytes": 1346,
-      "sha256": "d48018c4d1d8aea4fa911f9f0f161e0cb1c11b5fab3137c4065181f165fa0011",
+      "bytes": 1357,
+      "sha256": "aeb49f5b3d131315b9f3b19823d3fcc6ddf4d02efc91b61665c5439c893647d7",
       "kind": "document"
     },
     {
@@ -3463,26 +3463,6 @@
       "sha256": "2c67d674bb10d52b87ee29d458bf31352743c60f1a74c630c6f80d63a58c07ad"
     },
     {
-      "id": "component.menubar",
-      "kind": "component",
-      "purpose": "Menubar/Default",
-      "path": "packages/component-contracts/src/components/menubar.json",
-      "stage": [
-        "discovery",
-        "bindings"
-      ],
-      "appliesTo": {
-        "components": [
-          "menubar"
-        ]
-      },
-      "requires": [
-        "core.delivery"
-      ],
-      "bytes": 3680,
-      "sha256": "65474143ea766a7f5e58218101542b40e4162ae981bbb327e3945994aa7fc4dd"
-    },
-    {
       "id": "component.native-select",
       "kind": "component",
       "purpose": "Native Select/Default",
@@ -3781,6 +3761,26 @@
       ],
       "bytes": 3860,
       "sha256": "78ebb419553e79dab0cc36407cd623b3b7fe2dbcc1169b61785aa1a1bbc45a27"
+    },
+    {
+      "id": "component.status-tag",
+      "kind": "component",
+      "purpose": "Status Tag/Default",
+      "path": "packages/component-contracts/src/components/status-tag.json",
+      "stage": [
+        "discovery",
+        "bindings"
+      ],
+      "appliesTo": {
+        "components": [
+          "status-tag"
+        ]
+      },
+      "requires": [
+        "core.delivery"
+      ],
+      "bytes": 2215,
+      "sha256": "1ff658d9aa6022b40ce4da6b106e621484d2de2fc5ec1507fb4d621abb0ee24d"
     },
     {
       "id": "component.sub-tabs",

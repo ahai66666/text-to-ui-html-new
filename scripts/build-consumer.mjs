@@ -26,11 +26,33 @@ function defaultsFrom(source){
  visit(parse(source,{ecmaVersion:'latest',sourceType:'module'}));
  return out;
 }
+function isSpecimenOnly(source){
+ const ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+ const decls=new Map();
+ for(const node of ast.body){
+  const t=node.type==='ExportNamedDeclaration'?node.declaration:node;
+  if(!t)continue;
+  if(t.type==='VariableDeclaration'){for(const d of t.declarations)if(d.id?.name)decls.set(d.id.name,d.init);}
+  else if(t.type==='FunctionDeclaration'&&t.id?.name)decls.set(t.id.name,t);
+ }
+ let r=decls.get('renderer');
+ const seen=new Set();
+ while(r&&r.type==='Identifier'&&!seen.has(r.name)){seen.add(r.name);r=decls.get(r.name);}
+ if(!r||!/Function/.test(r.type))return false;
+ if(r.params.length===0)return true;
+ if(r.body?.type==='CallExpression'&&r.body.arguments.length===0)return true;
+ if(r.body?.type==='CallExpression'&&r.body.callee?.type==='Identifier'){
+  const target=decls.get(r.body.callee.name);
+  if(target&&/Function/.test(target.type)&&target.params.length===0)return true;
+ }
+ return false;
+}
 for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort()){
  const contract=read(path.join(dir,file)),impl=contract.implementations?.html?.split('#')[0];
  if(!impl)throw Error('Missing HTML implementation: '+contract.id);
  const sourceText=fs.readFileSync(path.join(ROOT,impl),'utf8');
- const defaults=defaultsFrom(fs.readFileSync(path.join(ROOT,impl),'utf8'));
+ const defaults=defaultsFrom(sourceText);
+ const specimenOnly=isSpecimenOnly(sourceText);
  const inputs={},managed=['className','extraAttrs','slots'],unsupported=(contract.props||[]).filter(k=>/^on[A-Z]/.test(k));
  for(const name of contract.props||[]){
   if(managed.includes(name)||unsupported.includes(name))continue;
@@ -41,7 +63,7 @@ for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort()){
   if(values.length&&values.every(v=>JSON.stringify(v)===JSON.stringify(values[0])))inputs[name].default=values[0];
   Object.assign(inputs[name],optionSchemasByComponent?.[contract.id]?.[name]);
  }
- components.push({revision:sha(JSON.stringify(contract)+sourceText+JSON.stringify(rules.filter(r=>r.rendererKey===contract.id))),id:contract.id,logicalName:contract.logicalName,summary:contract.purpose||contract.logicalName,keywords:search[contract.id]||'',inputs,slots:contract.slots||[],states:contract.states||[],icons:contract.iconAliases||[]});
+ components.push({revision:sha(JSON.stringify(contract)+sourceText+JSON.stringify(rules.filter(r=>r.rendererKey===contract.id))),id:contract.id,logicalName:contract.logicalName,summary:contract.purpose||contract.logicalName,keywords:search[contract.id]||'',...(specimenOnly?{specimenOnly:true}:{}),inputs,slots:contract.slots||[],states:contract.states||[],icons:contract.iconAliases||[]});
  coverage.push({id:contract.id,source:impl,contractSha256:sha(fs.readFileSync(path.join(dir,file))),parameters:Object.fromEntries(Object.keys(inputs).map(k=>[k,{disposition:'model-writable',...(inputs[k].type?{}:{typeStatus:'not-declared; upstream validation retained'})}])),scenarios:rules.filter(r=>r.rendererKey===contract.id).map(r=>({context:r.context,capabilities:r.capabilities,parameters:Object.fromEntries(Object.keys(inputs).map(k=>[k,{disposition:Object.hasOwn(r.requiredOptions||{},k)?'scenario-fixed':r.systemManaged?.includes(k)?'system-managed':r.allowedProps&&!r.allowedProps.includes(k)?'not-exposed-in-context':'model-writable',...(Object.hasOwn(r.requiredOptions||{},k)?{value:r.requiredOptions[k]}:{})}]))})),systemManaged:['component-identity','implementation','canonical-style-loading',...managed.filter(k=>(contract.props||[]).includes(k))],unsupported:unsupported.map(name=>({name,reason:'JSON consumer binds behavior through interactions; function callbacks require a declared business module'}))});
 }
 for(const r of rules){const c=components.find(c=>c.id===r.rendererKey);if(!c)throw Error('Unknown rule component '+r.rendererKey);for(const key of r.allowedSlots||[])if(!c.slots.includes(key))throw Error('Unknown scenario slot '+r.context+'.'+key);for(const key of [...(r.allowedProps||[]),...(r.requiredProps||[])])if(!c.inputs[key])throw Error('Unknown scenario property '+r.context+'.'+key);for(const key of r.requiredProps||[])if(r.allowedProps&&!r.allowedProps.includes(key))throw Error('Required scenario property hidden: '+r.context+'.'+key);for(const[k,v]of Object.entries(r.requiredOptions||{}))if(!c.inputs[k]||(c.inputs[k].enum&&!c.inputs[k].enum.includes(v)))throw Error('Invalid fixed option '+r.context+'.'+k);}

@@ -45,7 +45,7 @@
     },
     {
       "path": "packages/component-contracts/src/registry.json",
-      "sha256": "c0f920d5db334af58a85483a38b5ffb45b20f3d89b7b7d7d64316c2685c92aee"
+      "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9"
     },
     {
       "path": "references/index/capability-aliases.source.json",
@@ -426,21 +426,6 @@
       }
     },
     {
-      "id": "menubar",
-      "logicalName": "Menubar/Default",
-      "capabilities": [
-        "menubar"
-      ],
-      "contractPath": "packages/component-contracts/src/components/menubar.json",
-      "frameworks": {
-        "html": {
-          "source": "packages/components-html/src/menubar/index.js#render",
-          "rendererKey": "menubar",
-          "exists": true
-        }
-      }
-    },
-    {
       "id": "native-select",
       "logicalName": "Native Select/Default",
       "capabilities": [
@@ -664,6 +649,21 @@
         "html": {
           "source": "packages/components-html/src/snackbar/index.js#render",
           "rendererKey": "snackbar",
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "status-tag",
+      "logicalName": "Status Tag/Default",
+      "capabilities": [
+        "status-tag"
+      ],
+      "contractPath": "packages/component-contracts/src/components/status-tag.json",
+      "frameworks": {
+        "html": {
+          "source": "packages/components-html/src/status-tag/index.js#render",
+          "rendererKey": "status-tag",
           "exists": true
         }
       }

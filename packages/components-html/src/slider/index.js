@@ -1,6 +1,6 @@
 import { renderMarkup } from '../shared/render-markup.js';
-import { attrs } from "../shared/advanced-attrs.js";
-import { escapeHtml } from "../shared/advanced-escapeHtml.js";
+import { attrs } from "../shared/core-attrs.js";
+import { escapeHtml } from "../shared/core-escapeHtml.js";
 
 export const sliderState = ({ variant = "style-1", label = "透明度", value = 84 } = {}) => {
   const style = variant === "style-2" ? "style-2" : "style-1";

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <title>Text to UI · 设计资产预览</title>
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <div class="gallery">
+    <header class="gallery-top">
+      <a class="gallery-brand" href="#foundations/type">
+        <span aria-hidden="true">T</span>
+        Text to UI
+        <small>HarmonyOS PC 设计资产</small>
+      </a>
+      <div class="gallery-top__meta" id="gallery-top-meta"></div>
+    </header>
+    <div id="gallery-layout" class="gallery-layout">
+      <aside id="gallery-sidebar" class="gallery-sidebar" aria-label="资产分类">
+        <nav aria-label="设计资产目录">
+          <div id="gallery-search-host" class="gallery-nav-search" role="search" aria-label="搜索设计资产"></div>
+          <div id="gallery-nav"></div>
+        </nav>
+        <div id="gallery-sidebar-resizer" class="gallery-sidebar-resizer" role="separator" tabindex="0" aria-label="调整左侧导航宽度" aria-orientation="vertical"></div>
+      </aside>
+      <main id="gallery-main" class="gallery-main">
+        <p id="gallery-breadcrumb" class="gallery-path">Text to UI</p>
+        <h1 id="gallery-page-title">设计资产预览</h1>
+        <p id="gallery-page-intro" class="gallery-intro"></p>
+        <div id="gallery-stage" class="gallery-stack" aria-live="polite"></div>
+        <p id="gallery-status" class="gallery-note gallery-status-line" aria-live="polite"></p>
+      </main>
+    </div>
+  </div>
+  <button id="show-toast" type="button" hidden>提示</button>
+  <div id="toast" hidden></div>
+  <script defer src="./assets/gallery-data.js"></script><script defer src="./assets/app.js"></script>
+</body>
+</html>

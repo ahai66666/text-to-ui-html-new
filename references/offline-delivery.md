@@ -9,7 +9,7 @@ node "<RULES_ROOT>/scripts/page.mjs" build --project "<初始化返回的 projec
 
 初始化时可加 `--input <page-input.json>` 导入页面输入，双语项目加 `--i18n`。[源码、服务和 Mock](consumer-input.md#源码mock-与中英文) 保存在 `src/`。新增图标时先执行 [图标取用](icon-selection.md)。
 
-build 校验页面输入、组件契约、源码和词典，然后刷新 `public/library/` 的经典脚本、样式、资源与项目根目录的 `index.hotal.html`。直接双击 build 返回的 `htmlPath` 即可操作。预览无需服务、Vite 或安装依赖。源码变更后重跑 build。分享时保留整个工程。
+build 校验页面输入、组件契约、源码和词典，然后刷新 `public/library/` 的经典脚本、样式、资源与项目根目录的 `index.<project-name>.html`。直接双击 build 返回的 `htmlPath` 即可操作。预览无需服务、Vite 或安装依赖。源码变更后重跑 build。分享时保留整个工程。
 
 已有项目可继续使用 `index.html` 或 `index.coremail.html`。`generate` 仍可用，局部变更支持 `--revision`。用 `page.mjs entry --project <目录>` 查看登记入口、状态和受变更影响的文件。构建失败保留上次成功预览。
 

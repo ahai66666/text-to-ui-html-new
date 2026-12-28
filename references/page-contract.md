@@ -100,7 +100,7 @@ another generation run and must not be delivered.
 Stamp a page and its artifacts with:
 
 ```bash
-node scripts/stamp-page-contract.mjs \
+node scripts/stamp-html-artifact.mjs \
   --page-spec /absolute/path/to/page-spec.json \
   --run-id <project>-<timestamp> \
   --manifest /absolute/path/to/run-manifest.json \
@@ -113,7 +113,7 @@ node scripts/stamp-page-contract.mjs \
 Validate the page contract and artifact set with:
 
 ```bash
-node scripts/validate-page-contract.mjs \
+node scripts/validate-page-project.mjs \
   --page-spec /absolute/path/to/page-spec.json \
   --html /absolute/path/to/index.html \
   --manifest /absolute/path/to/run-manifest.json \

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { prepareProjectSources } from "./project-init.mjs";
-import { hotalEntryName, projectEntryName, mountEntry, projectMainLoader } from "./project-preview-host.mjs";
+import { isManagedProjectEntry, projectEntryName, mountEntry, projectMainLoader } from "./project-preview-host.mjs";
 
 const args = process.argv.slice(2);
 const valueFor = (flag) => { const index = args.indexOf(flag); return index >= 0 ? args[index + 1] : null; };
@@ -31,10 +31,10 @@ const entry = valueFor('--entry') || './generated-entry.js';
 if (path.isAbsolute(entry) || entry.split(/[\\/]/).includes('..')) throw new Error('--entry must be inside the project');
 const htmlEntry = projectEntryName(projectRoot);
 const pageId = valueFor("--page-id");
-if (htmlEntry === hotalEntryName && pageId) prepareProjectSources(projectRoot, pageId);
+if (isManagedProjectEntry(htmlEntry) && pageId) prepareProjectSources(projectRoot, pageId);
 writeNew(htmlEntry, '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作台</title></head><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>');
 const entryPath = entry.startsWith("./") ? entry : "./" + entry;
-if (htmlEntry === hotalEntryName && pageId && !fs.existsSync(path.join(projectRoot, "main.js"))) {
+if (isManagedProjectEntry(htmlEntry) && pageId && !fs.existsSync(path.join(projectRoot, "main.js"))) {
   writeNew("src/main.js", mountEntry("../" + entryPath.slice(2)));
   writeNew("main.js", projectMainLoader);
 } else {

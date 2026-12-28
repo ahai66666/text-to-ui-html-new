@@ -1,5 +1,5 @@
-import { escapeHtml } from "./advanced-escapeHtml.js";
-import { attrs } from "./advanced-attrs.js";
+import { escapeHtml } from "./core-escapeHtml.js";
+import { attrs } from "./core-attrs.js";
 import { icon } from "./advanced-icon.js";
 import { menu } from "./advanced-menu.js";
 

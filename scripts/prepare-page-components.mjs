@@ -70,7 +70,7 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
   };
   const bareModules = { "@text-to-ui/component-contracts/titlebar-segments": "packages/component-contracts/src/titlebar-segments.js" };
   const loadRuntime = (relative) => {
-    if (["index.js", "advanced.js", "gallery.js"].some(name => relative === "packages/components-html/src/" + name)) throw new Error("Page runtime cannot depend on the full component registry or gallery: " + relative);
+    if (["index.js", "registry.js", "advanced.js", "gallery.js"].some(name => relative === "packages/components-html/src/" + name)) throw new Error("Page runtime cannot depend on the full component registry or gallery: " + relative);
     const target = runtimeBase + "/" + relative;
     if (files.has(target)) return;
     const absolute = safePath(skillRoot, relative);
@@ -93,7 +93,9 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
     "packages/components-html/src/shared/disclosure-behavior.js",
     "packages/components-html/src/shared/sidebar-behavior.js",
     "packages/components-html/src/runtime.js", "packages/components-html/src/input/behavior.js",
-    "packages/components-html/src/titlebar-overflow.js", "packages/components-html/src/styles.css",
+    "packages/components-html/src/titlebar-overflow.js",
+    "packages/components-html/src/shared/component-interactions.js",
+    "packages/components-html/src/styles.css",
     "packages/components-html/src/pattern-shell.css", "packages/pattern-runtime/src/index.js",
     "packages/pattern-runtime/src/styles.css", "packages/tokens/src/index.css",
     "packages/component-styles/src/index.css"
@@ -104,14 +106,9 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
   add("components/package.json", json({ private: true, type: "module" }));
   const ordered = [...selected.values()].sort((a, b) => a.id.localeCompare(b.id));
   ordered.forEach((component) => {
-    const file = "components/" + component.id + "/index.js";
     loadRuntime(component.implementation);
-    const runtime = relativeImport(file, runtimeBase + "/" + component.implementation);
-    add(file, 'import { render as renderComponent } from ' + JSON.stringify(runtime) + ';\nexport const componentId = ' + JSON.stringify(component.id) + ';\nexport const logicalName = ' + JSON.stringify(component.logicalName) + ';\nexport const render = (options = {}) => renderComponent(options);\nexport default render;\n');
-    const contractBytes = fs.readFileSync(path.join(skillRoot, component.contractPath));
-    add("components/" + component.id + "/contract.json", contractBytes, component.contractPath, contractBytes);
   });
-  const imports = ordered.map((component, index) => 'import { render as render' + index + ' } from "./' + component.id + '/index.js";');
+  const imports = ordered.map((component, index) => 'import { render as render' + index + ' } from ' + JSON.stringify('./' + runtimeBase.replace(/^components\//, '') + '/' + component.implementation) + ';');
   const entries = ordered.map((component, index) => JSON.stringify(component.id) + ": render" + index);
   add("components/index.js", [
     ...imports,
@@ -121,6 +118,7 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
     'export { collectHtmlComponentEvidence } from "./_runtime/packages/components-html/src/runtime.js";',
     'export { bindInputTagEntry } from "./_runtime/packages/components-html/src/input/behavior.js";',
     'export { bindTitlebarOverflow } from "./_runtime/packages/components-html/src/titlebar-overflow.js";',
+    'export { bindComponentInteractions } from "./_runtime/packages/components-html/src/shared/component-interactions.js";',
     ...(controlledModules ? ['export { createModuleRenderer } from "./_runtime/packages/components-html/src/shared/consumer-options.js";'] : []),
     "const components = Object.freeze({ " + entries.join(", ") + " });",
     "export const selectedComponentIds = Object.freeze(Object.keys(components));",
@@ -136,8 +134,8 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
       bindings: bindingsPath ? { path: posix(path.relative(projectRoot, path.resolve(bindingsPath))), sha256: digest(fs.readFileSync(bindingsPath)) } : null
     },
     route: { workflow: context.route.workflowRouteId, task: context.route.id, pattern: context.layout.id },
-    sharedRuntime: "Selected component implementation modules and their transitive dependencies are copied once; the full registry and gallery are excluded.",
-    components: ordered.map(({ contract, ...entry }) => ({ ...entry, module: "components/" + entry.id + "/index.js", contract: "components/" + entry.id + "/contract.json" })),
+    sharedRuntime: "Selected component implementation modules and their transitive dependencies are copied once without forwarding wrappers or duplicated contract files; the full registry and gallery are excluded.",
+    components: ordered.map(({ contract, ...entry }) => ({ ...entry, module: runtimeBase + "/" + entry.implementation, contractSha256: digest(fs.readFileSync(path.join(skillRoot, entry.contractPath))) })),
     files: Object.fromEntries([...files.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([file, { contents, ...metadata }]) => [file, metadata]))
   };
   return { projectRoot, files, manifest };

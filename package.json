@@ -16,6 +16,7 @@
     "workflow:route": "node scripts/resolve-workflow-route.mjs",
     "skill:manifest": "node scripts/skill-distribution.mjs manifest",
     "skill:check": "node scripts/skill-distribution.mjs check",
+    "skill:rebuild": "node scripts/rebuild-skill.mjs",
     "skill:pack": "node scripts/skill-distribution.mjs pack",
     "skill:pack:compact": "node scripts/pack-consumer.mjs",
     "page:init": "node scripts/page.mjs init",

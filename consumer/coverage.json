@@ -45,24 +45,19 @@
       "contractSha256": "8017bd049ccbfa350297a8116659c35500d906c944f2aa8bdd40cc10747055d7",
       "parameters": {
         "open": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "title": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "description": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "confirmLabel": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "cancelLabel": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "statusIcon": {
           "disposition": "model-writable",
@@ -111,12 +106,10 @@
           "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -290,20 +283,17 @@
       "contractSha256": "0e4dde6c16263377478e84c2af87da3a63fe150e5db05e24f7f0c8b109808a6c",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -779,16 +769,13 @@
       "contractSha256": "ab1aeee861535bc583de7a76f4d4ec51793c97fe143ee74500d909ec084383bd",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
           "disposition": "model-writable",
@@ -810,12 +797,10 @@
       "contractSha256": "afed1e52d33589928555cbe5444d58b44df33e6446a3c03058285a1020d92d17",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
           "disposition": "model-writable",
@@ -970,8 +955,7 @@
           "disposition": "model-writable"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
           "disposition": "model-writable",
@@ -1024,20 +1008,16 @@
       "contractSha256": "c26658f7199d7820e65bf06afa95f8b3778048a3c11d1038ba541388ea92dcfc",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -1186,44 +1166,6 @@
       "unsupported": []
     },
     {
-      "id": "menubar",
-      "source": "packages/components-html/src/menubar/index.js",
-      "contractSha256": "65474143ea766a7f5e58218101542b40e4162ae981bbb327e3945994aa7fc4dd",
-      "parameters": {
-        "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
-        },
-        "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
-        },
-        "items": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
-        },
-        "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
-        },
-        "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
-        },
-        "surface": {
-          "disposition": "model-writable"
-        }
-      },
-      "scenarios": [],
-      "systemManaged": [
-        "component-identity",
-        "implementation",
-        "canonical-style-loading",
-        "className"
-      ],
-      "unsupported": []
-    },
-    {
       "id": "native-select",
       "source": "packages/components-html/src/native-select/index.js",
       "contractSha256": "01f2a549f7ceb676251aa75ee2b8c0a9f5020972b51a951cf31f3a3ada83d75e",
@@ -1298,20 +1240,16 @@
       "contractSha256": "9c30f1cf3fcd5f884535debc2dcb847b48da26d27b99c9befd445a31b4bc830f",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -1329,20 +1267,16 @@
       "contractSha256": "c9bbce982b7a4c806b1a788ccaec9cc2b08ebf4eae08b8cbe079ad98ba789d08",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -1363,8 +1297,7 @@
           "disposition": "model-writable"
         },
         "ariaLabel": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "icon": {
           "disposition": "model-writable"
@@ -1863,7 +1796,8 @@
           "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable"
+          "disposition": "model-writable",
+          "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
           "disposition": "model-writable"
@@ -1888,24 +1822,19 @@
       "contractSha256": "f89ff2321e62cf260a587eee531dd342d3892152d3db9efae090f24a4ecc240c",
       "parameters": {
         "open": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "size": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "surface": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "mode": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "title": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -2108,6 +2037,28 @@
       ]
     },
     {
+      "id": "status-tag",
+      "source": "packages/components-html/src/status-tag/index.js",
+      "contractSha256": "1ff658d9aa6022b40ce4da6b106e621484d2de2fc5ec1507fb4d621abb0ee24d",
+      "parameters": {
+        "label": {
+          "disposition": "model-writable",
+          "typeStatus": "not-declared; upstream validation retained"
+        },
+        "tone": {
+          "disposition": "model-writable"
+        }
+      },
+      "scenarios": [],
+      "systemManaged": [
+        "component-identity",
+        "implementation",
+        "canonical-style-loading",
+        "className"
+      ],
+      "unsupported": []
+    },
+    {
       "id": "sub-tabs",
       "source": "packages/components-html/src/sub-tabs/index.js",
       "contractSha256": "af999c0e5d86a427e904fdbe5b188f83973cdbf89136f32e4c9d76d7ef060d61",
@@ -2148,8 +2099,7 @@
       "contractSha256": "eae03c9be86b338f965ce9c2064d7624d00701877bcad66709802e97901ed7a7",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
           "disposition": "model-writable",
@@ -2220,20 +2170,17 @@
       "contractSha256": "fcdd70e3c0a785aac7acadcc06de19cadb113a4a509c7378cb0f72b2ecf02bbb",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -2278,12 +2225,10 @@
       "contractSha256": "186380f80bb8dd3eafb1decbd83f632ccd87989b55e355318d297f518e50730a",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "disabled": {
           "disposition": "model-writable",
@@ -2521,20 +2466,17 @@
       "contractSha256": "e0a8ce75cb5c3d4ce59837d9526b4fde45ad24a226fa387d0cc05e2c39baae84",
       "parameters": {
         "label": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "value": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "state": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -2564,16 +2506,14 @@
           "typeStatus": "not-declared; upstream validation retained"
         },
         "defaultSelectedId": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         },
         "defaultExpandedIds": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
         },
         "disabled": {
-          "disposition": "model-writable",
-          "typeStatus": "not-declared; upstream validation retained"
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],

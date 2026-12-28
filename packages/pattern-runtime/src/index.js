@@ -115,6 +115,14 @@ const renderRegion = (pattern, region, slots, mode, regionContent = {}) => {
     `data-pattern-width-token="${dataValue(region.width?.token || "fill")}"`,
     `data-pattern-divider-edges="${dataValue((region.dividerEdges || []).join(" "))}"`
   ];
+  const isPrimary = region.id === "primary-navigation";
+  if (isPrimary) {
+    const blockValues = normalizeSlotValues(slots["primary-navigation-block"]);
+    if (blockValues.length > 0) {
+      const blockContent = blockValues.map((value, index) => renderSlotValue(value, { regionId: region.id, slotId: "primary-navigation-block", index, mode, placement: "block" })).join("");
+      return `<section class="tui-pattern-runtime__pane tui-pattern-runtime__pane--navigation tui-pattern-runtime__pane--block" ${regionAttributes.join(" ")}>${blockContent}</section>`;
+    }
+  }
   const slotsMarkup = ownerSlots.map((slot) => {
     if (mode === "runtime" && slot.cardinality.startsWith("0..") && !normalizeSlotValues(slots[slot.id]).length) return "";
     const placement = navigationPlacement(pattern, slot.id);
@@ -126,7 +134,6 @@ const renderRegion = (pattern, region, slots, mode, regionContent = {}) => {
     return placement !== "top" && placement !== "bottom" && ownerSlots[index].id !== "primary-navigation-footer";
   }).join("");
   const navTop = slotsMarkup.filter((markup, index) => navigationPlacement(pattern, ownerSlots[index].id) === "top").join("");
-  const isPrimary = region.id === "primary-navigation";
   if (isPrimary) {
     const footer = ownerSlots.filter(slot => (slot.id === "primary-navigation-footer" || navigationPlacement(pattern, slot.id) === "bottom") && (mode === "skeleton" || normalizeSlotValues(slots[slot.id]).length))
       .map(slot => renderSlotEnvelope(slot, renderSlot(slot, slots, { regionId: region.id, mode, placement: "bottom" }, mode), "bottom")).join("");
@@ -162,7 +169,8 @@ export function composePatternTitleSlots(pattern, slots) {
 /** Render a framework-neutral HTML Pattern shell. Slots remain page-owned. */
 export const renderPatternHtml = ({ contract, patternContract, pattern, slots = {}, regionContent = {}, mode = "skeleton", framework = "html", structureDigest = null } = {}) => {
   const resolved = assertPattern(contract || patternContract || pattern);
-  if (mode === "runtime") slots = composePatternTitleSlots(resolved, slots);
+  const hasNavBlock = normalizeSlotValues(slots["primary-navigation-block"]).length > 0;
+  if (mode === "runtime" && !hasNavBlock) slots = composePatternTitleSlots(resolved, slots);
   if (framework !== "html") throw new Error(`HTML Pattern Runtime cannot render framework ${framework}`);
   if (!["skeleton", "runtime"].includes(mode)) throw new Error(`Unsupported Pattern Runtime mode: ${mode}`);
   const globalTitle = resolved.slots.find((slot) => slot.id === "global-title-layer");
@@ -171,8 +179,13 @@ export const renderPatternHtml = ({ contract, patternContract, pattern, slots = 
     : "";
   const minWidth = resolved.minimumWindow?.width || 0;
   const minHeight = resolved.minimumWindow?.height || 0;
+  const rootClasses = [
+    "tui-pattern-runtime",
+    `tui-pattern-runtime--${dataValue(resolved.id)}`,
+    ...(hasNavBlock ? ["tui-pattern-runtime--nav-block"] : [])
+  ].join(" ");
   const rootAttributes = [
-    `class="tui-pattern-runtime tui-pattern-runtime--${dataValue(resolved.id)}"`,
+    `class="${rootClasses}"`,
     `data-tui-pattern="${dataValue(resolved.id)}"`,
     `data-pattern="${dataValue(resolved.id)}"`,
     `data-pattern-mode="${dataValue(mode)}"`,
@@ -186,7 +199,10 @@ export const renderPatternHtml = ({ contract, patternContract, pattern, slots = 
     const region = resolved.regions.find((candidate) => candidate.id === regionId);
     return renderRegion(resolved, region, slots, mode, regionContent);
   }).join("");
-  return `<main ${rootAttributes.join(" ")}><header class="tui-pattern-runtime__global-title" data-pattern-slot="global-title-layer" data-pattern-global-title-layer>${titleMarkup}</header><div class="tui-pattern-runtime__pane-grid" data-pattern-pane-grid>${panes}</div></main>`;
+  const resizersMarkup = resolved.id === "pattern-b-three-pane"
+    ? `<div class="tui-pattern-runtime__resizer tui-pattern-runtime__resizer--primary" data-pattern-resizer="primary-navigation" role="separator" aria-orientation="vertical" aria-label="调整第一栏宽度"></div><div class="tui-pattern-runtime__resizer tui-pattern-runtime__resizer--secondary" data-pattern-resizer="secondary-list" role="separator" aria-orientation="vertical" aria-label="调整第二栏宽度"></div>`
+    : "";
+  return `<main ${rootAttributes.join(" ")}><header class="tui-pattern-runtime__global-title" data-pattern-slot="global-title-layer" data-pattern-global-title-layer>${titleMarkup}</header><div class="tui-pattern-runtime__pane-grid" data-pattern-pane-grid>${panes}</div>${resizersMarkup}</main>`;
 };
 
 const applyDataset = (root, key, value) => {
@@ -214,6 +230,58 @@ export const decoratePatternRoot = (root, { contract, patternContract, pattern, 
     applyDataset(regionNode, "patternDividerEdges", (region.dividerEdges || []).join(" "));
   });
   return { root, contract: resolved, mode, framework };
+};
+
+export const bindPatternPaneResizers = (root = globalThis.document) => {
+  if (!root?.addEventListener) return () => {};
+  const ownerDocument = root.ownerDocument ?? (root.nodeType === 9 ? root : globalThis.document);
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Math.round(value)));
+  let activeDrag = null;
+
+  const onPointerDown = (event) => {
+    const handle = event.target?.closest?.("[data-pattern-resizer]");
+    if (!handle || !root.contains(handle)) return;
+    const region = handle.dataset.patternResizer;
+    const runtimeRoot = handle.closest(".tui-pattern-runtime");
+    const pane = runtimeRoot?.querySelector(`[data-pattern-region="${region}"]`);
+    if (!runtimeRoot || !pane) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startWidth = pane.getBoundingClientRect().width;
+    activeDrag = { handle, runtimeRoot, region, startX, startWidth };
+    handle.classList.add("is-dragging");
+    ownerDocument?.body?.classList?.add("is-resizing-pane");
+  };
+
+  const onPointerMove = (event) => {
+    if (!activeDrag) return;
+    const { runtimeRoot, region, startX, startWidth } = activeDrag;
+    const delta = event.clientX - startX;
+    if (region === "primary-navigation") {
+      runtimeRoot.style.setProperty("--layout-sidebar-width", `${clamp(startWidth + delta, 180, 420)}px`);
+    } else if (region === "secondary-list") {
+      runtimeRoot.style.setProperty("--layout-secondary-pane-width", `${clamp(startWidth + delta, 220, 560)}px`);
+    }
+  };
+
+  const stopDrag = () => {
+    if (!activeDrag) return;
+    activeDrag.handle.classList.remove("is-dragging");
+    ownerDocument?.body?.classList?.remove("is-resizing-pane");
+    activeDrag = null;
+  };
+
+  root.addEventListener("pointerdown", onPointerDown);
+  ownerDocument?.addEventListener("pointermove", onPointerMove);
+  ownerDocument?.addEventListener("pointerup", stopDrag);
+  ownerDocument?.addEventListener("pointercancel", stopDrag);
+  return () => {
+    stopDrag();
+    root.removeEventListener("pointerdown", onPointerDown);
+    ownerDocument?.removeEventListener("pointermove", onPointerMove);
+    ownerDocument?.removeEventListener("pointerup", stopDrag);
+    ownerDocument?.removeEventListener("pointercancel", stopDrag);
+  };
 };
 
 export const createPatternRuntime = ({ registry, patternId, contract, patternContract, mode = "skeleton", framework = "html", slots = {}, regionContent = {} } = {}) => {
