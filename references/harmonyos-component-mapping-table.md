@@ -1,6 +1,6 @@
 # HarmonyOS 源组件 → Text-to-UI 注册组件全量映射表
 
-> 该表由 `scripts/build-harmonyos-component-mapping-table.mjs` 生成。映射成功只表示已找到源组件；只有 `verified` 才能进入严格交付。
+> 该表记录鸿蒙组件与 HTML 实现的映射关系。映射成功只表示已找到源组件；只有 `verified` 才能进入严格交付。
 
 - 注册组件：80
 - 已映射待验证：16

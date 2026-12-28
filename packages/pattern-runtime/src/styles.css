@@ -35,6 +35,9 @@
 }
 
 .tui-pattern-runtime__global-title {
+  position: relative;
+  z-index: 30;
+  overflow: visible;
   padding-inline: var(--padding-titlebar-leading, var(--space-6, 24px)) var(--padding-titlebar-trailing-l, var(--space-5, 20px));
   border-bottom: var(--layout-navigation-divider-width, 0.5px) solid var(--color-border, #e4e7eb);
 }
@@ -157,7 +160,11 @@
 
 .tui-pattern-runtime__pane:last-child { border-inline-end: 0; }
 
-.tui-pattern-runtime__pane--navigation {
+.tui-pattern-runtime__pane--navigation,
+.tui-pattern-runtime__pane--block {
+  position: relative;
+  z-index: 25;
+  overflow: visible;
   background: var(--color-sidebar-bg, #f7f8fa);
 }
 
@@ -409,6 +416,126 @@
   padding: 0;
   border-inline-end: var(--layout-navigation-divider-width, 0.5px) solid var(--color-border, #e4e7eb);
   background: var(--color-sidebar-bg, #f7f8fa);
+}
+
+/* When primary-navigation is provided as a reusable Block, the outer pane only
+   provides track geometry and divider; background belongs solely to the Block. */
+.tui-pattern-runtime__pane--navigation.tui-pattern-runtime__pane--block,
+[data-pattern] .tui-pattern-runtime__pane--navigation.tui-pattern-runtime__pane--block,
+.tui-secondary-page-runtime__navigation:has(> .tui-block-primary-nav) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: transparent;
+}
+
+.tui-pattern-runtime__pane--navigation.tui-pattern-runtime__pane--block > .tui-block-primary-nav,
+.tui-secondary-page-runtime__navigation > .tui-block-primary-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.tui-pattern-runtime--nav-block,
+.tui-pattern-runtime--nav-block[data-pattern] {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-a-two-pane"],
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-c-tool-workspace"] {
+  grid-template-columns: var(--layout-sidebar-width, 240px) minmax(0, 1fr);
+}
+
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-b-three-pane"] {
+  grid-template-columns: var(--layout-sidebar-width, 240px) var(--layout-secondary-pane-width, 360px) minmax(500px, 1fr);
+}
+
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-d-inspector"] {
+  grid-template-columns: var(--layout-sidebar-width, 240px) minmax(0, 1fr) minmax(0, 1fr) var(--layout-sidebar-width-wide, 360px);
+}
+
+.tui-pattern-runtime--nav-block:has(.tui-block-primary-nav[data-collapsed="true"]) {
+  --layout-sidebar-width: 64px;
+}
+
+.tui-secondary-page-runtime--continuation:has(.tui-block-primary-nav[data-collapsed="true"]) {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.tui-pattern-runtime--nav-block > .tui-pattern-runtime__pane-grid {
+  display: contents;
+}
+
+.tui-pattern-runtime--nav-block > .tui-pattern-runtime__global-title {
+  grid-column: 2 / -1;
+  grid-row: 1;
+}
+
+.tui-pattern-runtime--nav-block > .tui-pattern-runtime__pane-grid > .tui-pattern-runtime__pane--navigation.tui-pattern-runtime__pane--block {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.tui-pattern-runtime--nav-block > .tui-pattern-runtime__pane-grid > .tui-pattern-runtime__pane:not(.tui-pattern-runtime__pane--navigation) {
+  grid-row: 2;
+}
+
+.tui-pattern-runtime[data-tui-pattern="pattern-b-three-pane"] {
+  position: relative;
+}
+
+.tui-pattern-runtime__resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 20;
+  touch-action: none;
+  user-select: none;
+}
+
+.tui-pattern-runtime__resizer--primary {
+  left: calc(var(--layout-sidebar-width, 240px) - 3px);
+}
+
+.tui-pattern-runtime__resizer--secondary {
+  left: calc(var(--layout-sidebar-width, 240px) + var(--layout-secondary-pane-width, 360px) - 3px);
+}
+
+.tui-pattern-runtime__resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background-color 0.14s ease;
+}
+
+.tui-pattern-runtime__resizer:hover::after,
+.tui-pattern-runtime__resizer.is-dragging::after {
+  background: var(--color-primary, #0a59f7);
+}
+
+body.is-resizing-pane,
+body.is-resizing-pane * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-a-two-pane"] .tui-pattern-runtime__title-segments,
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-c-tool-workspace"] .tui-pattern-runtime__title-segments {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tui-pattern-runtime--nav-block[data-tui-pattern="pattern-b-three-pane"] .tui-pattern-runtime__title-segments {
+  grid-template-columns: var(--layout-secondary-pane-width, 360px) minmax(500px, 1fr);
+}
+
+.tui-pattern-runtime--nav-block .tui-pattern-runtime__title-segment:first-child {
+  background: var(--color-surface, #fff);
 }
 
 .tui-secondary-page-runtime--continuation > .tui-secondary-page-runtime__titlebar {

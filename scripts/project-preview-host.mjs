@@ -3,17 +3,34 @@ import path from "node:path";
 
 export const hotalEntryName = "index.hotal.html";
 
+export function deriveProjectEntryName(root) {
+  const base = path.basename(path.resolve(root || ""));
+  const slug = base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug ? `index.${slug}.html` : hotalEntryName;
+}
+
+export function isManagedProjectEntry(entry) {
+  return /^index\.[a-z0-9][a-z0-9-]*\.html$/.test(String(entry || ""));
+}
+
 export function projectEntryName(root) {
-  return [hotalEntryName, "index.coremail.html", "index.html"].find(entry =>
+  const derived = deriveProjectEntryName(root);
+  const direct = [derived, hotalEntryName, "index.coremail.html", "index.html"].find(entry =>
     fs.lstatSync(path.join(root, entry), { throwIfNoEntry: false })
-  ) ?? hotalEntryName;
+  );
+  if (direct) return direct;
+  try {
+    const existing = fs.readdirSync(root).find(entry => isManagedProjectEntry(entry));
+    if (existing) return existing;
+  } catch { /* directory may not exist yet */ }
+  return derived;
 }
 
 const publicLibrary = "public/library";
 const legacyPreview = ".text-to-ui/preview";
 
 export function projectPreviewDirectory(entry) {
-  return entry === hotalEntryName ? publicLibrary : legacyPreview;
+  return isManagedProjectEntry(entry) ? publicLibrary : legacyPreview;
 }
 
 const moduleEntry = '<script type="module" src="./main.js"></script>';

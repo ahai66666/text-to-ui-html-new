@@ -1,3 +1,4 @@
 interface:
-  display_name: "Text to UI HTML New"
-  short_description: "受控组件与 Pattern，生成可直接打开的动态 HTML"
+  display_name: "鸿蒙 PC HTML 交互原型"
+  short_description: "根据需求、截图或 PRD 生成和修改可直接双击打开的离线 HTML 原型"
+  default_prompt: "使用 $text-to-ui-html-new 制作鸿蒙 PC 桌面端离线 HTML 交互原型。"

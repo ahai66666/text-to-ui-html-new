@@ -30,12 +30,14 @@ export function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
       // the browser measures the same boxes that are actually painted.
       items.forEach((item) => { item.hidden = false; item.removeAttribute("data-overflow-hidden"); });
       menuItems.forEach((item) => { item.hidden = true; });
+      trigger.hidden = true;
       close();
 
       const fits = () => group.scrollWidth <= group.clientWidth + 1;
       if (!fits()) {
+        trigger.hidden = false;
         // Preserve the leading action order. The last business action is the
-        // first one collapsed, while More remains visible at all widths.
+        // first one collapsed, keeping More visible only while overflowed.
         for (let index = items.length - 1; index >= 0 && !fits(); index -= 1) {
           const item = items[index];
           item.hidden = true;
@@ -48,6 +50,7 @@ export function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
       const hiddenCount = items.filter((item) => item.hidden).length;
       group.dataset.overflowed = hiddenCount ? "true" : "false";
       trigger.toggleAttribute("data-overflow-empty", hiddenCount === 0);
+      trigger.hidden = hiddenCount === 0;
     };
 
     const onClick = (event) => {
@@ -56,11 +59,33 @@ export function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
       if (target === trigger) {
         event.preventDefault();
         event.stopPropagation();
+        const visibleMenuItems = menuItems.filter((item) => !item.hidden);
+        if (!visibleMenuItems.length) {
+          close();
+          return;
+        }
         const open = menu.hidden === true;
         // Only expose actions that were actually collapsed.
         menu.hidden = !open;
+        if (open) {
+          // Default: align dropdown left edge with the More trigger's left edge.
+          // Fallback: if right viewport space is insufficient, align right edges.
+          menu.style.insetInlineStart = `${trigger.offsetLeft}px`;
+          menu.style.insetInlineEnd = "auto";
+          menu.dataset.align = "start";
+          const win = root.ownerDocument?.defaultView;
+          if (win && typeof menu.getBoundingClientRect === "function") {
+            const rect = menu.getBoundingClientRect();
+            if (rect.right > win.innerWidth - 8) {
+              const alignedLeft = trigger.offsetLeft + trigger.offsetWidth - rect.width;
+              menu.style.insetInlineStart = `${Math.max(0, alignedLeft)}px`;
+              menu.style.insetInlineEnd = "auto";
+              menu.dataset.align = "end";
+            }
+          }
+        }
         trigger.setAttribute("aria-expanded", String(open));
-        if (open) menu.querySelector('[data-overflow-menu-item="true"]:not([hidden])')?.focus();
+        if (open) visibleMenuItems[0]?.focus();
         return;
       }
       if (target.matches('[data-overflow-menu-item="true"]')) {

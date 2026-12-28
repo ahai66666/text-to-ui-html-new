@@ -3,8 +3,9 @@ import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'n
 import {assertSingleEntry,markDelivery,inspectDelivery} from './delivery-entry.mjs';
 import {initPageProject} from './project-init.mjs';
 import {verifyProjectLocales} from './project-locales.mjs';
+import {checkPageProject} from './check-project.mjs';
 import {parseArgs} from './navigation-index-lib.mjs';
-import {hasProjectPreviewHost,projectEntryName} from './project-preview-host.mjs';
+import {hasProjectPreviewHost,projectEntryName,projectPreviewDirectory} from './project-preview-host.mjs';
 import {checkBusinessLayoutCss} from './business-css.mjs';
 import {navigationSlotRequired} from './pattern-contract-lib.mjs';
 import {pageTitlebarPolicy,assertTitlebarSize} from './titlebar-scene.mjs';
@@ -310,6 +311,28 @@ try{
   console.log(JSON.stringify(initPageProject({artifactFolder:options['artifact-folder'],projectDir:options['project-dir'],name:options.name,inputFile:options.input,multilingual:options.i18n===true}),null,2));
  }
  else if(command==='entry'){console.log(JSON.stringify(inspectDelivery(project),null,2));}
+ else if(command==='check'){const report=checkPageProject(project);console.log(JSON.stringify(report,null,2));if(!report.ok)process.exitCode=1;}
+ else if(command==='package'){
+  const realProject=fs.realpathSync(project);
+  const entryName=projectEntryName(realProject);
+  const entryPath=path.join(realProject,entryName);
+  const previewDir=projectPreviewDirectory(entryName);
+  if(!fs.existsSync(entryPath)||!fs.existsSync(path.join(realProject,previewDir)))throw Error('PACKAGE_NOT_BUILT: run page.mjs build --project <dir> first');
+  const outDir=path.resolve(value('--out')||realProject+'-delivery');
+  if(outDir===realProject||outDir.startsWith(realProject+path.sep))throw Error('PACKAGE_OUTPUT_INSIDE_PROJECT: choose --out outside the project directory');
+  if(fs.existsSync(outDir))throw Error('PACKAGE_OUTPUT_EXISTS: '+outDir);
+  fs.mkdirSync(outDir,{recursive:true});
+  const copied=[];
+  for(const item of [entryName,previewDir,'src','page-input.json','README.md']){
+   const srcPath=path.join(realProject,item);
+   if(!fs.existsSync(srcPath))continue;
+   const destPath=path.join(outDir,item);
+   fs.mkdirSync(path.dirname(destPath),{recursive:true});
+   fs.cpSync(srcPath,destPath,{recursive:true});
+   copied.push(item);
+  }
+  console.log(JSON.stringify({ok:true,packageDir:outDir,htmlPath:path.join(outDir,entryName),included:copied},null,2));
+ }
  else if(command==='compile'||command==='generate'){
  let layoutSelection;
  if(command==='generate'){markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);}
@@ -317,5 +340,5 @@ try{
  else {const c=compile();layoutSelection=c.layoutSelection;if(command==='compile'){console.log(JSON.stringify({ok:true,skill:'text-to-ui-html-new',pattern:c.pattern,navigationMode:c.navigationMode,compiled:'.text-to-ui/compiled'}));process.exit(0);}run('generate-compliant-page.mjs',[...c.common,'--project',project,'--blueprint',path.join(c.expanded,'page-blueprint.json'),'--content-recipes',path.join(c.expanded,'page-content-recipes.json'),'--bindings',path.join(c.expanded,'page-bindings.json'),'--page-css',path.join(project,'styles/page-composition.css')]);}
  const report=exportPreview();if(layoutSelection)json(path.join(project,'.text-to-ui/layout-selection.json'),layoutSelection);json(path.join(project,'.text-to-ui/skill.json'),{name:'text-to-ui-html-new',version:'0.1.1'});console.log(JSON.stringify({ok:true,...report}));
  }else if(command==='export'){markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);console.log(JSON.stringify({ok:true,...exportPreview()}));}
- else console.log('page.mjs init --name <slug> [--artifact-folder <dir> | --project-dir <dir>] [--input <page-input.json>] [--i18n] | build --project <dir> | entry --project <dir> | compile|generate --project <dir> | generate [--revision] | generate --low-level --task <task> | export --project <dir> [--format project|multi-file|single-file] [--out <path>]');
+ else console.log('page.mjs init --name <slug> [--artifact-folder <dir> | --project-dir <dir>] [--input <page-input.json>] [--i18n] | build --project <dir> [--revision] | check --project <dir> | package --project <dir> [--out <dir>] | entry --project <dir> | compile --project <dir> | generate --low-level --project <dir> --task <task> | export --project <dir> [--format project|multi-file|single-file] [--out <path>]');
 }catch(e){if(['generate','export'].includes(command)){try{markDelivery(project,'failed',null,e.message);}catch{}}console.error(e.message);if(/RUNTIME_RESOURCE_LOAD|EXTERNAL_RESOURCE/.test(e.message))console.error('下一步：离线交付不支持真实服务调用；明确原型演示与服务接入边界，不另写整页 HTML 绕过。');else if(/UNKNOWN_COMPOSITION|unsupported kind|bypasses the component|module requires/.test(e.message))console.error('下一步：先查询公开接口；若缺少业务编排，使用 business-module.mjs init 在现有分组内扩展，再重新生成同一项目。');process.exitCode=1;}

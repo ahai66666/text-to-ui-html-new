@@ -16,9 +16,7 @@
 | --- | --- | --- |
 | 新建页面或大幅重做页面 | `new-page` | `references/routes/new-page.md` |
 | 对已批准的页面做一项精确改动 | `micro-revision` | `references/routes/micro-revision.md` |
-| 把指定的现有 HTML 导入 Pixso，不重设计 | `existing-html-to-pixso` | `references/routes/existing-html-to-pixso.md` |
-| 新建、修复或同步 Pixso 组件库 | `pixso-component-library` | `references/routes/pixso-component-library.md` |
-| 诊断 HTML 到 Pixso 的失败导入 | `converter-diagnosis` | `references/routes/converter-diagnosis.md` |
+| 规范化外部 HTML Demo | `normalize-demo` | `references/routes/normalize-demo.md` |
 | 修改或审计本 Skill | `skill-maintenance` | `references/routes/skill-maintenance.md` |
 
 操作不明确时先问清目标。不要把“修改 HTML 页面”自动当成 Pixso 导入，也不要把新建页面当作精确修订。

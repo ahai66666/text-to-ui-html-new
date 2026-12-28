@@ -10,7 +10,7 @@ Use this reference before implementing final HTML/CSS.
 - Render edge-to-edge in the browser viewport. Keep `html`, `body`, and `#app` free of outer margin, padding, max-width, decorative border, radius, or shadow.
 - Use registered HTML components and canonical Tokens. Do not copy a Pixso capture board or preview backdrop into the page.
 - Resolve icons through `assets/icons/icon-aliases.json`. Use `scripts/export-icon-sprite.mjs` for registered SVG symbols; do not draw approximate paths.
-- Keep the browser artifact and Pixso import artifact separate. Before `code_to_design`, prepare the Pixso copy with `scripts/prepare-pixso-html.mjs`.
+- Keep the browser delivery artifact and any external design-tool capture copy separate.
 - Keep CSS under styles/: main.js imports styles/index.css once. Scripts own index.css, base.css and style-manifest.json; the model owns styles/page-composition.css without @import. Keep canonical shared CSS in components/_runtime/ and verify its manifest instead of copying rules into the page.
 - Page CSS styles declared business groups only. Do not override component internals or Pattern-owned shell geometry.
 

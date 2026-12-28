@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { ROOT } from "../scripts/consumer-lib.mjs";
-import { hotalEntryName } from "../scripts/project-preview-host.mjs";
+import { deriveProjectEntryName, hotalEntryName } from "../scripts/project-preview-host.mjs";
 import { inspectDelivery } from "../scripts/delivery-entry.mjs";
 
 const input = path.join(ROOT, "examples/settings/page-input.json");
@@ -29,7 +29,7 @@ test("project init reserves folders and bilingual source only on request", t => 
   const second = success(command(["init","--artifact-folder",folder,"--name","coremail-demo","--i18n"], { env }));
   assert.equal(first.project, path.join(fs.realpathSync(folder),"coremail-demo"));
   assert.equal(second.project, first.project + "-2");
-  assert.equal(path.basename(first.plannedEntry), hotalEntryName);
+  assert.equal(path.basename(first.plannedEntry), "index.coremail-demo.html");
   assert.ok(fs.statSync(path.join(first.source, "pages/settings")).isDirectory());
   assert.ok(fs.statSync(path.join(first.source, "api/mock")).isDirectory());
   assert.ok(!fs.existsSync(path.join(first.source, "i18n")));
@@ -51,11 +51,12 @@ test("bilingual build failure keeps the last successful Hotal HTML", t => {
   const folder = setup(t);
   const { project } = success(command(["init","--artifact-folder",folder,"--name","bilingual-demo","--input",input,"--i18n"]));
   const report = success(command(["build","--project",project]));
-  assert.equal(report.output,hotalEntryName);
-  assert.equal(report.htmlPath,path.join(project,hotalEntryName));
+  const expectedEntry = deriveProjectEntryName(project);
+  assert.equal(report.output,expectedEntry);
+  assert.equal(report.htmlPath,path.join(project,expectedEntry));
   assert.ok(fs.existsSync(path.join(project,"src/main.js")));
   assert.ok(fs.existsSync(path.join(project,"public/library/runtime/app.js")));
-  const entry = path.join(project,hotalEntryName);
+  const entry = path.join(project,expectedEntry);
   const previous = fs.readFileSync(entry,"utf8");
   fs.writeFileSync(path.join(project,"src/i18n/locales/zh-cn.js"),'export default {"msg.settings.panel.title":"设置"};');
   const rejected = command(["build","--project",project]);
@@ -63,7 +64,7 @@ test("bilingual build failure keeps the last successful Hotal HTML", t => {
   assert.match(rejected.stderr,/LOCALE_KEYS_MISMATCH.*msg.settings.panel.title/);
   assert.equal(fs.readFileSync(entry,"utf8"),previous);
   const delivery = inspectDelivery(project);
-  assert.equal(delivery.primaryEntry,hotalEntryName);
+  assert.equal(delivery.primaryEntry,expectedEntry);
   assert.equal(delivery.status,"failed");
 });
 

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hotalEntryName } from "./project-preview-host.mjs";
+import { deriveProjectEntryName } from "./project-preview-host.mjs";
 
 const templates = fileURLToPath(new URL("../assets/project-scaffold/", import.meta.url));
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -61,7 +61,7 @@ export function initPageProject({ artifactFolder, projectDir, name, inputFile, m
 
   return {
     ok: true, project, pageId, source, pageInput,
-    plannedEntry: path.join(project, hotalEntryName),
+    plannedEntry: path.join(project, deriveProjectEntryName(project)),
     pageDirectory: path.join(source, "pages", pageId),
     multilingual,
     status: "initialized"

@@ -17,7 +17,7 @@ node <RULES_ROOT>/scripts/business-module.mjs init --project <PROJECT_DIR> \
   --query "实际检索用途"
 ```
 
-脚本先查询公开目录，保留原有 children 与控件，创建 page-components/ai-assistant/index.js、styles.css，并填写该组 module 声明。查询结果不等于候选已被拒绝；如有被审查拒绝的候选，记录真实原因。已有模块不会被覆盖，也不允许用此入口接管主导航外壳。
+脚本先查询公开目录，保留原有 children 与控件；新项目（`index.hotal.html`）在 `src/pages/<页面 ID>/components/<模块名>/` 下创建 `index.js` 与 `styles.css`（旧项目沿用 `page-components/<模块名>/`），并填写该组 module 声明。查询结果不等于候选已被拒绝；如有被审查拒绝的候选，记录真实原因。已有模块不会被覆盖，也不允许用此入口接管主导航外壳。
 
 只编辑声明的业务模块与私有 CSS。使用 host 范围内的 DOM；保留标准控件身份、调用与样式，不手写按钮、输入框、SVG 或 Pattern。新增标准控件应先在当前组 children 中登记；动态渲染用 api.renderComponent(id, options, context?)，复用同组的消费场景。有多个场景时指明 context。
 
@@ -46,7 +46,7 @@ node <RULES_ROOT>/scripts/business-module.mjs init --project <PROJECT_DIR> \
 ## 唯一正式入口
 
 ```sh
-node <RULES_ROOT>/scripts/page.mjs generate --project <PROJECT_DIR>
+node <RULES_ROOT>/scripts/page.mjs build --project <PROJECT_DIR>
 node <RULES_ROOT>/scripts/page.mjs entry --project <PROJECT_DIR>
 ```
 

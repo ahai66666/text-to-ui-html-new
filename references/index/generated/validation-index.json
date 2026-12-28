@@ -3,7 +3,7 @@
   "generatedFrom": [
     {
       "path": "package.json",
-      "sha256": "9d6d94b3a8455b6e14401688cd9271276d42af38273a2d3de6dfb2314452ac72"
+      "sha256": "840f1b61d16f602ecf28c48afbe6ca147caae5cf3ad55c6bb3ecb6867dd4980d"
     }
   ],
   "modes": {
@@ -52,6 +52,7 @@
     "workflow:route": "node scripts/resolve-workflow-route.mjs",
     "skill:manifest": "node scripts/skill-distribution.mjs manifest",
     "skill:check": "node scripts/skill-distribution.mjs check",
+    "skill:rebuild": "node scripts/rebuild-skill.mjs",
     "skill:pack": "node scripts/skill-distribution.mjs pack",
     "skill:pack:compact": "node scripts/pack-consumer.mjs",
     "page:init": "node scripts/page.mjs init",

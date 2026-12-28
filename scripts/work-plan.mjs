@@ -48,7 +48,16 @@ export function workPlan(command,{project,modules=[],step,note,artifact,maxBytes
    if(r.path!=='page-input.json'||!Array.isArray(r.groups)||!r.groups.length)throw Error('Group selection requires page-input.json and nonempty groups');
    const input=JSON.parse(fs.readFileSync(local(r.path),'utf8'));const groups=input.groups.filter(g=>r.groups.includes(g.id));if(groups.length!==new Set(r.groups).size)throw Error('Unknown group in current read scope');
    const ids=new Set();const walk=ns=>{for(const n of ns||[]){if(n.id)ids.add(n.id);walk(n.children);}};groups.forEach(g=>walk(g.children));
-   snippets.push({path:r.path,title:input.title,task:input.task,pattern:input.pattern,groups,interactions:(input.interactions||[]).filter(i=>(i.triggers||[]).some(id=>ids.has(id)))});
+   const selectedGroupIds=new Set(r.groups);
+   const includeDetailActions=groups.some(g=>g.region==='main-detail')&&Array.isArray(input.detailActions)&&input.detailActions.length>0;
+   const detailBehaviors=new Set(includeDetailActions?input.detailActions.map(a=>a.behavior):[]);
+   const matchedInteractions=(input.interactions||[]).filter(i=>
+    (i.triggers||[]).some(id=>ids.has(id))
+    || selectedGroupIds.has(i.sourceGroup)
+    || selectedGroupIds.has(i.targetGroup)
+    || detailBehaviors.has(i.id)
+   );
+   snippets.push({path:r.path,title:input.title,task:input.task,pattern:input.pattern,groups,...(includeDetailActions?{detailActions:input.detailActions}:{}),interactions:matchedInteractions});
   }
   result.inputSlices=snippets;result.interfaces=[];
   const seen=new Set();for(const q of current.interfaces||[]){if(!/^[a-z0-9][a-z0-9-]*$/.test(q.id||'')||(q.context&&!/^[a-z0-9][a-z0-9-]*$/.test(q.context)))throw Error('Interface needs an exact id/capability and valid context');const key=JSON.stringify(q);if(seen.has(key))continue;seen.add(key);const cp=spawnSync(process.execPath,[path.join(root,'scripts/consumer.mjs'),'describe',q.id,...(q.context?['--context',q.context]:[])],{encoding:'utf8',maxBuffer:1024*1024});if(cp.status!==0)throw Error(cp.stderr||cp.stdout);result.interfaces.push(cp.stdout.trim());}
@@ -57,5 +66,12 @@ export function workPlan(command,{project,modules=[],step,note,artifact,maxBytes
  const text=JSON.stringify(result,null,2);if(Buffer.byteLength(text)>maxBytes)throw Error('RESUME_TOO_LARGE: split the current module or narrow read groups/interfaces; nothing was truncated');return result;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{const args=process.argv.slice(2),command=args.shift(),values={};while(args.length){const k=args.shift();if(!['--project','--modules','--step','--note','--artifact'].includes(k)||!args.length)throw Error('Unknown or incomplete argument '+k);values[k.slice(2)]=args.shift();}if(values.modules)values.modules=values.modules.split(',').filter(Boolean);console.log(JSON.stringify(workPlan(command,values),null,2));}catch(e){console.error(e.message);process.exitCode=1;}
+ try{
+  const args=process.argv.slice(2);
+  if(!args.length||args.includes('--help')||args.includes('-h')){
+   console.log('work-plan.mjs init|status|resume|complete|reopen --project <dir> [--modules a,b] [--step <id>] [--note <text>] [--artifact <path>]');
+   process.exit(0);
+  }
+  const command=args.shift(),values={};while(args.length){const k=args.shift();if(!['--project','--modules','--step','--note','--artifact'].includes(k)||!args.length)throw Error('Unknown or incomplete argument '+k);values[k.slice(2)]=args.shift();}if(values.modules)values.modules=values.modules.split(',').filter(Boolean);console.log(JSON.stringify(workPlan(command,values),null,2));
+ }catch(e){console.error(e.message);process.exitCode=1;}
 }

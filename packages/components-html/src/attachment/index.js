@@ -1,11 +1,11 @@
 import { renderMarkup } from '../shared/render-markup.js';
 import { icon } from "../shared/advanced-icon.js";
-import { attrs } from "../shared/advanced-attrs.js";
-import { escapeHtml } from "../shared/advanced-escapeHtml.js";
+import { attrs } from "../shared/core-attrs.js";
+import { escapeHtml } from "../shared/core-escapeHtml.js";
 
 export const slot = (value, fallback = "") => value === undefined || value === null ? fallback : String(value);
 
-export const attachmentActions = ({ disabled = false } = {}) => `<span class="tui-attachment__actions" data-slot="actions"><button class="tui-icon-button tui-attachment__menu-trigger" data-slot="menu-trigger" type="button" aria-label="打开附件操作菜单" aria-haspopup="menu" aria-expanded="false"${disabled ? " disabled" : ""}>${icon("navigation/chevron-down", 20)}</button><div class="tui-button-dropdown__menu tui-attachment__menu" data-slot="menu" role="menu" hidden><button class="tui-button-dropdown__item" type="button" role="menuitem" data-action="preview" data-typography-role="body-l">预览</button><button class="tui-button-dropdown__item" type="button" role="menuitem" data-action="download" data-typography-role="body-l">下载</button></div></span>`;
+export const attachmentActions = ({ disabled = false } = {}) => `<span class="tui-attachment__actions" data-slot="actions"><button class="tui-icon-button tui-attachment__menu-trigger" data-slot="menu-trigger" type="button" aria-label="打开附件操作菜单" aria-haspopup="menu" aria-expanded="false"${disabled ? " disabled" : ""}>${icon("navigation/chevron-down", 20)}</button><div class="tui-button-dropdown__menu tui-attachment__menu tui-advanced-menu__panel" data-slot="menu" role="menu" hidden><button class="tui-button-dropdown__item tui-advanced-menu__item" type="button" role="menuitem" data-action="open" data-typography-role="body-l">打开</button><button class="tui-button-dropdown__item tui-advanced-menu__item" type="button" role="menuitem" data-action="save-as" data-typography-role="body-l">另存为</button><button class="tui-button-dropdown__item tui-advanced-menu__item" type="button" role="menuitem" data-action="copy" data-typography-role="body-l">复制</button></div></span>`;
 
 export const attachment = (options = {}) => {
   const { items, ...single } = options;

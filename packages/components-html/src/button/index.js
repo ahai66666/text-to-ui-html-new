@@ -5,6 +5,7 @@ import { attrs } from "../shared/core-attrs.js";
 
 export const buttonTypeName = (variant = "primary") => {
   if (variant === "secondary") return "Secondary";
+  if (variant === "secondary-neutral") return "Secondary Neutral";
   if (variant === "ghost") return "Ghost";
   return "Primary";
 };
@@ -48,20 +49,34 @@ export const renderButton = ({
   return `<button class="tui-component tui-button${modeClass}${className ? ` ${className}` : ""}" type="button" ${attrs("button", resolvedLogicalName, variant, resolvedState, ` data-mode="${mode}" data-size="${size}"`)}${typeAttrs}${extraAttrs}${disabledAttr}>${buttonContent({ label, iconName, icon, mode, size, iconSize })}</button>`;
 };
 
-export const renderSplitDropdown = ({ label = "导出文件", iconName = "action/download", disabled = false, iconOnly = false, menuItems = ["导出为 PDF", "复制分享链接", "发送到设备"] } = {}) => {
+export const renderSplitDropdown = ({ label = "导出文件", iconName = "action/download", variant = "ghost", disabled = false, iconOnly = false, menuItems = ["导出为 PDF", "复制分享链接", "发送到设备"] } = {}) => {
+  const resolvedVariant = ["secondary", "secondary-neutral", "ghost"].includes(variant) ? variant : "ghost";
   const state = disabled ? "disabled" : "default";
-  const logicalName = logicalNameForButton({ mode: "split-dropdown", iconOnly });
+  const logicalName = logicalNameForButton({ mode: "split-dropdown", variant: resolvedVariant, iconOnly });
   const mainLabel = iconOnly ? "" : `<span data-slot="label" data-typography-role="body-l">${escapeHtml(label)}</span>`;
   // Split-button leading icons are 20px (1.25px outline), while the
   // adjacent chevron is the smaller 16px control icon.
   const mainIcon = `<span data-slot="icon">${icon(iconName, "", { size: 20 })}</span>`;
-  const main = `<button class="tui-component tui-button tui-split-button__main${iconOnly ? " tui-split-button__main--icon" : ""}" type="button" ${attrs("button", logicalName, "ghost", state, ` data-mode="split-dropdown" data-size="standard"`)}${iconOnly ? ` aria-label="${escapeHtml(label)}"` : ""}${disabled ? " disabled" : ""}>${mainIcon}${mainLabel}</button>`;
-  const trigger = `<button class="tui-component tui-button tui-split-button__trigger" type="button" ${attrs("button", logicalName, "ghost", state, ` data-mode="split-dropdown" data-size="standard"`)} aria-label="展开更多操作" aria-haspopup="menu" aria-expanded="false"${disabled ? " disabled" : ""}>${icon("navigation/chevron-down", "", { size: 16 })}</button>`;
-  const menu = menuItems.map((item) => `<button class="tui-button-dropdown__item" type="button" role="menuitem">${escapeHtml(item)}</button>`).join("");
-  return `<div class="tui-component tui-split-button${iconOnly ? " tui-split-button--icon" : ""}" data-component="button" data-logical-component="${logicalName}" data-variant="ghost" data-state="${state}" data-mode="split-dropdown" data-framework="html"><div class="tui-split-button__control">${main}${trigger}</div><div class="tui-button-dropdown__menu" role="menu" hidden>${menu}</div></div>`;
+  const main = `<button class="tui-component tui-button tui-split-button__main${iconOnly ? " tui-split-button__main--icon" : ""}" type="button" ${attrs("button", logicalName, resolvedVariant, state, ` data-mode="split-dropdown" data-size="standard"`)}${iconOnly ? ` aria-label="${escapeHtml(label)}"` : ""}${disabled ? " disabled" : ""}>${mainIcon}${mainLabel}</button>`;
+  const trigger = `<button class="tui-component tui-button tui-split-button__trigger" type="button" ${attrs("button", logicalName, resolvedVariant, state, ` data-mode="split-dropdown" data-size="standard"`)} aria-label="展开更多操作" aria-haspopup="menu" aria-expanded="false"${disabled ? " disabled" : ""}>${icon("navigation/chevron-down", "", { size: 16 })}</button>`;
+  const menu = menuItems.map((item) => `<button class="tui-button-dropdown__item tui-advanced-menu__item" type="button" role="menuitem">${escapeHtml(item)}</button>`).join("");
+  return `<div class="tui-component tui-split-button${iconOnly ? " tui-split-button--icon" : ""}" data-component="button" data-logical-component="${logicalName}" data-variant="${resolvedVariant}" data-state="${state}" data-mode="split-dropdown" data-framework="html"><div class="tui-split-button__control">${main}${trigger}</div><div class="tui-button-dropdown__menu tui-advanced-menu__panel" role="menu" hidden>${menu}</div></div>`;
+};
+
+export const renderIconTextDropdown = ({ label = "新建项目", iconName = "action/add", variant = "secondary", size = "standard", disabled = false, menuItems = ["新建文档", "新建表格", "从模板创建"] } = {}) => {
+  const resolvedVariant = ["secondary", "secondary-neutral", "ghost"].includes(variant) ? variant : "secondary";
+  const state = disabled ? "disabled" : "default";
+  const logicalName = logicalNameForButton({ mode: "icon-text", variant: resolvedVariant });
+  const trigger = `<button class="tui-component tui-button tui-button-dropdown__trigger" type="button" ${attrs("button", logicalName, resolvedVariant, state, ` data-mode="icon-text" data-size="${size}"`)} aria-haspopup="menu" aria-expanded="false"${disabled ? " disabled" : ""}>${buttonContent({ label, iconName, mode: "icon-text", size, includeChevron: true })}</button>`;
+  const menu = menuItems.map((item) => `<button class="tui-button-dropdown__item tui-advanced-menu__item" type="button" role="menuitem">${escapeHtml(item)}</button>`).join("");
+  return `<div class="tui-button-dropdown" data-dropdown-mode="icon-text" data-variant="${resolvedVariant}">${trigger}<div class="tui-button-dropdown__menu tui-advanced-menu__panel" role="menu" hidden>${menu}</div></div>`;
 };
 
 export const componentId = "button";
-const renderer = (options = {}) => renderButton(options);
+const renderer = (options = {}) => {
+  if (options?.mode === "split-dropdown") return renderSplitDropdown(options);
+  if (options?.mode === "icon-text-dropdown") return renderIconTextDropdown(options);
+  return renderButton(options);
+};
 export const render = (options) => renderMarkup(componentId, options, renderer);
 export default render;

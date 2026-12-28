@@ -18,19 +18,27 @@ HarmonyOS Symbol 全量/子集目录、字体、名称映射、导出工具和�
 
 旧名称如 close、disclosure-down、window-minimize 通过运行时兼容表解析。新增别名与预编译定义必须一起维护；仅导出一个 SVG 或只改 alias JSON，不代表组件工厂已经支持新图标。
 
-## 按需使用内网鸿蒙图标
+## 图标获取逻辑（内网 IconPlus，外网 Lucide）
 
-页面首次使用图标或新增图标别名时，先运行 `node scripts/fetch-icons.mjs --dir "<工程目录>"`，再 build。用组件公开参数声明规范中的语义别名，如 `action/reply` 和 `field/search`。脚本扫描页面输入和业务源码中可静态读取的标准别名。运行时拼接的动态别名可改为值均显式列出的映射。
+沿用与 `gts-ep-coder` 一致的双源策略：**页面输入和源码照常声明标准语义别名（如 `action/reply`、`field/search`），默认内置 Lucide SVG；内网可达时自动切换为 IconPlus 双主题 SVG，外网或未命中自动回退 Lucide**。
 
-- 内网可用时，IconPlus 批量查询用到的英文名称，精确匹配优先，其次候选分数。命中后保存浅、深色 SVG 到 `src/assets/icons/harmonyos/`，深色缺失时沿用浅色。已取得的图标对可用于重建，首次取图后同名缓存保持原样。
-- 外网或图标缺失时沿用当前组件已有 SVG。用户提供的原图、组件专用本地 SVG 及窗口控件继续使用自己的资源。
-- build 将 SVG 放进离线预览，浏览器打开页面时直接读取本地资源。取图状态以 `RESOLVED`、`MISSED`、`CACHED` 为准。
+页面首次使用图标或图标引用集合变化时，在 `page.mjs build` 前执行（引用未变时可沿用已有结果）：
+
+```sh
+node scripts/fetch-icons.mjs --dir "<工程目录>" [--base-url <url>] [--timeout <ms>] [--offline]
+```
+
+- **默认地址与超时**：默认探测 `https://octo.hdesign.huawei.com`（配置探测 5s，搜索与深浅 SVG 请求各默认 10s，可通过 `--base-url` / `--timeout` 覆盖；纯离线环境可加 `--offline` 或 `TUI_OFFLINE_ICONS=1` 直接跳过探测）。
+- **增量缓存**：已落盘 `.light.svg` + `.dark.svg` 双文件的别名直接跳过网络请求（计入 `CACHED`），已确认图标不会被后续轮次覆盖；仅检索新出现的别名。
+- **内网命中（IconPlus）**：通过 `getConfig → getIconInfo → getIcon×2` 并行拉取浅/深双主题 SVG 写入 `src/assets/icons/harmonyos/`，优先英文名精确匹配，其次最高分候选；深色缺失时复用浅色写出双文件。`build` 时打包进离线预览，按 `[data-theme="dark"]` 纯 CSS 切换深浅。
+- **外网 / 未命中（Lucide 回退）**：IconPlus 不可达时脚本输出 `RESULT: OK`、`RESOLVED: <cached>, MISSED: <n>`、`FALLBACK: lucide` 并正常退出（不是 FAIL），全部未命中图标保持内置 Lucide 预编译 SVG 原样；窗口控制与用户提供的原图继续使用各自资源。
+- **无图标页面**：直接 `build` 即可；手动运行也会正常输出 `RESOLVED: 0, MISSED: 0, CACHED: 0`。
 
 ## 调用边界
 
 普通动态页面通过组件的 icon/options/slots 引用现有图标，组件运行时使用已打包的 SVG 几何，无需读取外部库或图标字体。
 
-本机维护环境可使用 pnpm icons:search -- reply 搜索已安装的 Lucide 文件名，使用 pnpm icons:export -- --aliases action/reply,action/forward --out <PROJECT_DIR>/assets/icons.svg 导出精确几何。搜索、导出与严格审计需要已安装且版本匹配的 lucide；node_modules 不随 Skill 包分发。
+维护环境如需新增或审计 Lucide 图标，请直接在维护仓更新 `assets/icons/icon-aliases.json` 与 `packages/components-html/src/icon-map.js`，并运行 `node scripts/audit-icons.mjs` 核对；`node_modules` 不随 Skill 包分发。
 
 用于捕获的导出/展开步骤应操作单独捕获副本。项目入口继续是动态空宿主，不把整页图标精灵或组件 DOM 内联到可编辑宿主。
 
@@ -43,11 +51,9 @@ HarmonyOS Symbol 全量/子集目录、字体、名称映射、导出工具和�
 - 窗口控制使用用户提供的原始 SVG；不要用其他库中近似图标替换。
 - 非图标 SVG 标明 data-svg-role 为 logo、illustration、chart 或 decoration。真正的手工 fallback 必须显式标记并记录原因。
 
-## Pixso
+## 外部设计工具导出
 
-执行当前 references/pixso-fidelity-import-pipeline.md 的捕获、编译、插件、回读流程，沿用同一动态页面的图标与状态。
-
-assets/design-system/pixso-icon-map.json 负责尺寸、描边、来源、热区、居中和裁切要求。新增页面与组件使用真实 SVG，不使用 HM Symbol/icon_font 字体节点。导入成功不等于图标几何或视觉一致；必须回读外框和矢量边界。
+如需对接外部设计工具，沿用同一动态页面的真实 SVG 图标与状态，不使用 HM Symbol/icon_font 字体节点；导入后需人工回读外框与矢量边界。
 
 ## 当前别名示例
 

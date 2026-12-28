@@ -833,7 +833,7 @@ const controlledModules = pageModules.some(item => item.contracts !== null);
 const moduleMounts = pageModules.map((item, index) => `  { const host = root.querySelector(${JSON.stringify(`[data-composition-id="${item.compositionId}"]`)}); if (!host) throw new Error(${JSON.stringify(`Missing composite host: ${item.compositionId}`)}); const cleanup = mountComposite${index}(host, { renderComponent: ${item.contracts === null ? "renderHtmlComponent" : `createModuleRenderer(renderHtmlComponent, ${JSON.stringify(item.contracts)}, {secondaryTitlebar:${item.secondaryTitlebar}})`} }); if (typeof cleanup === "function") cleanups.push(cleanup); }`).join("\n");
 let entrySource = `
 import { renderGeneratedPage, patternContract, runtimePatternContract, pageBlueprint, titlebarScene, stylePlan, behaviorPlan } from ${JSON.stringify(pageImport)};
-import { bindInputTagEntry, bindTitlebarOverflow, collectHtmlComponentEvidence, renderHtmlComponent, toggleDisclosure, selectSidebarItem, bindColorReferences${controlledModules ? ", createModuleRenderer" : ""} } from "@text-to-ui/components-html";
+import { bindComponentInteractions, bindInputTagEntry, bindTitlebarOverflow, collectHtmlComponentEvidence, renderHtmlComponent, toggleDisclosure, selectSidebarItem, bindColorReferences${controlledModules ? ", createModuleRenderer" : ""} } from "@text-to-ui/components-html";
 ${moduleImports}
 export { patternContract, pageBlueprint, titlebarScene, stylePlan, behaviorPlan };
 export function mountGeneratedPage(root = document.querySelector("#app")) {
@@ -843,23 +843,12 @@ export function mountGeneratedPage(root = document.querySelector("#app")) {
   const patternRoot = root.querySelector("[data-tui-pattern]");
   if (!patternRoot) throw new Error("Generated Pattern root was not found");
   const cleanups = [];
-  // Titlebar main-detail actions are responsive: the renderer keeps the
-  // More trigger visible and this adapter collapses trailing business actions
-  // into its menu before they can overlap the fixed window controls. Keep the
-  // behavior in the generated entry so every HTML page gets the same runtime
-  // contract instead of relying on page-owned scripts to remember it.
-  const titlebarOverflowCleanup = bindTitlebarOverflow(root);
-  if (typeof titlebarOverflowCleanup === "function") cleanups.push(titlebarOverflowCleanup);
-  const inputTagEntryCleanup = bindInputTagEntry(root);
-  if (typeof inputTagEntryCleanup === "function") cleanups.push(inputTagEntryCleanup);
+  // Shared component interactions own disclosure, sidebar, menus, pickers, tabs,
+  // titlebar overflow, input tag entry, overlay dialogs, and keyboard navigation.
+  const componentInteractionsCleanup = bindComponentInteractions(root);
+  if (typeof componentInteractionsCleanup === "function") cleanups.push(componentInteractionsCleanup);
   const behaviors = new Map(behaviorPlan.interactions.map((item) => [item.id, item]));
   const execute = (event) => {
-    const disclosureTrigger = event.type === "click" ? event.target.closest?.(".tui-disclosure__trigger") : null;
-    if (disclosureTrigger && root.contains(disclosureTrigger) && toggleDisclosure(disclosureTrigger)) return;
-    if (event.type === "click") {
-      const sidebarItem = event.target.closest?.("button.tui-sidebar-item");
-      if (sidebarItem && root.contains(sidebarItem)) selectSidebarItem(sidebarItem);
-    }
     const actionHost = event.target.closest?.("[data-tui-action-behaviors]");
     const action = event.target.closest?.("[data-action]")?.dataset.action;
     let actionBehaviorId = null;

@@ -27,7 +27,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "d0d8f3d7638ea48acbbe6c6454d74b554bcd8be06d3e11e205d6688aab8faf38",
+      "materialsDigest": "68091e4ead4a9bf66c17745a3f85bb605ff7e02643e5e714036b9d241265c786",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -99,19 +99,19 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "ec81f792b8223b4ae0e2c936b253d7d54ca9b2996cae2a9def4cd460823c2f29"
+          "sha256": "4a2e2c1bfbd4172a8e2e02a5711a5177d25b0650ec3e1c5b859729ef93a5d053"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
+          "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
+          "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -166,7 +166,7 @@
     "micro-revision": {
       "id": "micro-revision",
       "dynamicMaterials": [],
-      "materialsDigest": "fda9bd71fd34d05147f5e969a7abefcd7b68949423846e760a7b4e87da632237",
+      "materialsDigest": "efb816c01c43a7c87f521dbbcd0135a6153221edd60a8936ab14182d534c0e1b",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -208,7 +208,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
+          "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -251,7 +251,7 @@
     "skill-maintenance": {
       "id": "skill-maintenance",
       "dynamicMaterials": [],
-      "materialsDigest": "92cf5c1c8161e8617151807ff94a62936cb32741faa3b6d84b5343c911e4678d",
+      "materialsDigest": "5f0f812d1d4c5698be702268cea58dd1903a4c1c3f0fb960ddaf22fc39a3d1a6",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -299,7 +299,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
+          "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -342,7 +342,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "8674bc55bdf5798a8690789bd2336063f4d6d0ae5f93ca2a6f037f5a04352c77",
+      "materialsDigest": "e5f6043d634dac5b1e7d306e833403ad269a16acab150dfb36f8c96830616879",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -414,19 +414,19 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "ec81f792b8223b4ae0e2c936b253d7d54ca9b2996cae2a9def4cd460823c2f29"
+          "sha256": "4a2e2c1bfbd4172a8e2e02a5711a5177d25b0650ec3e1c5b859729ef93a5d053"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "e47af949f7f539256dcc60f31c25c18610b18ca915ba6ebd691dab9f4af51b2d"
+          "sha256": "5cb1a641c44a4ae2fe37e0b6eabbbdf5ff9c670b41fe072d814abf6d6d09e732"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "ea3b5a3cc71272f385aa8ab3c55e60b09197495ce61ab6a099a6d2811d446293"
+          "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -479,5 +479,5 @@
       ]
     }
   },
-  "indexDigest": "60ba587a53f669d9ea88e43b55f6d6455f4f5beac972ee00c78bc4c80c7131d9"
+  "indexDigest": "ecd575392757710c02e88b455d1546db32339b114ad085699bc6ad73d21f49e3"
 }

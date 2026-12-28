@@ -1,6 +1,7 @@
 ---
 name: text-to-ui-html-new
-description: Generate or revise HarmonyOS PC HTML prototypes with controlled component interfaces and canonical Patterns. Use canonical page inputs and generate projects that open directly through their root index.hotal.html without a server.
+description: >
+  生成、修改和还原鸿蒙 HarmonyOS PC 桌面端 HTML 交互原型。适用于根据自然语言、PRD、截图、设计稿或已有 Demo 制作工作台、控制台、管理后台、设置页、邮箱、客服工作台、设备管理、数据看板、两栏或三栏布局等页面；使用内置受控组件、Block 和 Pattern，输出可直接双击打开、无需服务器的离线 HTML 项目。Use for HarmonyOS desktop HTML prototypes, dashboards, settings pages, admin panels, mockups from PRD or screenshots, and standalone offline HTML demos.
 ---
 
 # Text to UI HTML New
@@ -13,11 +14,24 @@ description: Generate or revise HarmonyOS PC HTML prototypes with controlled com
 
 ## 最短流程
 
-1. 读 [消费输入](references/consumer-input.md)，确认用户任务与必要业务事实。修改本技能生成的页面时，沿用原 page-input.json；规范化外部 Demo 时先读 [Demo 保留](references/consumer-normalize.md)。
-2. 沿 Workflow → Task → Pattern 路由。用 `discover-page.mjs --task "<任务>"` 获取当前 Pattern 的用途、窗格、槽位和滚动归属。需要复用组合时，从 `blockCandidates` 选匹配用途的条目，加 `--block <ID>` 读取该项。涉及二级页面时加 `--interaction secondary-page` 获取组合规则和设计系统入口。用 `consumer.mjs find "<用途>" --pattern <ID> --region <窗格>` 查组件，再 `describe <ID> --context <场景>` 读公开接口。查找方向和高频使用边界见 [资产用途索引](references/components_index.md)。
+1. **主路径**：读 [消费输入](references/consumer-input.md)，确认用户任务与必要业务事实（修改本技能生成的页面时直接沿用原 `page-input.json`）。
+   - **特殊场景按需读取**：规范化外部 Demo 读 [Demo 保留](references/consumer-normalize.md)｜按截图/设计稿还原读 [截图还原](references/reference-reconstruction.md)｜按 PRD 生成读 [PRD 映射](references/prd-to-page.md)｜涉及过渡或折叠动效读 [动效规范](references/motion-rules.md)。
+2. **按需选型**（先查 [组件/Block/Pattern 用途索引](references/components_index.md)，只读本页涉及条目，已有答案即停，不遍历全量契约）：沿 Workflow → Task → Pattern 路由，用 `discover-page.mjs --task "<任务>"` 获取当前 Pattern 的用途、窗格、槽位和滚动归属；需要复用组合时，从 `blockCandidates` 选匹配条目加 `--block <ID>` 读取；涉及二级页面加 `--interaction secondary-page`。组件用 `consumer.mjs find "<用途>" --pattern <ID> --region <窗格>` 查候选，再 `describe <ID> --context <场景>` 读取单条公开接口。
 3. 新项目按 [构建与交付](references/offline-delivery.md) 初始化到 `artifact-folder`。已有项目沿用原目录。页面结构写入 `page-input.json`，按 [源码、Mock 与中英文](references/consumer-input.md#源码mock-与中英文) 编写实际需要的业务模块。
-4. 页面首次使用图标或新增图标时，按 [图标选择](references/icon-selection.md) 执行 `fetch-icons.mjs --dir "<PROJECT_DIR>"`。然后运行 `node "<RULES_ROOT>/scripts/page.mjs" build --project "<PROJECT_DIR>"`。局部修改加 `--revision` 继承布局。
-5. 双击 build 返回的 `htmlPath`。新项目入口为根目录 `index.hotal.html`，配套运行文件位于 `public/library/`。检查页面和关键交互后交付整个工程。
+4. 页面首次使用图标或图标引用变化时，按 [图标选择](references/icon-selection.md) 执行 `fetch-icons.mjs --dir "<PROJECT_DIR>"`（**内网自动拉取 IconPlus 双主题 SVG 并增量缓存，外网或未命中自动回退内置 Lucide SVG 并正常返回 OK，无需重试**；纯离线可加 `--offline`）。然后运行 `node "<RULES_ROOT>/scripts/page.mjs" build --project "<PROJECT_DIR>"`。局部修改加 `--revision` 继承布局。
+5. 交付前可运行 `page.mjs check --project "<PROJECT_DIR>"` 校验数据层、词典与渲染，再双击 build 返回的 `htmlPath`（新项目入口按目录名命名为 `index.<project-name>.html`，如 `coremail` → `index.coremail.html`，运行文件在 `public/library/`）。导出干净交付目录用 `page.mjs package --project "<PROJECT_DIR>"`。
+
+### 命令速查
+
+```sh
+node "<RULES_ROOT>/scripts/discover-page.mjs" --task "<任务>"
+node "<RULES_ROOT>/scripts/consumer.mjs" find "<用途>" --pattern <ID> --region <窗格>
+node "<RULES_ROOT>/scripts/consumer.mjs" describe <ID> --context <场景>
+node "<RULES_ROOT>/scripts/page.mjs" init --artifact-folder "<artifact-folder>" --name <slug>
+node "<RULES_ROOT>/scripts/fetch-icons.mjs" --dir "<PROJECT_DIR>" && node "<RULES_ROOT>/scripts/page.mjs" build --project "<PROJECT_DIR>"
+```
+
+Skill 内置离线组件展台 `preview/index.text.html`（双击即可浏览组件、Pattern 与示例，无需起服务）；维护资产后运行 `node "<RULES_ROOT>/scripts/rebuild-skill.mjs"` 一键重建索引与展台。
 
 ## 能力缺口与正式入口
 

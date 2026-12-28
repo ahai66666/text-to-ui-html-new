@@ -21,12 +21,17 @@ export function bindInputTagEntry(root = document) {
     let visibleCount = 0;
     entry.querySelectorAll('.tui-input-tag-entry__menu [role="option"]').forEach((option) => {
       const value = option.dataset.optionValue ?? option.textContent.trim();
-      const visible = !selected.has(value.toLocaleLowerCase()) && (!query || value.toLocaleLowerCase().includes(query));
+      const searchText = (option.dataset.searchText || value).toLocaleLowerCase();
+      const visible = !selected.has(value.toLocaleLowerCase()) && (!query || searchText.includes(query));
       option.hidden = !visible;
+      const row = option.closest("[data-contact-row]");
+      if (row) row.hidden = !visible;
       if (visible) visibleCount += 1;
     });
     const empty = entry.querySelector("[data-empty-state]");
     if (empty) empty.hidden = visibleCount > 0;
+    const sectionTitle = entry.querySelector("[data-contact-section-title]");
+    if (sectionTitle) sectionTitle.hidden = Boolean(query) || visibleCount === 0;
     clearActive(entry);
     return getOptions(entry);
   };
@@ -59,7 +64,9 @@ export function bindInputTagEntry(root = document) {
     if (input) {
       input.value = "";
       input.dispatchEvent(new Event("input", { bubbles: true }));
+      entry.__tuiInputTagSuppressFocusOpen = true;
       input.focus();
+      entry.__tuiInputTagSuppressFocusOpen = false;
     }
     setOpen(entry, false);
     emitTags(entry);
@@ -76,10 +83,23 @@ export function bindInputTagEntry(root = document) {
       return;
     }
     if (event.target.closest?.("[data-remove-tag]")) event.preventDefault();
+    if (event.target.closest?.("[data-remove-recent-contact]")) event.preventDefault();
+    if (event.target.closest?.("[data-action=\"open-contacts\"]")) event.preventDefault();
   };
   const onClick = (event) => {
     const entry = getEntry(event.target);
     if (!entry || !root.contains(entry)) return;
+    const removeContactButton = event.target.closest?.("[data-remove-recent-contact]");
+    if (removeContactButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      const value = removeContactButton.dataset.contactValue ?? "";
+      removeContactButton.closest("[data-contact-row]")?.remove();
+      refreshOptions(entry);
+      getInput(entry)?.focus();
+      entry.dispatchEvent(new CustomEvent("recentcontactremove", { bubbles: true, detail: { value } }));
+      return;
+    }
     const option = event.target.closest?.('.tui-input-tag-entry__menu [role="option"]');
     if (option && !option.hidden) {
       event.preventDefault();
@@ -93,12 +113,34 @@ export function bindInputTagEntry(root = document) {
       refreshOptions(entry);
       getInput(entry)?.focus();
       emitTags(entry);
+      return;
     }
+    if (event.target.closest?.("[data-action=\"open-contacts\"]")) {
+      event.preventDefault();
+      getInput(entry)?.focus();
+      setOpen(entry, true);
+      return;
+    }
+    if (event.target.matches?.(".tui-input-tag-entry__input") && !event.target.disabled) {
+      setOpen(entry, true);
+    }
+  };
+  const onFocusIn = (event) => {
+    const input = event.target;
+    if (!input?.matches?.(".tui-input-tag-entry__input") || input.disabled) return;
+    const entry = getEntry(input);
+    if (!entry || !root.contains(entry) || entry.__tuiInputTagSuppressFocusOpen) return;
+    setOpen(entry, true);
   };
   const onInput = (event) => {
     if (!event.target.matches?.(".tui-input-tag-entry__input")) return;
     const entry = getEntry(event.target);
-    if (entry?.dataset.menuOpen === "true") refreshOptions(entry);
+    if (!entry) return;
+    if (String(event.target.value ?? "").trim()) {
+      setOpen(entry, true);
+    } else if (entry.dataset.menuOpen === "true") {
+      refreshOptions(entry);
+    }
   };
   const onKeyDown = (event) => {
     const input = event.target;
@@ -148,6 +190,7 @@ export function bindInputTagEntry(root = document) {
   // Handle option/removal clicks before the gallery's delegated menu handler
   // can close the shared select menu and make the clicked option hidden.
   root.addEventListener("click", onClick, true);
+  root.addEventListener("focusin", onFocusIn);
   root.addEventListener("input", onInput);
   root.addEventListener("keydown", onKeyDown);
   root.addEventListener("focusout", onFocusOut);
@@ -155,6 +198,7 @@ export function bindInputTagEntry(root = document) {
   return () => {
     root.removeEventListener("pointerdown", onPointerDown);
     root.removeEventListener("click", onClick, true);
+    root.removeEventListener("focusin", onFocusIn);
     root.removeEventListener("input", onInput);
     root.removeEventListener("keydown", onKeyDown);
     root.removeEventListener("focusout", onFocusOut);

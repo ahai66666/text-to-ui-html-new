@@ -39,6 +39,11 @@ test('standard Input and a business module importing the Secondary Page runtime 
  const root = fixture(t);
  for (const file of [
   'components-html/src/input/index.js',
+  'components-html/src/button/index.js',
+  'components-html/src/select/index.js',
+  'components-html/src/avatar/index.js',
+  'components-html/src/shared/advanced-menu.js',
+  'components-html/src/shared/advanced-icon.js',
   'components-html/src/shared/render-markup.js',
   'components-html/src/shared/core-renderInputTagChip.js',
   'components-html/src/shared/core-attrs.js',
@@ -111,7 +116,7 @@ test('CLI generates all four Patterns without Vite and retains the single-file o
   const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts/page.mjs'),'generate','--project',root],{encoding:'utf8',maxBuffer:20*1024*1024});
   assert.equal(cp.status,0,cp.stderr||cp.stdout);
   const report=JSON.parse(cp.stdout.trim());
-  assert.equal(report.output,'index.hotal.html');assert.equal(report.distribution,'project');
+  assert.match(report.output,/^index\.[a-z0-9-]+\.html$/);assert.equal(report.distribution,'project');
   assert(!fs.existsSync(path.join(root,'vite.config.mjs')));
   const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
   assert(!Object.values(pkg.scripts).some(x=>x.includes('vite')));

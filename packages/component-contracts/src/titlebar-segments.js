@@ -1,9 +1,22 @@
+const TITLEBAR_SEGMENT_PRESETS = Object.freeze({
+  standalone: { layout: 'standalone', segmentRole: 'global' },
+  brand: { layout: 'two-column', segmentRole: 'primary-navigation' },
+  middle: { layout: 'three-column', segmentRole: 'secondary-pane' },
+  'two-column-end': { layout: 'two-column', segmentRole: 'final-pane' },
+  'three-column-end': { layout: 'three-column', segmentRole: 'final-pane' }
+});
+
 /** The Pattern owns segment order/width; this contract owns segment content. */
 export function resolveTitlebarSegment(options = {}) {
   if ('paneRole' in options) throw new Error('Titlebar paneRole is removed; use segmentRole');
-  const layout = options.layout ?? 'standalone';
+  let presetConfig = null;
+  if (options.preset !== undefined) {
+    presetConfig = TITLEBAR_SEGMENT_PRESETS[options.preset];
+    if (!presetConfig) throw new Error(`Unknown Titlebar preset: ${options.preset}`);
+  }
+  const layout = options.layout ?? presetConfig?.layout ?? 'standalone';
   const size = options.size ?? 'large';
-  const segmentRole = options.segmentRole ?? 'global';
+  const segmentRole = options.segmentRole ?? presetConfig?.segmentRole ?? 'global';
   const paneRole = ['main-detail', 'main-content'].includes(segmentRole) ? 'final-pane' : segmentRole === 'secondary-list' ? 'secondary-pane' : segmentRole;
   if (!['global', 'primary-navigation', 'secondary-pane', 'final-pane'].includes(paneRole)) throw new Error(`Unknown Titlebar segment role: ${segmentRole}`);
   if (!['standalone', 'two-column', 'three-column'].includes(layout)) throw new Error(`Unknown Titlebar layout: ${layout}`);
@@ -11,9 +24,9 @@ export function resolveTitlebarSegment(options = {}) {
   const slots = options.slots ?? {};
   if (!slots || typeof slots !== 'object' || Array.isArray(slots)) throw new Error('Titlebar slots must be an object');
   const isFirstLevel = ['global', 'primary-navigation'].includes(paneRole);
-  const supported = isFirstLevel ? ['logo', 'label', ...(paneRole === 'global' ? ['actions'] : [])] : paneRole === 'secondary-pane' ? ['logo', 'secondary-pane-content'] : paneRole === 'final-pane' ? ['logo', ...(layout === 'two-column' ? ['main-content-leading', 'main-content-title'] : layout === 'three-column' ? ['main-detail-actions'] : []), 'actions'] : [];
+  const supported = isFirstLevel ? ['logo', 'label', ...(paneRole === 'global' ? ['leading-select', 'trailing-meta', 'actions'] : [])] : paneRole === 'secondary-pane' ? ['logo', 'secondary-pane-content', 'secondary-pane-title'] : paneRole === 'final-pane' ? ['logo', ...(layout === 'two-column' ? ['main-content-leading', 'main-content-title', 'main-detail-actions'] : layout === 'three-column' ? ['main-detail-actions'] : []), 'actions'] : [];
   for (const key of Object.keys(slots)) if (!supported.includes(key)) throw new Error(`Titlebar slot ${key} is not available in ${layout}/${segmentRole}`);
-  for (const key of ['label', 'main-content-title']) if (key in slots && typeof slots[key] !== 'string') throw new Error(`Titlebar slot ${key} requires text`);
+  for (const key of ['label', 'main-content-title', 'secondary-pane-title']) if (key in slots && typeof slots[key] !== 'string') throw new Error(`Titlebar slot ${key} requires text`);
   if ('main-content-leading' in slots) {
     const action = slots['main-content-leading'];
     if (!action || typeof action !== 'object' || typeof action.id !== 'string' || !action.id || typeof action.label !== 'string' || !action.label || typeof action.icon !== 'string' || !action.icon) throw new Error('Titlebar main-content-leading requires { id, label, icon, buttonType? }');
@@ -42,8 +55,10 @@ export function resolveTitlebarSegment(options = {}) {
   const logoSlot = slots.logo;
   const showLogo = options.showLogo ?? (isFirstLevel || Boolean(logoSlot));
   if (typeof showLogo !== 'boolean') throw new Error('showLogo requires a boolean');
-  return { ...options, size, layout, paneRole, segmentRole, label: slots.label ?? options.label, paneTitle: slots['main-content-title'] ?? options.paneTitle,
+  return { ...options, size, layout, paneRole, segmentRole, label: slots.label ?? options.label, paneTitle: slots['main-content-title'] ?? slots['secondary-pane-title'] ?? options.paneTitle,
     mainContentLeading: slots['main-content-leading'] ?? options.mainContentLeading,
+    leadingSelect: slots['leading-select'] ?? options.leadingSelect,
+    trailingMeta: slots['trailing-meta'] ?? options.trailingMeta,
     showLogo, logoSrc: logoSlot?.src ?? options.logoSrc, logoAlt: logoSlot?.alt ?? options.logoAlt,
     mainDetailActions: slots['main-detail-actions'] ?? options.mainDetailActions,
     secondaryPaneContent: slots['secondary-pane-content'] ?? options.secondaryPaneContent,

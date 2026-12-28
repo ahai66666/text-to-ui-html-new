@@ -102,6 +102,24 @@ export function selectTaskRoute(query, routes, explicitRouteId) {
   }
 
   if (match.candidates.length > 1) {
+    // Disambiguate compound Chinese/English tasks by longest matched term and latest (head-noun) position.
+    const compact = normalize(query).replaceAll(' ', '');
+    const scored = (match.evidence || []).map(ev => {
+      let bestLen = 0, bestEnd = -1;
+      for (const t of ev.matchedTerms || []) {
+        const ct = t.replaceAll(' ', '');
+        const end = compact.lastIndexOf(ct) + ct.length;
+        if (end > bestEnd || (end === bestEnd && ct.length > bestLen)) {
+          bestEnd = end;
+          bestLen = ct.length;
+        }
+      }
+      return { id: ev.id, score: bestEnd * 10 + bestLen, matchedTerms: ev.matchedTerms };
+    }).sort((a, b) => b.score - a.score);
+    if (scored.length >= 2 && scored[0].score > scored[1].score + 10) {
+      const winner = match.candidates.find(item => item.id === scored[0].id);
+      return { route: winner, source: 'disambiguated-head-noun', candidates: match.candidates, evidence: match.evidence || [] };
+    }
     throw new Error(`Ambiguous task route for '${query}'. Candidates: ${match.candidates.map((item) => item.id).join(', ')}. Rerun with --task-route <route-id>.`);
   }
   return { route: match.candidates[0] ?? null, source: match.kind, candidates: match.candidates, evidence:match.evidence || [] };
