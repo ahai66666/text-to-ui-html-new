@@ -16,7 +16,8 @@
     "value",
     "disabled",
     "state",
-    "className"
+    "className",
+    "checkedColor"
   ],
   "slots": [
     "label",

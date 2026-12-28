@@ -6,7 +6,7 @@ import { calendarWeekMarkup, calendarDayMarkup } from "../shared/calendar-helper
 export const calendar = ({ selectedDay = "7", size = "default", eventDays, className = "" } = {}) => {
   const isSmall = size === "small";
   const titleRole = isSmall ? "body-l" : "title-s";
-  const cellRole = isSmall ? "body-m" : "body-l";
+  const cellRole = isSmall ? "body-s" : "body-l";
   const iconSize = isSmall ? 16 : 20;
   const classes = ["tui-component", "tui-calendar", isSmall ? "tui-calendar--small" : "", className].filter(Boolean).join(" ");
   const sizeAttr = isSmall ? ' data-size="small"' : "";

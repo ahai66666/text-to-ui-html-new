@@ -635,9 +635,60 @@ function renderBlockDemoMarkup(blockId) {
         <div class="tui-block-checkbox-card-list" data-checkbox-card-list-host style="max-width:280px;">
           ${DEFAULT_CHECKBOX_CARD_ITEMS.map((item) => renderCard({ type: "checkbox", ...item })).join("")}
         </div>
-        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · schedule-card（4 状态 · 8 色循环 · 全量展示）</span></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;max-width:1040px;align-items:stretch;">
-          ${DEFAULT_SCHEDULE_CARD_ITEMS.map((item) => renderCard({ type: "schedule", ...item })).join("")}
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · schedule-card（4 状态 × 8 色 = 32 个 · 全量展示）</span></div>
+        ${[
+          { status: "organized", label: "我创建 / 我接受 · organized（8 色）" },
+          { status: "shared", label: "我未响应 / 待定 / 默认 · shared（8 色）" },
+          { status: "cancelled", label: "已取消 · cancelled（8 色）" },
+          { status: "expired", label: "已过期 · expired（8 色）" }
+        ].map(({ status, label }) => {
+          const sample = DEFAULT_SCHEDULE_CARD_ITEMS.find((item) => item.status === status) || DEFAULT_SCHEDULE_CARD_ITEMS[0];
+          const colorNames = ["蓝", "绿", "紫", "青", "粉", "橙", "棕", "玫"];
+          return `
+            <div style="display:grid;gap:6px;">
+              <div style="font-size:12px;color:var(--color-text-muted);">${label}</div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1040px;align-items:stretch;">
+                ${Array.from({ length: 8 }, (_, colorIndex) => renderCard({
+                  type: "schedule",
+                  ...sample,
+                  id: `${status}-${colorIndex}`,
+                  title: `${sample.title}（${colorIndex}·${colorNames[colorIndex]}）`,
+                  colorIndex
+                })).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · 月视图 · schedule-card[view="month"]（固定 32px · 40px时间 + 8px + 标题）</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1040px;align-items:center;">
+          ${[
+            { status: "organized", startTime: "09:00", colorIndex: 0, title: "陕西代表处周计划" },
+            { status: "shared", startTime: "10:30", colorIndex: 1, title: "客户拜访与交付确认" },
+            { status: "cancelled", startTime: "14:00", colorIndex: 2, title: "供应商对账沟通会" },
+            { status: "expired", startTime: "16:00", colorIndex: 3, title: "版本发布复盘会议" }
+          ].map((item, idx) => renderCard({
+            type: "schedule",
+            id: `month-${idx}`,
+            view: "month",
+            ...item
+          })).join("")}
+        </div>
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>列表卡片 · list-card（白色卡片 · 内边距 4px · 圆角 12px · 项间 0.5px 分割线 · 末项无分割线）</span></div>
+        <div style="display:grid;gap:16px;padding:16px;border-radius:12px;background:var(--color-surface-muted);max-width:552px;">
+          <div class="tui-list-card-group" role="list">
+            ${renderHtmlComponent("item", { title: "当前邮箱账号", description: "用于收发邮件与同步日历日程", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">zhaobohai@huawei.com</span>' })}
+            ${renderHtmlComponent("item", { title: "切换邮件自动标为已读", description: "在阅读窗格打开未读邮件后立即更新状态", leading: "", trailingSlot: '<label class="tui-choice tui-switch"><input type="checkbox" role="switch" checked aria-label="切换邮件自动标为已读" /><span class="tui-switch__track" aria-hidden="true"></span></label>' })}
+            ${renderHtmlComponent("item", { title: "电子邮件账号", description: "", leading: "", trailingSlot: renderHtmlComponent("select", { size: "standard", surface: "gray", label: "", showLabel: false, value: "zhaobohai@huawei.com", items: ["zhaobohai@huawei.com", "zhaobohai@coremail.cn"] }) })}
+            ${renderHtmlComponent("item", { title: "显示名称", description: "收件人看到的默认发件人名称", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">赵博海</span>' })}
+          </div>
+          <div style="display:grid;gap:8px;">
+            <span data-typography-role="body-m" style="color:var(--color-text-muted);">带标题的列表卡片（标题 body-m · 间距 8px）</span>
+            <div class="tui-list-card-group" role="list">
+              ${renderHtmlComponent("item", { title: "账号", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">00824519</span>' })}
+              ${renderHtmlComponent("item", { title: "邮箱", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">zhaobohai@huawei.com</span>' })}
+              ${renderHtmlComponent("item", { title: "状态", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">已连接</span>' })}
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -715,22 +766,37 @@ function renderBlockDemoMarkup(blockId) {
     `;
   }
   return `
-    <div style="min-width:560px;">
-      ${renderHtmlComponent("titlebar", {
-        paneTitle: "详情操作溢出示例",
-        size: "large",
-        layout: "three-column",
-        segmentRole: "final-pane",
-        showWindowControls: true,
-        slots: {
-          "main-detail-actions": [
-            { id: "reply", label: "回复", icon: "action/reply", buttonType: "icon-text-ghost" },
-            { id: "forward", label: "转发", icon: "action/forward", buttonType: "icon-text-ghost" },
-            { id: "archive", label: "归档", icon: "action/archive", buttonType: "icon-text-ghost" },
-            { id: "delete", label: "删除", icon: "action/delete", buttonType: "icon-text-ghost" }
-          ]
-        }
-      })}
+    <div class="gallery-block-primary-nav-demo" style="width:100%;gap:20px;">
+      <div class="tui-button-gallery__rule"><span>场景一：详情操作溢出组 · titlebar-action-overflow</span></div>
+      <div class="tui-window-frame" data-window-frame>
+        ${renderHtmlComponent("titlebar", {
+          paneTitle: "详情操作溢出示例",
+          size: "large",
+          layout: "three-column",
+          segmentRole: "final-pane",
+          showWindowControls: true,
+          slots: {
+            "main-detail-actions": [
+              { id: "reply", label: "回复", icon: "action/reply", buttonType: "icon-text-ghost" },
+              { id: "forward", label: "转发", icon: "action/forward", buttonType: "icon-text-ghost" },
+              { id: "archive", label: "归档", icon: "action/archive", buttonType: "icon-text-ghost" },
+              { id: "delete", label: "删除", icon: "action/delete", buttonType: "icon-text-ghost" }
+            ]
+          }
+        })}
+      </div>
+      <div class="tui-button-gallery__rule"><span>场景二：左侧标题（--type-title-s 一级文本色）+ 右侧窗口三键（点击放大全屏无圆角）</span></div>
+      <div class="tui-window-frame" data-window-frame>
+        ${renderHtmlComponent("titlebar", {
+          paneTitle: "测试标题",
+          size: "large",
+          layout: "two-column",
+          segmentRole: "final-pane",
+          showLogo: false,
+          showWindowControls: true
+        })}
+        <div class="tui-window-frame__body" data-typography-role="body-m">点击右上角放大（最大化）按钮可全屏无圆角显示，再次点击还原。</div>
+      </div>
     </div>
   `;
 }

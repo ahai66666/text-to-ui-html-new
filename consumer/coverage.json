@@ -578,7 +578,7 @@
     {
       "id": "checkbox",
       "source": "packages/components-html/src/checkbox/index.js",
-      "contractSha256": "e9d8fb5e7cf91f815053692811a495efbbbc7ca009ccb6e8d045d62fc310494d",
+      "contractSha256": "60065eb4907f341c160883013c716485ece31082c557b7e1ddbab4c7fe5355f6",
       "parameters": {
         "label": {
           "disposition": "model-writable"
@@ -591,6 +591,10 @@
           "disposition": "model-writable"
         },
         "state": {
+          "disposition": "model-writable",
+          "typeStatus": "not-declared; upstream validation retained"
+        },
+        "checkedColor": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
         }
@@ -613,6 +617,9 @@
               "disposition": "model-writable"
             },
             "state": {
+              "disposition": "model-writable"
+            },
+            "checkedColor": {
               "disposition": "model-writable"
             }
           }

@@ -30,7 +30,7 @@
 | ★ 按时间/状态/类别分组展开并选中对象 | `grouped-mail-list` | Pattern B 中栏列表，组合 `accordion` 分组头 + `card`（邮件卡片）变体 |
 | ★ 左侧带标题的可折叠导航分组 | `collapsible-navigation-group` | `collapsible` 标题 + 组内 `sidebar` 项或 `card`（`checkbox` 复选卡片，`itemType: "checkbox"`）；支持 `collapsed` 折叠态（40×40 灰色头像切换 + `sidebar` 折叠变体）；内部 grid `minmax(0, 1fr)` 填充父级不裁切 |
 | ★ 并排纯图标 Ghost 快捷操作组（2 / 3 / 4 个） | `icon-button-group` | 复用标准 `button`（`mode="icon"`、`variant="ghost"`），支持 `40×40` / `28×28` 与 `count` 切换 |
-| ★ 标题栏溢出操作组（随宽度自动收进「更多」） | `titlebar-action-overflow` | `Titlebar` 在 M / L / XL **两栏与三栏布局**右侧段（`final-pane`）均可直接引用；无溢出项自动隐藏「更多」，距窗口控件最小 `80px` 间距 |
+| ★ 标题栏内容（溢出操作组 / 左侧标题 + 窗口三键） | `titlebar-action-overflow` | `Titlebar` 在 M / L / XL **两栏与三栏布局**右侧段（`final-pane`）均可直接引用；支持溢出操作组（无溢出自动隐藏「更多」、距窗口控件最小 `80px`）与「左侧 `--type-title-s` 一级文本色标题 + 右侧窗口三键（放大全屏无圆角）」两种场景 |
 
 ---
 

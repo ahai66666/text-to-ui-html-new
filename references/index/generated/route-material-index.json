@@ -27,7 +27,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "5c5c4b9d3e4b62c2868f753f0df909fb4b1dddd7aaae60d2872d502e36187832",
+      "materialsDigest": "d1a1dd01a5c2f11c4c78590f9c9ba40a4c3fea57556493dbe0a56e4114a86e26",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -99,13 +99,13 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025"
+          "sha256": "4a479dee70c30b32e3d1d55802ab65df2e555ee4e8335ae21b8c7a47e5dfa9c9"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
+          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
@@ -166,7 +166,7 @@
     "micro-revision": {
       "id": "micro-revision",
       "dynamicMaterials": [],
-      "materialsDigest": "969f9e94d0f2c871d27980a117409d27a4c26adbb28485dcd54f638c56c30b0e",
+      "materialsDigest": "44e2e59bd7c1b73af898992a32f9f5c67252f03fcf67424bafc31a2c518ed740",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -208,7 +208,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
+          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -251,7 +251,7 @@
     "skill-maintenance": {
       "id": "skill-maintenance",
       "dynamicMaterials": [],
-      "materialsDigest": "288f361c42eaf7c8da2ce848f75438ad0bab892b090f30ddbf51fed5888e2b2e",
+      "materialsDigest": "40d04226dc5a0ccf1a1fa620f1f8b52e0e07a43223e47fa3befadbad088c8e0b",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -299,7 +299,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
+          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -342,7 +342,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "9d7b4d96811e325630ca8684a943182a63fb145b75839abcb73c0194b499a831",
+      "materialsDigest": "293ec5ba20554c4ea01053c1700340cb9bfe758f1197b6dcfd5e7da1fc84ea53",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -414,13 +414,13 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025"
+          "sha256": "4a479dee70c30b32e3d1d55802ab65df2e555ee4e8335ae21b8c7a47e5dfa9c9"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "27d37062b43af8c5da2dc184cefc95998e9548ae1b19f97d84959b24dd0b64df"
+          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
@@ -479,5 +479,5 @@
       ]
     }
   },
-  "indexDigest": "780a7023597de1c43d42e3b590a9f21a1ad7fdec8514cb2b43255f4b5cf711b0"
+  "indexDigest": "a82125925760987791ba8b4b7b6fc63f5099c3878dbba185d29fce44ab7636d3"
 }

@@ -21,7 +21,7 @@ export const titlebarState = (options = {}) => {
   let { label = "项目空间", paneTitle, size = "large", state = "default", disabled = false, layout, paneRole, mainContentLeading, leadingSelect = null, trailingMeta = "", mainDetailActions = [], secondaryPaneContent, actionOverflow = {}, showLogo, logoSrc = defaultTitlebarLogoSrc, logoAlt = "", showWindowControls } = resolveTitlebarSegment(options);
   // Pattern region names are public API; preserve the legacy styling role.
   if (paneRole === "main-detail" || paneRole === "main-content") paneRole = "final-pane";
-  const controlIconSize = size === "small" ? 16 : 24;
+  const controlIconSize = 24;
   const paneActions = ["two-column", "three-column"].includes(layout) && paneRole === "final-pane" && ["medium", "large", "xlarge"].includes(size) && mainDetailActions.length
     ? renderTitlebarActionOverflow({ actions: mainDetailActions, actionOverflow, disabled })
     : "";
@@ -50,8 +50,8 @@ export const titlebarState = (options = {}) => {
       : `<span class="tui-titlebar__brand" data-slot="leading">${logoSlot}<span data-slot="label" data-typography-role="subtitle-m">${escapeHtml(label)}</span></span>`)
     : "";
   const windowActions = showWindowControls ? `<div class="tui-titlebar__actions" data-slot="actions" data-component="titlebar-controls" data-logical-component="Titlebar Controls/Normal" data-size="medium">${[
-    ["minimize", "最小化"],
     ["maximize", "最大化"],
+    ["minimize", "最小化"],
     ["close", "关闭"]
   ].map(([action, text]) => renderButton({ label: text, variant: "ghost", size: "standard", mode: "icon", logicalName: "Icon Button/Ghost/Default", icon: `window/${action}`, iconSize: controlIconSize, disabled, className: "tui-titlebar__action", extraAttrs: ` data-slot="titlebar-action" data-action="${action}" data-button-type="icon"` })).join("")}</div>` : "";
   return `<header class="tui-component tui-titlebar" ${attrs("titlebar", "Titlebar/Default", size, disabled ? "disabled" : state)} data-size="${escapeHtml(size)}" data-layout="${escapeHtml(layout)}" data-pane-role="${escapeHtml(paneRole)}">${brand}${paneRole !== "global" && paneRole !== "primary-navigation" ? logoSlot : ""}${secondaryContentSlot}${contentLeadingSlot}${paneTitleSlot}${paneActions}${windowActions}</header>`;

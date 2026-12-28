@@ -195,7 +195,7 @@ export function renderRuntimeHtmlComponent(id, options = {}) {
   }
   if (id === "list-card") {
     const listItem = (options) => itemState({ id: "list-card", logicalName: "List Item/White Surface/Default", ...options });
-    return `<div class="tui-list-card-group" role="list">${listItem({ title: "项目设置", lines: 1, trailing: "text-arrow", trailingText: "详情" })}${listItem({ title: "成员权限", description: "管理角色和访问范围", lines: 2, trailing: "icon" })}${listItem({ title: "通知方式", description: "邮件通知", supporting: "已同步到云端", lines: 3, trailing: "radio" })}${listItem({ title: "自动同步", lines: 1, trailing: "switch" })}${listItem({ title: "项目归档", lines: 1, trailing: "checkbox" })}${listItem({ title: "更新动态", lines: 1, trailing: "notification-arrow" })}</div>`;
+    return `<div class="tui-list-card-group" role="list">${listItem({ title: "项目设置", lines: 1, trailing: "text-arrow", trailingText: "详情" })}${listItem({ title: "成员权限", description: "管理角色和访问范围", lines: 2, trailing: "icon" })}${listItem({ title: "通知方式", description: "邮件通知", supporting: "已同步到云端", lines: 3, trailing: "radio" })}${listItem({ title: "自动同步", lines: 1, trailing: "switch" })}${listItem({ title: "项目归档", lines: 1, trailing: "checkbox" })}${listItem({ title: "更新动态", lines: 1, trailing: "notification-arrow" })}${listItem({ title: "电子邮件账号", lines: 1, trailingSlot: `<span class="tui-item__trailing" data-slot="trailing">${selectState({ size: "standard", surface: "gray", label: "", showLabel: false, value: "zhaobohai@huawei.com", items: ["zhaobohai@huawei.com", "zhaobohai@coremail.cn"] })}</span>` })}</div>`;
   }
   if (id === "titlebar") {
     const scenes = createTitlebarPreviewScenes();
@@ -226,7 +226,7 @@ export function renderRuntimeHtmlComponent(id, options = {}) {
         </div>
         <div class="tui-runtime-titlebar-gallery" data-titlebar-stage>
           <span class="tui-runtime-titlebar-scenario-slots" data-titlebar-desc>${escapeHtml(defaultScene.description)}</span>
-          <div class="tui-runtime-titlebar-layout-shell tui-runtime-titlebar-layout-shell--${defaultScene.columns}" data-titlebar-host>${defaultScene.segments.map((options) => titlebarState(options)).join("")}</div>
+          <div class="tui-runtime-titlebar-layout-shell tui-runtime-titlebar-layout-shell--${defaultScene.columns}" data-titlebar-host data-window-frame>${defaultScene.segments.map((options) => titlebarState(options)).join("")}</div>
         </div>
       </div>
     `;

@@ -154,6 +154,33 @@
   --color-icon-inverse: var(--color-neutral-light-100);
 
   --color-border: var(--color-neutral-dark-10);
+  --border-hairline: 0.5px solid var(--color-neutral-dark-10);
+
+  /* Coremail schedule-card 8-color cycle (solid / soft / text) */
+  --color-schedule-0-solid: #2479F0;
+  --color-schedule-0-soft: #e6f0ff;
+  --color-schedule-0-text: #0b3a80;
+  --color-schedule-1-solid: #44AB5D;
+  --color-schedule-1-soft: #e5f5e9;
+  --color-schedule-1-text: #1d4727;
+  --color-schedule-2-solid: #A482ED;
+  --color-schedule-2-soft: #f3eefe;
+  --color-schedule-2-text: #42297A;
+  --color-schedule-3-solid: #27A5BE;
+  --color-schedule-3-soft: #e1f5f9;
+  --color-schedule-3-text: #177082;
+  --color-schedule-4-solid: #E77489;
+  --color-schedule-4-soft: #fceef1;
+  --color-schedule-4-text: #c63953;
+  --color-schedule-5-solid: #DF9648;
+  --color-schedule-5-soft: #fcf3e9;
+  --color-schedule-5-text: #995c1a;
+  --color-schedule-6-solid: #B98C7E;
+  --color-schedule-6-soft: #f4e9e6;
+  --color-schedule-6-text: #7d4635;
+  --color-schedule-7-solid: #DB70DB;
+  --color-schedule-7-soft: #f8e2f8;
+  --color-schedule-7-text: #aa31aa;
   --color-divider: var(--color-neutral-dark-20);
   --color-focus-ring: var(--color-brand-100);
 

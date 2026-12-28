@@ -66,10 +66,14 @@ const renderCalendarMonthDays = (calendar, year, month) => {
   calendar.dataset.month = String(month);
   if (heading) heading.textContent = `${year} 年 ${String(month).padStart(2, "0")} 月`;
 
-  const firstWeekday = new Date(year, month - 1, 1).getDay();
+  const firstWeekday = (new Date(year, month - 1, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(year, month, 0).getDate();
   const daysInPrevMonth = new Date(year, month - 1, 0).getDate();
   const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+  const cellRole = calendar.dataset.size === "small" ? "body-s" : "body-l";
+  const now = new Date();
+  const isCurrentMonth = now.getFullYear() === year && now.getMonth() + 1 === month;
+  const todayDate = now.getDate();
 
   const doc = calendar.ownerDocument ?? document;
   const fragment = doc.createDocumentFragment();
@@ -77,17 +81,26 @@ const renderCalendarMonthDays = (calendar, year, month) => {
     const btn = doc.createElement("button");
     btn.type = "button";
     btn.setAttribute("role", "gridcell");
-    btn.setAttribute("data-typography-role", "body-l");
+    btn.setAttribute("data-typography-role", cellRole);
     let dayNum;
     if (i < firstWeekday) {
       dayNum = daysInPrevMonth - firstWeekday + i + 1;
+      btn.classList.add("is-outside");
+      btn.dataset.outsideMonth = "true";
       btn.disabled = true;
     } else if (i >= firstWeekday + daysInMonth) {
       dayNum = i - firstWeekday - daysInMonth + 1;
+      btn.classList.add("is-outside");
+      btn.dataset.outsideMonth = "true";
       btn.disabled = true;
     } else {
       dayNum = i - firstWeekday + 1;
       btn.dataset.day = String(dayNum);
+      if (isCurrentMonth && dayNum === todayDate) {
+        btn.classList.add("is-today");
+        btn.dataset.today = "true";
+        btn.setAttribute("aria-current", "date");
+      }
     }
     btn.textContent = String(dayNum);
     fragment.appendChild(btn);
@@ -367,6 +380,18 @@ export const bindComponentInteractions = (root, options = {}) => {
       return;
     }
     if (target.matches(".tui-titlebar__action, .tui-titlebar__pane-action, .tui-titlebar__pane-leading-action")) {
+      if (target.dataset.action === "maximize") {
+        const frame = target.closest("[data-window-frame], .tui-semi-modal__panel, .tui-dialog__panel, [role=\"dialog\"]");
+        if (frame) {
+          const next = frame.dataset.windowMaximized !== "true";
+          frame.dataset.windowMaximized = String(next);
+          target.setAttribute("aria-pressed", String(next));
+          target.setAttribute("aria-label", next ? "还原" : "最大化");
+          target.setAttribute("title", next ? "还原" : "最大化");
+          onStatus(`Titlebar · ${next ? "已全屏最大化（无圆角）" : "已还原窗口"}`);
+          return;
+        }
+      }
       const scope = target.matches(".tui-titlebar__pane-leading-action") ? "Main Content · " : target.matches(".tui-titlebar__pane-action") ? "Main Detail · " : "";
       onStatus(`Titlebar · ${scope}${target.dataset.action ?? "action"}`);
       return;

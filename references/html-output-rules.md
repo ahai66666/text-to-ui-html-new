@@ -32,6 +32,11 @@ The primary goal is that frontend engineers can replace Mock data with real APIs
 2. **Single source for shared components**: Always import public components and Blocks from `@text-to-ui/components-html` (or the managed runtime). Never copy a second mutable copy of Skill components into business folders (e.g., `src/skill/`). When a reusable variant is missing, extend the Skill component once instead of patching internals per page.
 3. **Decouple UI from Mock data**: Keep sample datasets, large static catalogs (e.g., font tables), and mock-side calculations (counts, filtering, sorting, pagination totals) under `src/api/mock/` and expose them through thin `src/api/` functions. Page modules should render returned view data and handle user events so deleting Mock does not require rewriting templates.
 4. **Readable source style**: Format generated JS/CSS cleanly with consistent spacing, indentation, and descriptive names. Avoid minified/one-line multi-statement code, deeply nested ternaries, and oversized inline HTML expressions; extract complex branches into small named helpers and remove dead code or misleading placeholder defaults.
+5. **Multi-page pluggable module boundary**: Make each page self-contained so separately generated pages can be combined into one multi-module app with minimal effort:
+   - Keep each page in its own folder `src/pages/<page-id>/` (`index.js` + `styles.css`), paired with `src/api/<page-id>.js` and `src/api/mock/<page-id>.js`.
+   - Export a clean `mount(host, ctx)` lifecycle function returning an `unmount()` cleanup (removing timers, `document`/`window` listeners, and overlays).
+   - Scope page-private CSS under `[data-page="<page-id>"]` or a dedicated module prefix (e.g. `.cal-*`, `.ct-*`); never write bare global classes like `.toolbar` or `.header`.
+   - Wire multi-module shells through a small module registry array (`{ id, label, icon, mount }`) so adding a new view only requires copying its folder and adding one entry.
 
 ## Browser review
 

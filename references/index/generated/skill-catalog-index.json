@@ -73,7 +73,7 @@
         },
         {
           "path": "apps/component-gallery/main.js",
-          "sha256": "748596f95f064b158a8d8ad282c3a71485513c240d8534a1d2f7a730e6c748e6",
+          "sha256": "dd7aca64f0cfaaef10029741b51489c200225e9adb638ae9ae9de5c76045b4ff",
           "availability": "local"
         },
         {
@@ -368,12 +368,12 @@
         },
         {
           "path": "consumer/catalog.json",
-          "sha256": "86f0493d28eef185632f2ab6fed7f6637b295b2798d0643ff21799cbd5d8e2f5",
+          "sha256": "d620eeb00d92485eabf11893867d55b4cb1b7efe2737acbb7ca24c39cec8ac14",
           "availability": "local"
         },
         {
           "path": "consumer/coverage.json",
-          "sha256": "15ce2f973d88f4407bb1d2405551ceb83401ce72d46557e89dc24ff5f7e85c8e",
+          "sha256": "6a363c4be0992922c8891c0cda71a44d8f2a09f0d2dca8a5e32511cc56990a39",
           "availability": "local"
         },
         {
@@ -388,7 +388,7 @@
         },
         {
           "path": "packages/component-contracts/src/components.json",
-          "sha256": "1d7bf3e751cd0f7e822eabd57ea884e406a0acf5749f5426a1faf0f9e0827797",
+          "sha256": "834d010adc2094340c805a03e652f7f7365cf8664ae0ca136f0dae67941bc590",
           "availability": "local"
         },
         {
@@ -438,7 +438,7 @@
         },
         {
           "path": "packages/component-contracts/src/components/checkbox.json",
-          "sha256": "e9d8fb5e7cf91f815053692811a495efbbbc7ca009ccb6e8d045d62fc310494d",
+          "sha256": "60065eb4907f341c160883013c716485ece31082c557b7e1ddbab4c7fe5355f6",
           "availability": "local"
         },
         {
@@ -643,12 +643,12 @@
         },
         {
           "path": "packages/component-contracts/src/registry.json",
-          "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9",
+          "sha256": "7b2868f6620268c5360c1e88215df5d28418b6698dd704a3c249ee92ce8a9eec",
           "availability": "local"
         },
         {
           "path": "packages/component-contracts/src/titlebar-segments.js",
-          "sha256": "42bd064530b8c1cb27a4b5401cddc2574ed6563fef4ab16143f1e83a3d226c87",
+          "sha256": "5c339e96191fa1052a1428341c098179b32d140300866f43f5716ce5b61123e5",
           "availability": "local"
         },
         {
@@ -658,7 +658,7 @@
         },
         {
           "path": "packages/component-styles/src/index.css",
-          "sha256": "60aae51ce605892212ea8f07878de9fea91f48d410f5245dd14c110d5fc1884d",
+          "sha256": "9689cee54fb5ec0bcc2541c9f1d505fb8694ebaf4a1ae21a84539cc570851b5f",
           "availability": "local"
         },
         {
@@ -698,7 +698,7 @@
         },
         {
           "path": "packages/components-html/src/blocks/card.js",
-          "sha256": "fd1d12a9455acb10ef7d6e1bbbadf9c3d07804033ece38aa35b331669d844337",
+          "sha256": "f9df390d148f456569f4e1dd38fbd311445709edf45265d4452ba5059b9990f2",
           "availability": "local"
         },
         {
@@ -738,7 +738,7 @@
         },
         {
           "path": "packages/components-html/src/calendar/index.js",
-          "sha256": "caf260762c68b1e87cab011560213ee3a84c245bc28682fc6f9cf1352b912488",
+          "sha256": "8ecb661894690802052f381811926c46830f4f201991d438334a0310951ef6a2",
           "availability": "local"
         },
         {
@@ -748,7 +748,7 @@
         },
         {
           "path": "packages/components-html/src/checkbox/index.js",
-          "sha256": "c27ab05401085cd7be1321ed60374f76ce6f695cd304aec95bd71c55b19763ff",
+          "sha256": "c19e0498a87afa217081b9961feb98d14a9024a8e2155712976c2978d71e372a",
           "availability": "local"
         },
         {
@@ -788,7 +788,7 @@
         },
         {
           "path": "packages/components-html/src/component-icons.svg",
-          "sha256": "95cd0b6d07be1f78a5fb3fdba6a6b1f624db26da53ed29f56b33117b36cb154d",
+          "sha256": "6deec7ab7638ba12c55d41ec42bd4bf9fcf9579eb11d51b1d46c27b5f43ef5b6",
           "availability": "local"
         },
         {
@@ -838,7 +838,7 @@
         },
         {
           "path": "packages/components-html/src/gallery.js",
-          "sha256": "16819a9817f2430ba6d929df8735e84e1c97fec5124e4bde11553aeac639b0f1",
+          "sha256": "d1bcb501d2862297e3251854e27d2c0158c46797b7d697049ec3c7016ec7da64",
           "availability": "local"
         },
         {
@@ -848,7 +848,7 @@
         },
         {
           "path": "packages/components-html/src/icon-map.js",
-          "sha256": "7ef7b66e821ac0c2d39f759382479adfa57290c24c1f82175fdfbae6aade30d9",
+          "sha256": "aea2c7f3d78521f13dc350b4a40a62b16f5872339ba1eccee54655ebe1fa5ce9",
           "availability": "local"
         },
         {
@@ -953,7 +953,7 @@
         },
         {
           "path": "packages/components-html/src/search/index.js",
-          "sha256": "78399fa3b8d49c25e9001b3305eb03803188b483f80c399cf29cc3fbe6e4be41",
+          "sha256": "037842da482b8bb7978996b0e8e30a9a6a8eef39ec860a2ab64393064a3449c6",
           "availability": "local"
         },
         {
@@ -1003,12 +1003,12 @@
         },
         {
           "path": "packages/components-html/src/shared/calendar-helpers.js",
-          "sha256": "7905f1fb5ecd16f7d72b0f8a78270808736f4fd7f550710108864274d44a0ec5",
+          "sha256": "b06a32bacaaa21f7c2c1bc27945c734995784098d6239556d77eca430b0140c7",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/shared/component-interactions.js",
-          "sha256": "adbf2e440385d267ce6107f0636879d47fd9c0d0019c51e39d5ee346083e635e",
+          "sha256": "c95eb37f17b52a90fc85e89d8ea505480fb81f757f7ca591574b678239ae468e",
           "availability": "local"
         },
         {
@@ -1128,7 +1128,7 @@
         },
         {
           "path": "packages/components-html/src/titlebar/index.js",
-          "sha256": "092bfa12e633d6354f14d9870c03bbdb3813e0ddcb8dda8a8a97cfa606e3965f",
+          "sha256": "40299bffb1524f717404bb55767752b3cfb80a5d652e29e85a867b3f8f7fd3f0",
           "availability": "local"
         },
         {
@@ -1158,7 +1158,7 @@
         },
         {
           "path": "packages/pattern-runtime/src/styles.css",
-          "sha256": "5894deb8322449be63dae0c7e9fb1af634ccc0167b3256af62fcc9902d62ad63",
+          "sha256": "1605005fa7defda274686f5ff2b904f499ed517b4dc00dbaa6643f1faa2080b3",
           "availability": "local"
         },
         {
@@ -1188,7 +1188,7 @@
         },
         {
           "path": "packages/tokens/src/tokens.colors.css",
-          "sha256": "00c25b283287b5c42ba5676efa11a497541710a3269c6e06c80fd19f28b4a94c",
+          "sha256": "d5581a29194198eccac996f9ba73c0f3270cecec92c07cc097f241416d97b0a9",
           "availability": "local"
         },
         {
@@ -1238,17 +1238,17 @@
         },
         {
           "path": "preview/assets/app.css",
-          "sha256": "b181f843111c5e4aa7cd79903d085754e6cb80543f983f47bd2475e020fe2de6",
+          "sha256": "673dd64258e58c2a62b87b44b06a48ff9db9abcbcbed00c08dc4e83c6f5a7e1e",
           "availability": "local"
         },
         {
           "path": "preview/assets/app.js",
-          "sha256": "e0a2013a5d703563fc19c320501ce42ad89c9be51a93c4960684b6e46bdfb9b9",
+          "sha256": "777b4dbb3bde21bfec95d04b2e9d8039651304c3859a67013aaad7d1880c6347",
           "availability": "local"
         },
         {
           "path": "preview/assets/gallery-data.js",
-          "sha256": "07aed02e4c7f4f366e5d56ab084a93e5a6fcaf99508537172e85bf85b243a9cc",
+          "sha256": "79f0e98dbc0ae68e7bbce5321f35c090aa876ed0f5ddeb1e212306df217d1e70",
           "availability": "local"
         },
         {
@@ -1268,7 +1268,7 @@
         },
         {
           "path": "references/blocks/index.json",
-          "sha256": "a0d4ebd5f7d26de20f82191297db6ff62f1513b5affef47a42759f82abbbc45c",
+          "sha256": "72de5622b89e035a4ceee5b98f8306b6ca4f75ed1567f2200a39f6226033ea09",
           "availability": "local"
         },
         {
@@ -1343,7 +1343,7 @@
         },
         {
           "path": "references/components_index.md",
-          "sha256": "16de6b9272fb325f1e812fb507757a6a876d4db246ee9c5285db64bd047ba3ac",
+          "sha256": "b289386092e97830527a1e31a6f61cee1e74901276b7f48e828ad8a38047abea",
           "availability": "local"
         },
         {
@@ -1413,7 +1413,7 @@
         },
         {
           "path": "references/html-output-rules.md",
-          "sha256": "8fd483dce86a0f570373daa4375f36c45fa30840e49377b723782f1d40f56025",
+          "sha256": "4a479dee70c30b32e3d1d55802ab65df2e555ee4e8335ae21b8c7a47e5dfa9c9",
           "availability": "local"
         },
         {

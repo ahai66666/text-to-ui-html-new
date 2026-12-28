@@ -86,7 +86,7 @@ export function createTitlebarPreviewScenes() {
     const scenes = [
       { layout: 'standalone', columns: 'one', label: '01 单栏布局', description: '品牌 logo · label ｜窗口控制 actions', segments: [{ size, layout: 'standalone', segmentRole: 'global', slots: { label: '项目空间' } }] },
       ...(size === 'small' ? [] : [
-        { layout: 'two-column', columns: 'two', label: '02 两栏布局', description: '左：logo · label ｜右：main-content-leading · main-content-title · actions', segments: [brand('two-column'), { size, layout: 'two-column', segmentRole: 'main-content', slots: { 'main-content-leading': { id: 'back', label: '返回', icon: 'navigation/back', buttonType: 'icon' }, 'main-content-title': '项目详情' } }] },
+        { layout: 'two-column', columns: 'two', label: '02 两栏布局', description: '左：logo · label ｜右：标题栏内容场景二（左侧 --type-title-s 一级文本色标题 + 右侧窗口三键，放大全屏无圆角）', segments: [brand('two-column'), { size, layout: 'two-column', segmentRole: 'main-content', slots: { 'main-content-title': '项目详情' } }] },
         { layout: 'three-column', columns: 'three', label: '03 三栏布局', description: '左：logo · label ｜中：注册组件（左右 space/5，按尺寸垂直居中） ｜右：main-detail-actions · actions', segments: [brand('three-column'), { size, layout: 'three-column', segmentRole: 'secondary-list', slots: { 'secondary-pane-content': { component: 'search', props: { placeholder: '搜索项目' } } } }, { size, layout: 'three-column', segmentRole: 'main-detail', slots: { 'main-detail-actions': [
           { id: 'reply', label: '回复', icon: 'action/reply', buttonType: 'icon-text-ghost' },
           { id: 'save', label: '保存', icon: 'action/save', buttonType: 'icon-text-ghost' },

@@ -45,7 +45,7 @@
     },
     {
       "path": "packages/component-contracts/src/registry.json",
-      "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9"
+      "sha256": "7b2868f6620268c5360c1e88215df5d28418b6698dd704a3c249ee92ce8a9eec"
     },
     {
       "path": "references/index/capability-aliases.source.json",

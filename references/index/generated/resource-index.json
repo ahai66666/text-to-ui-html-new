@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "text-to-ui-resource-index",
   "policy": "Machine index; query projections only. Edit resource fragments and rebuild, never edit compatibility aggregates.",
-  "digest": "a19eedb768102073121fb5aff8e12632ea3082632111709baea52890567dc1ad",
+  "digest": "f1c1027a4a621cf779700f9e21e7ccae0650d186731e41c2348cb4dbbdf438c2",
   "aliases": {
     "patterns.global-title-layer": "patterns.left-brand-anchor",
     "patterns.approved-shell-patterns": "patterns.reusable-pattern-primary-navigation-shell",
@@ -52,7 +52,7 @@
     },
     {
       "path": "packages/component-contracts/src/components/checkbox.json",
-      "sha256": "e9d8fb5e7cf91f815053692811a495efbbbc7ca009ccb6e8d045d62fc310494d"
+      "sha256": "60065eb4907f341c160883013c716485ece31082c557b7e1ddbab4c7fe5355f6"
     },
     {
       "path": "packages/component-contracts/src/components/chips.json",
@@ -212,7 +212,7 @@
     },
     {
       "path": "packages/component-contracts/src/registry.json",
-      "sha256": "ce47c5ed9ae8d758aa72d5f89277988a2c6eff9f298f652d3ece43bcd26e91a9"
+      "sha256": "7b2868f6620268c5360c1e88215df5d28418b6698dd704a3c249ee92ce8a9eec"
     },
     {
       "path": "packages/tokens/src/index.css",
@@ -224,7 +224,7 @@
     },
     {
       "path": "packages/tokens/src/tokens.colors.css",
-      "sha256": "00c25b283287b5c42ba5676efa11a497541710a3269c6e06c80fd19f28b4a94c"
+      "sha256": "d5581a29194198eccac996f9ba73c0f3270cecec92c07cc097f241416d97b0a9"
     },
     {
       "path": "packages/tokens/src/tokens.icon.css",
@@ -3179,8 +3179,8 @@
       "requires": [
         "core.delivery"
       ],
-      "bytes": 2476,
-      "sha256": "e9d8fb5e7cf91f815053692811a495efbbbc7ca009ccb6e8d045d62fc310494d"
+      "bytes": 2496,
+      "sha256": "60065eb4907f341c160883013c716485ece31082c557b7e1ddbab4c7fe5355f6"
     },
     {
       "id": "component.chips",

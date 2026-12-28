@@ -636,9 +636,60 @@ function renderBlockDemoMarkup(blockId) {
         <div class="tui-block-checkbox-card-list" data-checkbox-card-list-host style="max-width:280px;">
           ${DEFAULT_CHECKBOX_CARD_ITEMS.map((item) => renderCard({ type: "checkbox", ...item })).join("")}
         </div>
-        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · schedule-card（4 状态 · 8 色循环 · 全量展示）</span></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;max-width:1040px;align-items:stretch;">
-          ${DEFAULT_SCHEDULE_CARD_ITEMS.map((item) => renderCard({ type: "schedule", ...item })).join("")}
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · schedule-card（4 状态 × 8 色 = 32 个 · 全量展示）</span></div>
+        ${[
+          { status: "organized", label: "我创建 / 我接受 · organized（8 色）" },
+          { status: "shared", label: "我未响应 / 待定 / 默认 · shared（8 色）" },
+          { status: "cancelled", label: "已取消 · cancelled（8 色）" },
+          { status: "expired", label: "已过期 · expired（8 色）" }
+        ].map(({ status, label }) => {
+          const sample = DEFAULT_SCHEDULE_CARD_ITEMS.find((item) => item.status === status) || DEFAULT_SCHEDULE_CARD_ITEMS[0];
+          const colorNames = ["蓝", "绿", "紫", "青", "粉", "橙", "棕", "玫"];
+          return `
+            <div style="display:grid;gap:6px;">
+              <div style="font-size:12px;color:var(--color-text-muted);">${label}</div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1040px;align-items:stretch;">
+                ${Array.from({ length: 8 }, (_, colorIndex) => renderCard({
+                  type: "schedule",
+                  ...sample,
+                  id: `${status}-${colorIndex}`,
+                  title: `${sample.title}（${colorIndex}·${colorNames[colorIndex]}）`,
+                  colorIndex
+                })).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>日程卡片 · 月视图 · schedule-card[view="month"]（固定 32px · 40px时间 + 8px + 标题）</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1040px;align-items:center;">
+          ${[
+            { status: "organized", startTime: "09:00", colorIndex: 0, title: "陕西代表处周计划" },
+            { status: "shared", startTime: "10:30", colorIndex: 1, title: "客户拜访与交付确认" },
+            { status: "cancelled", startTime: "14:00", colorIndex: 2, title: "供应商对账沟通会" },
+            { status: "expired", startTime: "16:00", colorIndex: 3, title: "版本发布复盘会议" }
+          ].map((item, idx) => renderCard({
+            type: "schedule",
+            id: `month-${idx}`,
+            view: "month",
+            ...item
+          })).join("")}
+        </div>
+        <div class="tui-button-gallery__rule" style="margin-top:8px;"><span>列表卡片 · list-card（白色卡片 · 内边距 4px · 圆角 12px · 项间 0.5px 分割线 · 末项无分割线）</span></div>
+        <div style="display:grid;gap:16px;padding:16px;border-radius:12px;background:var(--color-surface-muted);max-width:552px;">
+          <div class="tui-list-card-group" role="list">
+            ${renderHtmlComponent("item", { title: "当前邮箱账号", description: "用于收发邮件与同步日历日程", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">zhaobohai@huawei.com</span>' })}
+            ${renderHtmlComponent("item", { title: "切换邮件自动标为已读", description: "在阅读窗格打开未读邮件后立即更新状态", leading: "", trailingSlot: '<label class="tui-choice tui-switch"><input type="checkbox" role="switch" checked aria-label="切换邮件自动标为已读" /><span class="tui-switch__track" aria-hidden="true"></span></label>' })}
+            ${renderHtmlComponent("item", { title: "电子邮件账号", description: "", leading: "", trailingSlot: renderHtmlComponent("select", { size: "standard", surface: "gray", label: "", showLabel: false, value: "zhaobohai@huawei.com", items: ["zhaobohai@huawei.com", "zhaobohai@coremail.cn"] }) })}
+            ${renderHtmlComponent("item", { title: "显示名称", description: "收件人看到的默认发件人名称", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">赵博海</span>' })}
+          </div>
+          <div style="display:grid;gap:8px;">
+            <span data-typography-role="body-m" style="color:var(--color-text-muted);">带标题的列表卡片（标题 body-m · 间距 8px）</span>
+            <div class="tui-list-card-group" role="list">
+              ${renderHtmlComponent("item", { title: "账号", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">00824519</span>' })}
+              ${renderHtmlComponent("item", { title: "邮箱", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">zhaobohai@huawei.com</span>' })}
+              ${renderHtmlComponent("item", { title: "状态", description: "", leading: "", trailingSlot: '<span data-typography-role="body-m" style="color:var(--color-text-muted);white-space:nowrap;">已连接</span>' })}
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -716,22 +767,37 @@ function renderBlockDemoMarkup(blockId) {
     `;
   }
   return `
-    <div style="min-width:560px;">
-      ${renderHtmlComponent("titlebar", {
-        paneTitle: "详情操作溢出示例",
-        size: "large",
-        layout: "three-column",
-        segmentRole: "final-pane",
-        showWindowControls: true,
-        slots: {
-          "main-detail-actions": [
-            { id: "reply", label: "回复", icon: "action/reply", buttonType: "icon-text-ghost" },
-            { id: "forward", label: "转发", icon: "action/forward", buttonType: "icon-text-ghost" },
-            { id: "archive", label: "归档", icon: "action/archive", buttonType: "icon-text-ghost" },
-            { id: "delete", label: "删除", icon: "action/delete", buttonType: "icon-text-ghost" }
-          ]
-        }
-      })}
+    <div class="gallery-block-primary-nav-demo" style="width:100%;gap:20px;">
+      <div class="tui-button-gallery__rule"><span>场景一：详情操作溢出组 · titlebar-action-overflow</span></div>
+      <div class="tui-window-frame" data-window-frame>
+        ${renderHtmlComponent("titlebar", {
+          paneTitle: "详情操作溢出示例",
+          size: "large",
+          layout: "three-column",
+          segmentRole: "final-pane",
+          showWindowControls: true,
+          slots: {
+            "main-detail-actions": [
+              { id: "reply", label: "回复", icon: "action/reply", buttonType: "icon-text-ghost" },
+              { id: "forward", label: "转发", icon: "action/forward", buttonType: "icon-text-ghost" },
+              { id: "archive", label: "归档", icon: "action/archive", buttonType: "icon-text-ghost" },
+              { id: "delete", label: "删除", icon: "action/delete", buttonType: "icon-text-ghost" }
+            ]
+          }
+        })}
+      </div>
+      <div class="tui-button-gallery__rule"><span>场景二：左侧标题（--type-title-s 一级文本色）+ 右侧窗口三键（点击放大全屏无圆角）</span></div>
+      <div class="tui-window-frame" data-window-frame>
+        ${renderHtmlComponent("titlebar", {
+          paneTitle: "测试标题",
+          size: "large",
+          layout: "two-column",
+          segmentRole: "final-pane",
+          showLogo: false,
+          showWindowControls: true
+        })}
+        <div class="tui-window-frame__body" data-typography-role="body-m">点击右上角放大（最大化）按钮可全屏无圆角显示，再次点击还原。</div>
+      </div>
     </div>
   `;
 }
@@ -2266,7 +2332,7 @@ const iconDefinitions = {
   },
   "window/maximize": {
     "viewBox": "0 0 24 24",
-    "content": "<path d=\"M5.25 7.33333V10.8C5.25 11.22 5.58 11.55 6 11.55C6.42 11.55 6.75 11.22 6.75 10.8V7.33333C6.75 7.25279 6.76424 7.17815 6.79271 7.1094C6.82119 7.04065 6.8639 6.97781 6.92085 6.92085C6.97781 6.8639 7.04065 6.82119 7.1094 6.79271C7.17815 6.76424 7.25279 6.75 7.33333 6.75H10.8C11.22 6.75 11.55 6.42 11.55 6C11.55 5.58 11.22 5.25 10.8 5.25H7.33333C7.18252 5.25 7.0351 5.26561 6.89106 5.29683C6.76553 5.32404 6.64257 5.36311 6.52218 5.41403C6.40243 5.46467 6.2893 5.5253 6.18279 5.5959C6.06751 5.67231 5.95998 5.76041 5.86019 5.86019C5.76041 5.95998 5.67231 6.06751 5.5959 6.18279C5.5253 6.2893 5.46467 6.40243 5.41403 6.52218C5.36311 6.64257 5.32404 6.76553 5.29683 6.89106C5.26561 7.0351 5.25 7.18252 5.25 7.33333ZM18.75 13.2C18.75 12.78 18.42 12.45 18 12.45C17.58 12.45 17.25 12.78 17.25 13.2V16.6667C17.25 16.7472 17.2358 16.8219 17.2073 16.8906C17.1788 16.9593 17.1361 17.0222 17.0791 17.0791C17.0222 17.1361 16.9593 17.1788 16.8906 17.2073C16.8219 17.2358 16.7472 17.25 16.6667 17.25H13.2C12.78 17.25 12.45 17.58 12.45 18C12.45 18.42 12.78 18.75 13.2 18.75H16.6667C16.8175 18.75 16.9649 18.7344 17.1089 18.7032C17.2344 18.676 17.3574 18.6369 17.4778 18.586C17.7272 18.4805 17.9478 18.3318 18.1398 18.1398C18.3318 17.9478 18.4805 17.7272 18.586 17.4778C18.6953 17.2193 18.75 16.9489 18.75 16.6667V13.2Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>",
+    "content": "<path class=\"tui-window-bracket--tl\" d=\"M5.25 7.33333V10.8C5.25 11.22 5.58 11.55 6 11.55C6.42 11.55 6.75 11.22 6.75 10.8V7.33333C6.75 7.25279 6.76424 7.17815 6.79271 7.1094C6.82119 7.04065 6.8639 6.97781 6.92085 6.92085C6.97781 6.8639 7.04065 6.82119 7.1094 6.79271C7.17815 6.76424 7.25279 6.75 7.33333 6.75H10.8C11.22 6.75 11.55 6.42 11.55 6C11.55 5.58 11.22 5.25 10.8 5.25H7.33333C7.18252 5.25 7.0351 5.26561 6.89106 5.29683C6.76553 5.32404 6.64257 5.36311 6.52218 5.41403C6.40243 5.46467 6.2893 5.5253 6.18279 5.5959C6.06751 5.67231 5.95998 5.76041 5.86019 5.86019C5.76041 5.95998 5.67231 6.06751 5.5959 6.18279C5.5253 6.2893 5.46467 6.40243 5.41403 6.52218C5.36311 6.64257 5.32404 6.76553 5.29683 6.89106C5.26561 7.0351 5.25 7.18252 5.25 7.33333Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/><path class=\"tui-window-bracket--br\" d=\"M18.75 13.2C18.75 12.78 18.42 12.45 18 12.45C17.58 12.45 17.25 12.78 17.25 13.2V16.6667C17.25 16.7472 17.2358 16.8219 17.2073 16.8906C17.1788 16.9593 17.1361 17.0222 17.0791 17.0791C17.0222 17.1361 16.9593 17.1788 16.8906 17.2073C16.8219 17.2358 16.7472 17.25 16.6667 17.25H13.2C12.78 17.25 12.45 17.58 12.45 18C12.45 18.42 12.78 18.75 13.2 18.75H16.6667C16.8175 18.75 16.9649 18.7344 17.1089 18.7032C17.2344 18.676 17.3574 18.6369 17.4778 18.586C17.7272 18.4805 17.9478 18.3318 18.1398 18.1398C18.3318 17.9478 18.4805 17.7272 18.586 17.4778C18.6953 17.2193 18.75 16.9489 18.75 16.6667V13.2Z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>",
     "source": "asset",
     "path": "assets/icons/titlebar/window-maximize.svg"
   },
@@ -2699,7 +2765,7 @@ const searchState = ({ surface = "white", state = "default", placeholder = "搜�
   const scopeSelector = scoped ? dropdownMenu({ label: scopeLabel, value: selectedScope, items: options, className: "tui-search__scope", slotName: "scope-selector", ariaLabel: scopeLabel, disabled: isDisabled, hideLabel: true, compact: true, scopeOptions: true }) : "";
   const variant = scoped ? advancedSearch ? "scoped-advanced-search" : "scoped-search" : advancedSearch ? "advanced-search" : "default";
   const logicalName = scoped ? "Search/Scoped/Default" : "Search/White Surface/Default";
-  return `<label class="tui-component tui-search" ${attrs("search", logicalName, variant, resolvedState, ` data-surface="${surface}"`)}>${scopeSelector}<span class="tui-search__input-region" data-search-input-region><span data-slot="leading">${icon("field/search", "", { size: 16 })}</span><input data-slot="value" data-typography-role="body-l" type="search" placeholder="${escapeHtml(placeholder)}" aria-label="${escapeHtml(placeholder)}"${valueAttr}${isDisabled ? " disabled" : ""} /><button class="tui-icon-button" data-slot="clear" type="button" aria-label="清除"${isDisabled ? " disabled" : ""}${value ? "" : " hidden"}>${icon("action/close", "", { size: 16 })}</button>${advancedSearch ? `<button class="tui-component tui-button tui-button--ghost tui-search__advanced" data-component="button" data-logical-component="Button/Ghost/Default" data-variant="ghost" data-state="${resolvedState}" data-framework="html" data-mode="text" data-size="small" data-slot="advanced-search" type="button" aria-label="${escapeHtml(advancedSearchLabel)}" aria-haspopup="dialog"${isDisabled ? " disabled" : ""}><span data-slot="label" data-typography-role="body-m">${escapeHtml(advancedSearchLabel)}</span></button>` : ""}</span></label>`;
+  return `<div class="tui-component tui-search" role="search" ${attrs("search", logicalName, variant, resolvedState, ` data-surface="${surface}"`)}>${scopeSelector}<span class="tui-search__input-region" data-search-input-region><span data-slot="leading">${icon("field/search", "", { size: 16 })}</span><input data-slot="value" data-typography-role="body-l" type="search" placeholder="${escapeHtml(placeholder)}" aria-label="${escapeHtml(placeholder)}"${valueAttr}${isDisabled ? " disabled" : ""} /><button class="tui-icon-button" data-slot="clear" type="button" aria-label="清除"${isDisabled ? " disabled" : ""}${value ? "" : " hidden"}>${icon("action/close", "", { size: 16 })}</button>${advancedSearch ? `<button class="tui-component tui-button tui-button--ghost tui-search__advanced" data-component="button" data-logical-component="Button/Ghost/Default" data-variant="ghost" data-state="${resolvedState}" data-framework="html" data-mode="text" data-size="small" data-slot="advanced-search" type="button" aria-label="${escapeHtml(advancedSearchLabel)}" aria-haspopup="dialog"${isDisabled ? " disabled" : ""}><span data-slot="label" data-typography-role="body-m">${escapeHtml(advancedSearchLabel)}</span></button>` : ""}</span></div>`;
 };
 
 const componentId = "search";
@@ -3036,7 +3102,10 @@ const __imp3 = __require(6); const escapeHtml = __imp3["escapeHtml"];
 
 const checkboxIndicator = () => `<span class="tui-checkbox__indicator" aria-hidden="true">${icon("choice/check", "tui-checkbox__icon", { size: 16 })}</span>`;
 
-const checkboxState = ({ checked = true, disabled = false, label = "同步到云端", description = "保存后自动同步", name, value, ariaLabel } = {}) => `<label class="tui-component tui-choice tui-checkbox" ${attrs("checkbox", "Checkbox/Default", "default", disabled ? "disabled" : checked ? "selected" : "default")}${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ""}><input type="checkbox"${checked ? " checked" : ""}${disabled ? " disabled" : ""}${name ? ` name="${escapeHtml(name)}"` : ""}${value ? ` value="${escapeHtml(value)}"` : ""}/>${checkboxIndicator()}${label ? `<span data-slot="label" data-typography-role="body-m">${escapeHtml(label)}</span>` : ""}${description ? `<span data-slot="description" data-typography-role="body-m">${escapeHtml(description)}</span>` : ""}</label>`;
+const checkboxState = ({ checked = true, disabled = false, label = "同步到云端", description = "保存后自动同步", name, value, ariaLabel, checkedColor } = {}) => {
+  const styleAttr = checkedColor ? ` style="--tui-checkbox-checked-bg: ${escapeHtml(checkedColor)};"` : "";
+  return `<label class="tui-component tui-choice tui-checkbox" ${attrs("checkbox", "Checkbox/Default", "default", disabled ? "disabled" : checked ? "selected" : "default")}${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ""}${styleAttr}><input type="checkbox"${checked ? " checked" : ""}${disabled ? " disabled" : ""}${name ? ` name="${escapeHtml(name)}"` : ""}${value ? ` value="${escapeHtml(value)}"` : ""}/>${checkboxIndicator()}${label ? `<span data-slot="label" data-typography-role="body-m">${escapeHtml(label)}</span>` : ""}${description ? `<span data-slot="description" data-typography-role="body-m">${escapeHtml(description)}</span>` : ""}</label>`;
+};
 
 const componentId = "checkbox";
 const renderer = (options = {}) => checkboxState(options);
@@ -3067,7 +3136,7 @@ const titlebarState = (options = {}) => {
   let { label = "项目空间", paneTitle, size = "large", state = "default", disabled = false, layout, paneRole, mainContentLeading, leadingSelect = null, trailingMeta = "", mainDetailActions = [], secondaryPaneContent, actionOverflow = {}, showLogo, logoSrc = defaultTitlebarLogoSrc, logoAlt = "", showWindowControls } = resolveTitlebarSegment(options);
   // Pattern region names are public API; preserve the legacy styling role.
   if (paneRole === "main-detail" || paneRole === "main-content") paneRole = "final-pane";
-  const controlIconSize = size === "small" ? 16 : 24;
+  const controlIconSize = 24;
   const paneActions = ["two-column", "three-column"].includes(layout) && paneRole === "final-pane" && ["medium", "large", "xlarge"].includes(size) && mainDetailActions.length
     ? renderTitlebarActionOverflow({ actions: mainDetailActions, actionOverflow, disabled })
     : "";
@@ -3096,8 +3165,8 @@ const titlebarState = (options = {}) => {
       : `<span class="tui-titlebar__brand" data-slot="leading">${logoSlot}<span data-slot="label" data-typography-role="subtitle-m">${escapeHtml(label)}</span></span>`)
     : "";
   const windowActions = showWindowControls ? `<div class="tui-titlebar__actions" data-slot="actions" data-component="titlebar-controls" data-logical-component="Titlebar Controls/Normal" data-size="medium">${[
-    ["minimize", "最小化"],
     ["maximize", "最大化"],
+    ["minimize", "最小化"],
     ["close", "关闭"]
   ].map(([action, text]) => renderButton({ label: text, variant: "ghost", size: "standard", mode: "icon", logicalName: "Icon Button/Ghost/Default", icon: `window/${action}`, iconSize: controlIconSize, disabled, className: "tui-titlebar__action", extraAttrs: ` data-slot="titlebar-action" data-action="${action}" data-button-type="icon"` })).join("")}</div>` : "";
   return `<header class="tui-component tui-titlebar" ${attrs("titlebar", "Titlebar/Default", size, disabled ? "disabled" : state)} data-size="${escapeHtml(size)}" data-layout="${escapeHtml(layout)}" data-pane-role="${escapeHtml(paneRole)}">${brand}${paneRole !== "global" && paneRole !== "primary-navigation" ? logoSlot : ""}${secondaryContentSlot}${contentLeadingSlot}${paneTitleSlot}${paneActions}${windowActions}</header>`;
@@ -3207,7 +3276,7 @@ function createTitlebarPreviewScenes() {
     const scenes = [
       { layout: 'standalone', columns: 'one', label: '01 单栏布局', description: '品牌 logo · label ｜窗口控制 actions', segments: [{ size, layout: 'standalone', segmentRole: 'global', slots: { label: '项目空间' } }] },
       ...(size === 'small' ? [] : [
-        { layout: 'two-column', columns: 'two', label: '02 两栏布局', description: '左：logo · label ｜右：main-content-leading · main-content-title · actions', segments: [brand('two-column'), { size, layout: 'two-column', segmentRole: 'main-content', slots: { 'main-content-leading': { id: 'back', label: '返回', icon: 'navigation/back', buttonType: 'icon' }, 'main-content-title': '项目详情' } }] },
+        { layout: 'two-column', columns: 'two', label: '02 两栏布局', description: '左：logo · label ｜右：标题栏内容场景二（左侧 --type-title-s 一级文本色标题 + 右侧窗口三键，放大全屏无圆角）', segments: [brand('two-column'), { size, layout: 'two-column', segmentRole: 'main-content', slots: { 'main-content-title': '项目详情' } }] },
         { layout: 'three-column', columns: 'three', label: '03 三栏布局', description: '左：logo · label ｜中：注册组件（左右 space/5，按尺寸垂直居中） ｜右：main-detail-actions · actions', segments: [brand('three-column'), { size, layout: 'three-column', segmentRole: 'secondary-list', slots: { 'secondary-pane-content': { component: 'search', props: { placeholder: '搜索项目' } } } }, { size, layout: 'three-column', segmentRole: 'main-detail', slots: { 'main-detail-actions': [
           { id: 'reply', label: '回复', icon: 'action/reply', buttonType: 'icon-text-ghost' },
           { id: 'save', label: '保存', icon: 'action/save', buttonType: 'icon-text-ghost' },
@@ -4317,7 +4386,7 @@ const __imp3 = __require(73); const calendarWeekMarkup = __imp3["calendarWeekMar
 const calendar = ({ selectedDay = "7", size = "default", eventDays, className = "" } = {}) => {
   const isSmall = size === "small";
   const titleRole = isSmall ? "body-l" : "title-s";
-  const cellRole = isSmall ? "body-m" : "body-l";
+  const cellRole = isSmall ? "body-s" : "body-l";
   const iconSize = isSmall ? 16 : 20;
   const classes = ["tui-component", "tui-calendar", isSmall ? "tui-calendar--small" : "", className].filter(Boolean).join(" ");
   const sizeAttr = isSmall ? ' data-size="small"' : "";
@@ -4334,23 +4403,41 @@ __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
 73:(__exports,__require)=>{
-const calendarDays = ["26", "27", "28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "1", "2", "3", "4", "5"];
+const calendarDays = [
+  "27", "28", "29", "30", "31", "1", "2",
+  "3", "4", "5", "6", "7", "8", "9",
+  "10", "11", "12", "13", "14", "15", "16",
+  "17", "18", "19", "20", "21", "22", "23",
+  "24", "25", "26", "27", "28", "29", "30",
+  "31", "1", "2", "3", "4", "5", "6"
+];
 
-const calendarWeekdays = ["日", "一", "二", "三", "四", "五", "六"];
+const calendarWeekdays = ["一", "二", "三", "四", "五", "六", "日"];
 
 const calendarWeekMarkup = (className = "tui-calendar__week", typographyRole = "body-l") =>
   `<div class="${className}" data-typography-role="${typographyRole}">${calendarWeekdays.map((day) => `<span data-typography-role="${typographyRole}">${day}</span>`).join("")}</div>`;
 
 const DEFAULT_CALENDAR_EVENT_DAYS = ["3", "7", "12", "18", "24"];
 
-const calendarDayMarkup = (className = "tui-calendar__days", selectedDay = "7", typographyRole = "body-l", eventDays = DEFAULT_CALENDAR_EVENT_DAYS) => {
+const calendarDayMarkup = (className = "tui-calendar__days", selectedDay = "7", typographyRole = "body-l", eventDays = DEFAULT_CALENDAR_EVENT_DAYS, todayDay = "7") => {
   const events = new Set((Array.isArray(eventDays) ? eventDays : []).map(String));
   return `<div class="${className}" role="grid">${calendarDays.map((day, i) => {
-    const inCurrentMonth = i >= 6 && i <= 36;
-    const isSelected = day === String(selectedDay) && i === 12;
+    const inCurrentMonth = i >= 5 && i <= 35;
+    const isToday = inCurrentMonth && day === String(todayDay);
+    const isSelected = inCurrentMonth && day === String(selectedDay);
     const hasEvent = inCurrentMonth && events.has(day);
-    const classes = [isSelected ? "is-selected" : "", hasEvent ? "has-event" : ""].filter(Boolean).join(" ");
-    return `<button type="button" role="gridcell" class="${classes}" data-day="${day}"${hasEvent ? ' data-has-event="true"' : ""} data-typography-role="${typographyRole}">${day}</button>`;
+    const classes = [
+      !inCurrentMonth ? "is-outside" : "",
+      isToday ? "is-today" : "",
+      isSelected ? "is-selected" : "",
+      hasEvent ? "has-event" : ""
+    ].filter(Boolean).join(" ");
+    const extra = [
+      !inCurrentMonth ? ' data-outside-month="true"' : "",
+      isToday ? ' data-today="true" aria-current="date"' : "",
+      hasEvent ? ' data-has-event="true"' : ""
+    ].join("");
+    return `<button type="button" role="gridcell" class="${classes}" data-day="${day}"${extra} data-typography-role="${typographyRole}">${day}</button>`;
   }).join("")}</div>`;
 };
 
@@ -4654,7 +4741,7 @@ function renderRuntimeHtmlComponent(id, options = {}) {
   }
   if (id === "list-card") {
     const listItem = (options) => itemState({ id: "list-card", logicalName: "List Item/White Surface/Default", ...options });
-    return `<div class="tui-list-card-group" role="list">${listItem({ title: "项目设置", lines: 1, trailing: "text-arrow", trailingText: "详情" })}${listItem({ title: "成员权限", description: "管理角色和访问范围", lines: 2, trailing: "icon" })}${listItem({ title: "通知方式", description: "邮件通知", supporting: "已同步到云端", lines: 3, trailing: "radio" })}${listItem({ title: "自动同步", lines: 1, trailing: "switch" })}${listItem({ title: "项目归档", lines: 1, trailing: "checkbox" })}${listItem({ title: "更新动态", lines: 1, trailing: "notification-arrow" })}</div>`;
+    return `<div class="tui-list-card-group" role="list">${listItem({ title: "项目设置", lines: 1, trailing: "text-arrow", trailingText: "详情" })}${listItem({ title: "成员权限", description: "管理角色和访问范围", lines: 2, trailing: "icon" })}${listItem({ title: "通知方式", description: "邮件通知", supporting: "已同步到云端", lines: 3, trailing: "radio" })}${listItem({ title: "自动同步", lines: 1, trailing: "switch" })}${listItem({ title: "项目归档", lines: 1, trailing: "checkbox" })}${listItem({ title: "更新动态", lines: 1, trailing: "notification-arrow" })}${listItem({ title: "电子邮件账号", lines: 1, trailingSlot: `<span class="tui-item__trailing" data-slot="trailing">${selectState({ size: "standard", surface: "gray", label: "", showLabel: false, value: "zhaobohai@huawei.com", items: ["zhaobohai@huawei.com", "zhaobohai@coremail.cn"] })}</span>` })}</div>`;
   }
   if (id === "titlebar") {
     const scenes = createTitlebarPreviewScenes();
@@ -4685,7 +4772,7 @@ function renderRuntimeHtmlComponent(id, options = {}) {
         </div>
         <div class="tui-runtime-titlebar-gallery" data-titlebar-stage>
           <span class="tui-runtime-titlebar-scenario-slots" data-titlebar-desc>${escapeHtml(defaultScene.description)}</span>
-          <div class="tui-runtime-titlebar-layout-shell tui-runtime-titlebar-layout-shell--${defaultScene.columns}" data-titlebar-host>${defaultScene.segments.map((options) => titlebarState(options)).join("")}</div>
+          <div class="tui-runtime-titlebar-layout-shell tui-runtime-titlebar-layout-shell--${defaultScene.columns}" data-titlebar-host data-window-frame>${defaultScene.segments.map((options) => titlebarState(options)).join("")}</div>
         </div>
       </div>
     `;
@@ -5289,10 +5376,14 @@ const renderCalendarMonthDays = (calendar, year, month) => {
   calendar.dataset.month = String(month);
   if (heading) heading.textContent = `${year} 年 ${String(month).padStart(2, "0")} 月`;
 
-  const firstWeekday = new Date(year, month - 1, 1).getDay();
+  const firstWeekday = (new Date(year, month - 1, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(year, month, 0).getDate();
   const daysInPrevMonth = new Date(year, month - 1, 0).getDate();
   const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+  const cellRole = calendar.dataset.size === "small" ? "body-s" : "body-l";
+  const now = new Date();
+  const isCurrentMonth = now.getFullYear() === year && now.getMonth() + 1 === month;
+  const todayDate = now.getDate();
 
   const doc = calendar.ownerDocument ?? document;
   const fragment = doc.createDocumentFragment();
@@ -5300,17 +5391,26 @@ const renderCalendarMonthDays = (calendar, year, month) => {
     const btn = doc.createElement("button");
     btn.type = "button";
     btn.setAttribute("role", "gridcell");
-    btn.setAttribute("data-typography-role", "body-l");
+    btn.setAttribute("data-typography-role", cellRole);
     let dayNum;
     if (i < firstWeekday) {
       dayNum = daysInPrevMonth - firstWeekday + i + 1;
+      btn.classList.add("is-outside");
+      btn.dataset.outsideMonth = "true";
       btn.disabled = true;
     } else if (i >= firstWeekday + daysInMonth) {
       dayNum = i - firstWeekday - daysInMonth + 1;
+      btn.classList.add("is-outside");
+      btn.dataset.outsideMonth = "true";
       btn.disabled = true;
     } else {
       dayNum = i - firstWeekday + 1;
       btn.dataset.day = String(dayNum);
+      if (isCurrentMonth && dayNum === todayDate) {
+        btn.classList.add("is-today");
+        btn.dataset.today = "true";
+        btn.setAttribute("aria-current", "date");
+      }
     }
     btn.textContent = String(dayNum);
     fragment.appendChild(btn);
@@ -5590,6 +5690,18 @@ const bindComponentInteractions = (root, options = {}) => {
       return;
     }
     if (target.matches(".tui-titlebar__action, .tui-titlebar__pane-action, .tui-titlebar__pane-leading-action")) {
+      if (target.dataset.action === "maximize") {
+        const frame = target.closest("[data-window-frame], .tui-semi-modal__panel, .tui-dialog__panel, [role=\"dialog\"]");
+        if (frame) {
+          const next = frame.dataset.windowMaximized !== "true";
+          frame.dataset.windowMaximized = String(next);
+          target.setAttribute("aria-pressed", String(next));
+          target.setAttribute("aria-label", next ? "还原" : "最大化");
+          target.setAttribute("title", next ? "还原" : "最大化");
+          onStatus(`Titlebar · ${next ? "已全屏最大化（无圆角）" : "已还原窗口"}`);
+          return;
+        }
+      }
       const scope = target.matches(".tui-titlebar__pane-leading-action") ? "Main Content · " : target.matches(".tui-titlebar__pane-action") ? "Main Detail · " : "";
       onStatus(`Titlebar · ${scope}${target.dataset.action ?? "action"}`);
       return;
@@ -6825,13 +6937,15 @@ function renderCheckboxCard(options = {}) {
     label = "我的日历",
     checked = false,
     disabled = false,
+    checkedColor,
     className = ""
   } = options;
 
   const checkboxMarkup = renderHtmlComponent("checkbox", {
     label: "",
     checked: Boolean(checked),
-    disabled: Boolean(disabled)
+    disabled: Boolean(disabled),
+    ...(checkedColor ? { checkedColor } : {})
   });
   const deleteButtonMarkup = renderHtmlComponent("button", {
     mode: "icon",
@@ -6904,20 +7018,34 @@ function renderScheduleCard(options = {}) {
     status = "organized",
     colorIndex = 0,
     timeLabel = "",
+    startTime = "",
+    view = "default",
     compact = false,
     className = "",
     extraAttrs = ""
   } = options;
 
+  const isMonth = view === "month";
   const validStatus = ["organized", "shared", "cancelled", "expired"].includes(status) ? status : "organized";
   const resolvedColor = ((Number(colorIndex) || 0) % 8 + 8) % 8;
   const classes = [
     "tui-block-card",
     "tui-block-schedule-card",
     `is-${validStatus}`,
+    isMonth ? "is-month" : "",
     compact ? "is-compact" : "",
     className
   ].filter(Boolean).join(" ");
+
+  const titleAttr = [title, location, organizer, timeLabel || startTime].filter(Boolean).join(" · ");
+
+  if (isMonth) {
+    const timeText = startTime || (timeLabel ? String(timeLabel).split(/[–\-]/)[0].trim() : "");
+    const timeMarkup = timeText
+      ? `<span class="tui-block-schedule-card__time" data-typography-role="body-m">${escapeHtml(timeText)}</span>`
+      : "";
+    return `<button type="button" class="${escapeHtml(classes)}" data-block="card" data-card-type="schedule" data-schedule-view="month" data-schedule-id="${escapeHtml(id)}" data-schedule-status="${escapeHtml(validStatus)}" data-color-index="${resolvedColor}" title="${escapeHtml(titleAttr)}"${extraAttrs}><span class="tui-block-schedule-card__inner">${timeMarkup}<strong class="tui-block-schedule-card__title" data-typography-role="subtitle-m">${escapeHtml(title)}</strong></span></button>`;
+  }
 
   const locationMarkup = location
     ? `<span class="tui-block-schedule-card__location" data-typography-role="body-m">${escapeHtml(location)}</span>`
@@ -6925,7 +7053,6 @@ function renderScheduleCard(options = {}) {
   const organizerMarkup = organizer
     ? `<span class="tui-block-schedule-card__organizer" data-typography-role="body-m">${escapeHtml(organizer)}</span>`
     : "";
-  const titleAttr = [title, location, organizer, timeLabel].filter(Boolean).join(" · ");
 
   return `<button type="button" class="${escapeHtml(classes)}" data-block="card" data-card-type="schedule" data-schedule-id="${escapeHtml(id)}" data-schedule-status="${escapeHtml(validStatus)}" data-color-index="${resolvedColor}" title="${escapeHtml(titleAttr)}"${extraAttrs}><span class="tui-block-schedule-card__inner"><strong class="tui-block-schedule-card__title" data-typography-role="subtitle-m">${escapeHtml(title)}</strong>${locationMarkup}${organizerMarkup}</span></button>`;
 }

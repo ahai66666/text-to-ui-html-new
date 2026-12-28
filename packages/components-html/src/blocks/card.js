@@ -117,13 +117,15 @@ export function renderCheckboxCard(options = {}) {
     label = "我的日历",
     checked = false,
     disabled = false,
+    checkedColor,
     className = ""
   } = options;
 
   const checkboxMarkup = renderHtmlComponent("checkbox", {
     label: "",
     checked: Boolean(checked),
-    disabled: Boolean(disabled)
+    disabled: Boolean(disabled),
+    ...(checkedColor ? { checkedColor } : {})
   });
   const deleteButtonMarkup = renderHtmlComponent("button", {
     mode: "icon",
@@ -196,20 +198,34 @@ export function renderScheduleCard(options = {}) {
     status = "organized",
     colorIndex = 0,
     timeLabel = "",
+    startTime = "",
+    view = "default",
     compact = false,
     className = "",
     extraAttrs = ""
   } = options;
 
+  const isMonth = view === "month";
   const validStatus = ["organized", "shared", "cancelled", "expired"].includes(status) ? status : "organized";
   const resolvedColor = ((Number(colorIndex) || 0) % 8 + 8) % 8;
   const classes = [
     "tui-block-card",
     "tui-block-schedule-card",
     `is-${validStatus}`,
+    isMonth ? "is-month" : "",
     compact ? "is-compact" : "",
     className
   ].filter(Boolean).join(" ");
+
+  const titleAttr = [title, location, organizer, timeLabel || startTime].filter(Boolean).join(" · ");
+
+  if (isMonth) {
+    const timeText = startTime || (timeLabel ? String(timeLabel).split(/[–\-]/)[0].trim() : "");
+    const timeMarkup = timeText
+      ? `<span class="tui-block-schedule-card__time" data-typography-role="body-m">${escapeHtml(timeText)}</span>`
+      : "";
+    return `<button type="button" class="${escapeHtml(classes)}" data-block="card" data-card-type="schedule" data-schedule-view="month" data-schedule-id="${escapeHtml(id)}" data-schedule-status="${escapeHtml(validStatus)}" data-color-index="${resolvedColor}" title="${escapeHtml(titleAttr)}"${extraAttrs}><span class="tui-block-schedule-card__inner">${timeMarkup}<strong class="tui-block-schedule-card__title" data-typography-role="subtitle-m">${escapeHtml(title)}</strong></span></button>`;
+  }
 
   const locationMarkup = location
     ? `<span class="tui-block-schedule-card__location" data-typography-role="body-m">${escapeHtml(location)}</span>`
@@ -217,7 +233,6 @@ export function renderScheduleCard(options = {}) {
   const organizerMarkup = organizer
     ? `<span class="tui-block-schedule-card__organizer" data-typography-role="body-m">${escapeHtml(organizer)}</span>`
     : "";
-  const titleAttr = [title, location, organizer, timeLabel].filter(Boolean).join(" · ");
 
   return `<button type="button" class="${escapeHtml(classes)}" data-block="card" data-card-type="schedule" data-schedule-id="${escapeHtml(id)}" data-schedule-status="${escapeHtml(validStatus)}" data-color-index="${resolvedColor}" title="${escapeHtml(titleAttr)}"${extraAttrs}><span class="tui-block-schedule-card__inner"><strong class="tui-block-schedule-card__title" data-typography-role="subtitle-m">${escapeHtml(title)}</strong>${locationMarkup}${organizerMarkup}</span></button>`;
 }

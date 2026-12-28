@@ -135,6 +135,10 @@
   grid-template-columns: var(--layout-sidebar-width, 240px) var(--layout-secondary-pane-width, 360px) minmax(500px, 1fr);
 }
 
+.tui-pattern-runtime:has(> .tui-pattern-runtime__global-title > .tui-pattern-runtime__title-segments) > .tui-pattern-runtime__pane-grid > .tui-pattern-runtime__pane {
+  grid-template-rows: minmax(0, 1fr);
+}
+
 .tui-pattern-runtime:has(> .tui-pattern-runtime__global-title > .tui-pattern-runtime__title-segments) > .tui-pattern-runtime__pane-grid > .tui-pattern-runtime__pane > .tui-pattern-runtime__pane-title {
   display: none;
 }
@@ -266,6 +270,8 @@
    top rhythm. Its scroll body ends flush with the pane so the collection can
    define its own bottom edge. */
 [data-pattern="pattern-b-three-pane"] .tui-pattern-runtime__pane[data-tui-pane-role="secondary-list"] > .tui-pattern-runtime__scroll-body {
+  display: flex;
+  flex-direction: column;
   padding-inline: var(--layout-secondary-list-card-inset-x, var(--space-5, 16px));
   padding-block-start: var(--space-3, 8px);
   padding-block-end: var(--space-0, 0px);
