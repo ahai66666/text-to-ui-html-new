@@ -29,7 +29,7 @@
   --switch-height: var(--size-6);
   --switch-width: var(--size-11);
   --height-badge: var(--size-7);
-  --height-progress: var(--size-3);
+  --height-progress: var(--size-1);
   --size-avatar-sm: var(--size-9);
   --size-avatar-md: var(--size-11);
   --height-pagination-item: var(--size-9);
@@ -48,6 +48,7 @@
   --height-list-item: var(--size-11);
   --height-list-item-single-line: var(--size-13);
   --height-list-item-double-line: var(--size-14);
+  /* Three-line List Item reserves an 80px row for title, description and supporting text. */
   --height-list-item-triple-line: var(--size-17);
   --height-list-heading: var(--size-11);
   --height-tree-item: var(--size-11);
@@ -76,5 +77,6 @@
   --width-modal-sm: 480px;
   --width-modal-md: 640px;
   --width-modal-lg: 800px;
+  --width-modal-xl: 1110px;
   --width-dialog: 400px;
 }

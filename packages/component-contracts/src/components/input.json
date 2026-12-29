@@ -5,7 +5,9 @@
     "default",
     "error",
     "disabled",
-    "tag-entry"
+    "tag-entry",
+    "underline-text",
+    "underline-people"
   ],
   "states": [
     "default",

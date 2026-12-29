@@ -1,6 +1,6 @@
 # 新建页面任务流程：优先复用组件，缺失时独立创建
 
-适用于本 Skill 生成的所有 HTML 页面，包括第一版预览。页面、组件和运行样式分别存放，其他模型先设计页面参数，缺失业务能力时另写独立模块和样式。
+仅用于底层 Blueprint 和 bindings 的开发调试。普通新页面按 [消费输入](../consumer-input.md) 和 [离线交付](../offline-delivery.md) 生成。下表中的 index.html 是开发宿主。
 
 ## 固定文件职责
 
@@ -101,7 +101,7 @@ node "<RULES_ROOT>/scripts/generate-compliant-page.mjs" \
 
 ## 6. 查看真实页面
 
-先执行 `node "<RULES_ROOT>/scripts/validate-page-project.mjs" --project "<PROJECT_DIR>" --skill-root "<RULES_ROOT>"`；无浏览器证据只报告源码通过。然后在项目安装可用的 Vite 依赖，构建并打开 HTTP 预览。等待 document.querySelector("#app").__tuiReady，确认 data-tui-ready="ready"，再检查实际布局、主要交互和组件证据。
+低层项目用 `validate-page-project.mjs` 校验源码。日常项目用 `page.mjs build` 和 `page.mjs check`，打开 build 返回的 htmlPath，无需安装 Vite。确认 data-tui-ready="ready" 后再检查实际布局与交互。
 
 完成条件：
 1. index.html 为宿主；页面、组件和样式分别存放，main.js 统一加载 CSS。
@@ -110,8 +110,6 @@ node "<RULES_ROOT>/scripts/generate-compliant-page.mjs" \
 4. 组件实际渲染，主要交互可操作。
 5. 明确报告生成、构建、浏览器和视觉检查各自的完成状态。
 
-## 7. 验收与交接后结束
+## 7. 交付 HTML 工程
 
-源码、构建和浏览器验收分别记录；视觉结果如未验证，应明确写为 pending。必需证据通过后，运行 `node "<RULES_ROOT>/scripts/html-handoff.mjs" create --project "<PROJECT_DIR>" --url "<preview-url>" --evidence "<relative-validation-evidence.json>"`，保留组件、样式与页面依赖摘要，HTML 流程结束。
-
-只有用户要求导入画板时，才将已确认页面与 html-handoff.json 交给独立的 text-to-ui-pixso；本技能不执行导入阶段。
+分别记录源码、构建、浏览器和视觉检查结果，保留未验证项说明。交付完整工程及实际可打开的 HTML 入口。画板导入由独立技能处理。

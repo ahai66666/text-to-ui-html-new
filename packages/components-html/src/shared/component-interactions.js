@@ -306,7 +306,8 @@ export const bindComponentInteractions = (root, options = {}) => {
       onStatus(`导航 · ${sidebarSubmenuItem.textContent.trim()}`);
       return;
     }
-    const isAdvancedMenuInteraction = event.target.closest?.(".tui-advanced-menu__trigger, .tui-advanced-menu__item");
+    // Dropdown triggers read the current open state before closing sibling menus.
+    const isAdvancedMenuInteraction = event.target.closest?.(".tui-advanced-menu__trigger, .tui-advanced-menu__item, .tui-split-button__trigger, .tui-button-dropdown__trigger");
     const isInputTagEntryInteraction = event.target.closest?.("[data-input-tag-entry]");
     if (isInputTagEntryInteraction && !event.target.closest?.(".tui-select")) return;
     if (root.contains(event.target) && !event.target.closest(".tui-attachment__actions") && !isAdvancedMenuInteraction) closeMenus();
@@ -962,7 +963,7 @@ export const bindComponentInteractions = (root, options = {}) => {
   };
 
   const onInput = (event) => {
-    const input = event.target.closest(".tui-search input, .tui-field__control input, .tui-textarea textarea, .tui-generated--field input, .tui-generated--field textarea, .tui-input-otp__cell, .tui-slider input, .tui-color-picker__track, .tui-color-picker__hex-input, .tui-combobox__input, .tui-number-selector input");
+    const input = event.target.closest(".tui-search input, .tui-field__control input, .tui-textarea textarea, .tui-generated--field input, .tui-generated--field textarea, .tui-slider input, .tui-color-picker__track, .tui-color-picker__hex-input, .tui-combobox__input, .tui-number-selector input");
     if (!input || !root.contains(input)) return;
     const search = input.closest(".tui-search");
     const clear = search?.querySelector("[data-slot=clear]");
@@ -972,10 +973,6 @@ export const bindComponentInteractions = (root, options = {}) => {
       const advanced = Boolean(search.querySelector("[data-slot=advanced-search]"));
       search.dataset.state = input.value ? "typing" : "focus";
       search.dataset.variant = scoped ? (advanced ? "scoped-advanced-search" : "scoped-search") : (advanced ? "advanced-search" : "default");
-    }
-    if (input.matches(".tui-input-otp__cell") && input.value) {
-      const cells = [...input.closest(".tui-input-otp__cells")?.querySelectorAll(".tui-input-otp__cell") ?? []];
-      cells[cells.indexOf(input) + 1]?.focus();
     }
     if (input.matches(".tui-combobox__input")) {
       const component = input.closest(".tui-combobox");

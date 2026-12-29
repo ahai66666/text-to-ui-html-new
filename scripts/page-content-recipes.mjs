@@ -28,7 +28,7 @@ export const validatePageContentRecipes = (recipes, { blueprint, bindings, compo
       if (recipe.region !== group.region) errors.push(`${prefix}.region must equal content group region '${group.region}'`);
     }
     if (!recipe.compositionId || (compositionIds && !compositionIds.has(recipe.compositionId))) errors.push(`${prefix}.compositionId must name a rendered composition group`);
-    if (!['registered-composition', 'page-composite', 'content-composition'].includes(recipe.kind)) errors.push(`${prefix}.kind must be registered-composition or page-composite`);
+    if (!['registered-composition', 'page-composite', 'block-composition', 'content-composition'].includes(recipe.kind)) errors.push(`${prefix}.kind must declare a supported composition kind`);
     if (recipe.entityId && !blueprint?.dataEntities?.some((entity) => entity.id === recipe.entityId)) errors.push(`${prefix}.entityId '${recipe.entityId}' is not declared by pageBlueprint`);
     if (recipe.bindingIds !== undefined && !nonEmptyStrings(recipe.bindingIds)) errors.push(`${prefix}.bindingIds must be a non-empty string array when supplied`);
     for (const bindingId of recipe.bindingIds ?? []) {

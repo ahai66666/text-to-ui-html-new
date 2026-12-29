@@ -1,13 +1,13 @@
 # 消费输入 v1
 
-读取本文件一次，再按需 describe 当前组件。查询结构：`consumer.mjs list|find|describe`；使用 `describe toolbar-icon-action --context toolbar-action` 区分有歧义的工具栏按钮。
+按任务读取相关章节。查询结构：`consumer.mjs list|find|describe`；使用 `describe toolbar-icon-action --context toolbar-action` 区分有歧义的工具栏按钮。
 
 ## 源码、Mock 与中英文
 
 - `page-input.json` 声明页面、组件和交互。业务源码写入 `src/`。应用入口为 `src/main.js`，页面业务放 `src/pages/<页面 ID>/`，独立区域放该页的 `components/`。入口负责装配和跨区域协调。同构列表及菜单使用一份模板与稳定业务 ID。素材放 `src/assets/uploads/`。
 - 页面通过返回 Promise 的服务读取业务记录。页面专用服务放 `src/pages/<页面 ID>/api/`，跨页服务放 `src/api/`；Mock 放在对应的 `api/mock/` 并由服务层导入。接口形状、筛选、分页和错误反馈与真实接入约定一致。UI 配置留在所属模块。业务记录和静态配置分开维护。
 - 单语言默认直接写中文。需要中英文时初始化加 `--i18n`，在 `src/i18n/locales/zh-cn.js` 和 `en.js` 维护成对的 `msg.页面.分类.语义` 键。界面文案、可访问名称与封闭枚举调用 `t()`，语言变化时更新原页面。记录标题、姓名及描述照服务返回原值渲染；如项目明示需要双语业务记录，由服务按语言选择数据。语言切换控件按需求提供。
-- 运行文件由 build 写入 `public/library/`。跑完 build 后从正式入口检查功能。可参考 [双语示例](../examples/coremail-inbox/) 和 [构建与交付](offline-delivery.md)。
+- 运行文件由 build 写入 `public/library/`。跑完 build 后从正式入口检查功能。可参考 示例包中的 `coremail-inbox/` 和 [构建与交付](offline-delivery.md)。
 
 ## 页面输入
 
@@ -43,9 +43,13 @@ page-input.json 顶层：
 
 重复组件使用同一接口，不重复读取。describe 支持 --since <状态.json> 和 --write-state <状态.json>，按组件、context、读取深度及源版本判定变化；缓存仅供仍持有旧接口正文的对话/交接复用。已有页面局部修改只查询受影响 ID，使用 `page.mjs build --revision` 继承已生成的结构；布局变化时重新 discover 并用普通 `page.mjs build`。
 
-Accordion/Collapsible 使用 title、detail、expanded、contentId、disabled、state；label 是 title 的兼容别名，title 优先。展开内容用 content 文本插槽，label/description 文本插槽分别对应标题/说明；不同时重复填写同一字段和插槽。需要内部复杂控件时使用声明业务模块。旧 Accordion 的 size、unfocus 不再作为已支持参数，迁移时移除 size，将 unfocus 换成 default。身份标记仍在 button 子节点。
+Accordion 的带背景样式传 `filled: true`，邮件分组传 `options.filled: true`。Accordion/Collapsible 使用 title、detail、expanded、contentId、disabled、state；label 是 title 的兼容别名，title 优先。展开内容用 content 文本插槽，label/description 文本插槽分别对应标题/说明；不同时重复填写同一字段和插槽。需要内部复杂控件时使用声明业务模块。旧 Accordion 的 size、unfocus 不再作为已支持参数，迁移时移除 size，将 unfocus 换成 default。身份标记仍在 button 子节点。
 
 ## 节点
+
+用 `discover-page.mjs --task "<任务>" --block <ID> --block-only` 获取放置位置与示例。将 `card`、`grouped-mail-list`、`collapsible-navigation-group`、`icon-button-group` 节点放入返回窗格的 `groups[].children[]`。用唯一 ID，业务事件由父分组模块绑定。两级导航的折叠组单独放在中间滚动分组。结构型的 `primary-navigation-sidebar` 直接提供导航分组，`titlebar-action-overflow` 提供顶层动作，由 Pattern 组织。
+
+邮件卡片可写 `{"id":"mail-1","block":"card","options":{"type":"mail","sender":"林晓","subject":"评审"}}`。组合列表用 `list-card` 的 `items`。下拉按钮用 `use` 别名 `icon-text-dropdown` 或 `split-dropdown`，不要重复填写固定的 mode。底线输入用 `input` 的 `variant` 值 `underline-text` 或 `underline-people`。
 
 组件：`{"id":"save","use":"button","context":"page-primary-action","options":{"label":"保存"},"behavior":"save"}`。
 
@@ -63,7 +67,7 @@ Accordion/Collapsible 使用 title、detail、expanded、contentId、disabled、
 
 需要改变整页标题尺寸时填写 `titlebarSize: "medium" | "large" | "xlarge"`；默认由场景提供，small 留给独立 Secondary Page。
 
-Pattern B 的当前对象级操作优先写在顶层，例如 `"detailActions": [{"id":"delete","label":"删除","icon":"action/delete","behavior":"delete-current"}]`。在 interactions 中定义 delete-current；这个触发点无需再填 triggers。用 `find "<用途>" --pattern pattern-b-three-pane --region main-detail --scope detail-action` 查组合。
+Pattern A 主区和 Pattern B 的当前对象级操作优先写在顶层，例如 `"detailActions": [{"id":"delete","label":"删除","icon":"action/delete","behavior":"delete-current"}]`。在 interactions 中定义 delete-current；这个触发点无需再填 triggers。用 `find "<用途>" --pattern pattern-b-three-pane --region main-detail --scope detail-action` 查组合。
 
 程序把动作放进右侧 Titlebar，并统一动作样式、保留溢出菜单和系统窗口控件。正文分组内操作仍留在正文。已有显式 Titlebar 插槽可继续使用，不能与 detailActions 重复：
 

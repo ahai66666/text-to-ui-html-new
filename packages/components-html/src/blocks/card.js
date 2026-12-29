@@ -1,6 +1,7 @@
 import { icon } from "../shared/core-icon.js";
 import { escapeHtml } from "../shared/core-escapeHtml.js";
-import { renderHtmlComponent } from "../registry.js";
+import { render as renderCheckboxComponent } from "../checkbox/index.js";
+import { render as renderButtonComponent } from "../button/index.js";
 
 const LOCK_ICON_SVG = '<svg class="tui-icon tui-icon--regular" data-icon-size="16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="1" fill="none" stroke="currentColor"/></svg>';
 
@@ -77,7 +78,7 @@ export function renderMailCard(options = {}) {
   if (important) statusIcons.push(`<span class="tui-block-mail-card__status-icon is-important" title="重要邮件" aria-label="重要邮件">${icon("action/mark-important", "", { size: 16 })}</span>`);
 
   const selectionMarkup = multiSelect
-    ? `<div class="tui-block-mail-card__selection">${renderHtmlComponent("checkbox", { label: "", checked: Boolean(checked), disabled: Boolean(disabled) })}</div>`
+    ? `<div class="tui-block-mail-card__selection">${renderCheckboxComponent({ label: "", checked: Boolean(checked), disabled: Boolean(disabled) })}</div>`
     : "";
 
   const subjectLeadingCjkBracket = /^[【\[（]/.test(String(subject));
@@ -121,13 +122,13 @@ export function renderCheckboxCard(options = {}) {
     className = ""
   } = options;
 
-  const checkboxMarkup = renderHtmlComponent("checkbox", {
+  const checkboxMarkup = renderCheckboxComponent({
     label: "",
     checked: Boolean(checked),
     disabled: Boolean(disabled),
     ...(checkedColor ? { checkedColor } : {})
   });
-  const deleteButtonMarkup = renderHtmlComponent("button", {
+  const deleteButtonMarkup = renderButtonComponent({
     mode: "icon",
     variant: "ghost",
     size: "small",
@@ -186,7 +187,7 @@ export const DEFAULT_SCHEDULE_CARD_ITEMS = Object.freeze([
 /**
  * 渲染「卡片」Block 中的日程卡片变体（card / type="schedule"）。
  * 内容：日程标题（最多 3 行，随高度逐级折叠至 2 行 → 1 行）、会议地址、发起会议人。
- * Gap 0px，内边距上下 14px、左右 16px；外边距左/上/下 2px、右 12px；无左侧竖线。
+ * Gap 4px，内边距上下 4px、左右 8px；外边距左/上/下 2px、右 12px；无左侧竖线。
  * 状态：organized（我发起）| shared（别人分享）| cancelled（已取消）| expired（已过期），支持 8 色循环（colorIndex 0–7，默认 0 浅蓝）。
  */
 export function renderScheduleCard(options = {}) {

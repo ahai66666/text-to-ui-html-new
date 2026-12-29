@@ -28,7 +28,6 @@ import { render as render_avatar } from "./avatar/index.js";
 import { render as render_badge } from "./badge/index.js";
 import { render as render_status_tag } from "./status-tag/index.js";
 import { render as render_table } from "./table/index.js";
-import { render as render_data_table } from "./data-table/index.js";
 import { render as render_pagination } from "./pagination/index.js";
 import { render as render_breadcrumb } from "./breadcrumb/index.js";
 import { render as render_progress } from "./progress/index.js";
@@ -47,9 +46,6 @@ import { render as render_popover } from "./popover/index.js";
 import { render as render_hover_card } from "./hover-card/index.js";
 import { render as render_slider } from "./slider/index.js";
 import { render as render_color_picker } from "./color-picker/index.js";
-import { render as render_input_otp } from "./input-otp/index.js";
-import { render as render_kbd } from "./kbd/index.js";
-import { render as render_chart } from "./chart/index.js";
 import { render as render_calendar } from "./calendar/index.js";
 import { render as render_date_picker } from "./date-picker/index.js";
 import { render as render_time_picker } from "./time-picker/index.js";
@@ -94,7 +90,6 @@ export const htmlComponents = {
   "status-tag": render_status_tag,
   "statusTag": render_status_tag,
   "table": render_table,
-  "dataTable": render_data_table,
   "pagination": render_pagination,
   "breadcrumb": render_breadcrumb,
   "progress": render_progress,
@@ -113,9 +108,6 @@ export const htmlComponents = {
   "hover-card": render_hover_card,
   "slider": render_slider,
   "color-picker": render_color_picker,
-  "input-otp": render_input_otp,
-  "kbd": render_kbd,
-  "chart": render_chart,
   "calendar": render_calendar,
   "date-picker": render_date_picker,
   "time-picker": render_time_picker,

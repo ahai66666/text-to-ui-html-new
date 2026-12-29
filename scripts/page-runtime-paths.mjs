@@ -7,3 +7,17 @@ export const pageRuntimePaths = new Map([
   ["@text-to-ui/pattern-runtime", "components/_runtime/packages/pattern-runtime/src/index.js"],
   ["@text-to-ui/pattern-runtime/styles.css", "components/_runtime/packages/pattern-runtime/src/styles.css"]
 ]);
+
+// Required by every generated page, including those from the compact ZIP.
+export const pageRuntimeEntries = Object.freeze([
+    "packages/components-html/src/color-references/index.js",
+    "packages/components-html/src/shared/disclosure-behavior.js",
+    "packages/components-html/src/shared/sidebar-behavior.js",
+    "packages/components-html/src/runtime.js", "packages/components-html/src/input/behavior.js",
+    "packages/components-html/src/titlebar-overflow.js",
+    "packages/components-html/src/shared/component-interactions.js",
+    "packages/components-html/src/styles.css",
+    "packages/components-html/src/pattern-shell.css", "packages/pattern-runtime/src/index.js",
+    "packages/pattern-runtime/src/styles.css", "packages/tokens/src/index.css",
+    "packages/component-styles/src/index.css"
+  ]);

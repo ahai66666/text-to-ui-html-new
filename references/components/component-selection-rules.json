@@ -1,6 +1,25 @@
 {
   "schemaVersion": 1,
   "optionSchemasByComponent": {
+    "accordion": { "filled": { "type": "boolean", "default": false } },
+    "form-field": {
+      "control": { "enum": ["input", "select", "readonly", "tag-entry"] },
+      "layout": { "type": "string", "enum": ["inline", "stacked"] }
+    },
+    "calendar": {
+      "eventDays": { "type": "array" }
+    },
+    "dropdown-menu": {
+      "items": { "type": "array" },
+      "contacts": { "type": "array" }
+    },
+    "list-card": {
+      "items": { "type": "array", "items": { "type": "object" } },
+      "trailingSlot": { "type": "string" }
+    },
+    "titlebar": {
+      "leadingSelect": { "type": ["boolean", "object"] }
+    },
     "search": {
       "scopeOptions": {
         "type": "array",
@@ -217,6 +236,54 @@
     },
     {
       "capabilities": [
+        "icon-text-dropdown"
+      ],
+      "context": "icon-text-dropdown",
+      "aliases": ["图标文字下拉"],
+      "logicalName": "Button/Primary/Default",
+      "rendererKey": "button",
+      "requiredOptions": {
+        "mode": "icon-text-dropdown",
+        "size": "standard"
+      },
+      "allowedProps": ["label", "icon", "variant", "disabled", "menuItems"],
+      "optionSchemas": {
+        "menuItems": {"type": "array", "items": {"type": "string", "nonEmpty": true}},
+        "variant": {
+          "enum": [
+            "secondary",
+            "secondary-neutral",
+            "ghost"
+          ]
+        }
+      }
+    },
+    {
+      "capabilities": [
+        "split-dropdown"
+      ],
+      "context": "split-dropdown",
+      "aliases": ["分裂下拉"],
+      "logicalName": "Button/Primary/Default",
+      "rendererKey": "button",
+      "requiredOptions": {
+        "mode": "split-dropdown",
+        "size": "standard"
+      },
+      "allowedProps": ["label", "icon", "variant", "disabled", "menuItems", "iconOnly"],
+      "optionSchemas": {
+        "menuItems": {"type": "array", "items": {"type": "string", "nonEmpty": true}},
+        "variant": {
+          "enum": [
+            "secondary",
+            "secondary-neutral",
+            "ghost"
+          ]
+        }
+      }
+    },
+    {
+      "capabilities": [
         "button",
         "destructive-action"
       ],
@@ -228,6 +295,51 @@
         "size": "standard",
         "mode": "text"
       }
+    },
+    {
+      "capabilities": [
+        "main-content-titlebar"
+      ],
+      "context": "main-content-titlebar",
+      "logicalName": "Titlebar/Default",
+      "rendererKey": "titlebar",
+      "requiredOptions": {
+        "layout": "two-column",
+        "segmentRole": "main-content"
+      },
+      "requiredSlot": "main-content-title",
+      "allowedProps": [
+        "label",
+        "paneTitle",
+        "size",
+        "disabled",
+        "state"
+      ],
+      "optionSchemas": {
+        "label": {
+          "type": "string"
+        },
+        "paneTitle": {
+          "type": "string"
+        },
+        "size": {
+          "from": "pattern-titlebar-size"
+        }
+      },
+      "allowedSlots": [
+        "main-detail-actions"
+      ],
+      "slotSchemas": {
+        "main-detail-actions": {
+          "from": "pattern-titlebar-actions"
+        }
+      },
+      "systemManaged": [
+        "showWindowControls",
+        "showLogo",
+        "logoSrc",
+        "logoAlt"
+      ]
     },
     {
       "capabilities": [

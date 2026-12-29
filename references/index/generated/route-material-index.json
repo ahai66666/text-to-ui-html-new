@@ -8,7 +8,7 @@
     },
     {
       "path": "skill-support/references/routes/index.json",
-      "sha256": "4c74853840943eacd88d0ff7d6ba73518e6128b56527f1e9a9563a7fbe50562b"
+      "sha256": "5769577c67f9d1280d511900119e482cda915c61c7ee5162c99f3e210c280a40"
     }
   ],
   "policy": {
@@ -27,7 +27,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "d1a1dd01a5c2f11c4c78590f9c9ba40a4c3fea57556493dbe0a56e4114a86e26",
+      "materialsDigest": "e882ba79854d195ef9784c47060ccced713c7734737ef990766ebe9f1fa7e7a7",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -51,7 +51,7 @@
           "path": "skill-support/assets/design-system/titlebar-scene-contracts.json",
           "role": "titlebar-scene-contract",
           "required": true,
-          "sha256": "56c53568f289e221dc8084f2377a5ee74b3ac6076e5146ae18ec1725b42c2565"
+          "sha256": "1f316887b121b284d8eedd63b94ae8ba0a1244b6f824969348bab99e2bbf1f23"
         },
         {
           "path": "skill-support/assets/icons/icon-aliases.json",
@@ -69,7 +69,7 @@
           "path": "skill-support/references/components/component-selection-rules.json",
           "role": "component-selection-rules",
           "required": true,
-          "sha256": "e0ced3b848d01ea8d0dd977410fed4ca7b3200495dd29fbf91c8306066090378"
+          "sha256": "6c370d8677a0b5bec23dd920df9c49d94b4e5b507622787e7a9ae3c361febc8a"
         },
         {
           "path": "skill-support/references/components/local-component-delivery.md",
@@ -99,19 +99,19 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "4a479dee70c30b32e3d1d55802ab65df2e555ee4e8335ae21b8c7a47e5dfa9c9"
+          "sha256": "ce069215addeb2dd475239d9ff571a867a75eaaa1f53199697738c7cf88e119a"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
+          "sha256": "f04cdf8817c478dd9899289873b1f7a4f43c700a8919c4f09252c82b5af71978"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
+          "sha256": "3948edd0c610fe1a1d410bfbac09f3a0e99794b0353163f4cc7b895552111297"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -135,25 +135,25 @@
           "path": "skill-support/references/requirement-spec.md",
           "role": "requirement-contract",
           "required": true,
-          "sha256": "75d6b6c95c4a85a3d9a5c13ae51c40d4fc4c2e2e321f695319b414ed19c3cb31"
+          "sha256": "63e6c55270de72d62fe109b144c7e377ce92ae1828f920bd95b5efe921c4d3cf"
         },
         {
           "path": "skill-support/references/resource-workflow.md",
           "role": "stage-resource-workflow",
           "required": true,
-          "sha256": "38f849f2e275b83bffc527bc8c79f980e124ec475ff604176a8db649d79e725f"
+          "sha256": "404344bb1b82088fcf64c3eeef1186fcae270968a83175c0e0ccf3675dbacc5e"
         },
         {
           "path": "skill-support/references/resources/source.json",
           "role": "resource-source-manifest",
           "required": true,
-          "sha256": "790bd845295b96e4c4ed8ae6f143eb04b090d47eecdbd25737ea51b2c223a4e5"
+          "sha256": "dc3483d9b03e7a24eb81f549c870c415aef6ba9894eaf1576d43723c72f56c94"
         },
         {
           "path": "skill-support/references/routes/new-page.md",
           "role": "route-reference",
           "required": true,
-          "sha256": "43ad38df17f7c1e817a51ce63e634c6d1ad10b679d9c892325e41ca0afe86b84"
+          "sha256": "0a9c66b341f11c3ef741a411aea2b850b377eae7f8af718f61639be8bb969321"
         },
         {
           "path": "skill-support/references/workflows/fast-preview.md",
@@ -166,7 +166,7 @@
     "micro-revision": {
       "id": "micro-revision",
       "dynamicMaterials": [],
-      "materialsDigest": "44e2e59bd7c1b73af898992a32f9f5c67252f03fcf67424bafc31a2c518ed740",
+      "materialsDigest": "074e5d1355f7032b3e9a46112cab90d484e05bff6d7bd7fa386d0fa8c472cfee",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -196,7 +196,7 @@
           "path": "skill-support/references/components/component-selection-rules.json",
           "role": "component-selection-rules",
           "required": true,
-          "sha256": "e0ced3b848d01ea8d0dd977410fed4ca7b3200495dd29fbf91c8306066090378"
+          "sha256": "6c370d8677a0b5bec23dd920df9c49d94b4e5b507622787e7a9ae3c361febc8a"
         },
         {
           "path": "skill-support/references/components/source-resolution.md",
@@ -208,7 +208,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
+          "sha256": "f04cdf8817c478dd9899289873b1f7a4f43c700a8919c4f09252c82b5af71978"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -226,32 +226,32 @@
           "path": "skill-support/references/requirement-spec.md",
           "role": "requirement-contract",
           "required": true,
-          "sha256": "75d6b6c95c4a85a3d9a5c13ae51c40d4fc4c2e2e321f695319b414ed19c3cb31"
+          "sha256": "63e6c55270de72d62fe109b144c7e377ce92ae1828f920bd95b5efe921c4d3cf"
         },
         {
           "path": "skill-support/references/resource-workflow.md",
           "role": "stage-resource-workflow",
           "required": true,
-          "sha256": "38f849f2e275b83bffc527bc8c79f980e124ec475ff604176a8db649d79e725f"
+          "sha256": "404344bb1b82088fcf64c3eeef1186fcae270968a83175c0e0ccf3675dbacc5e"
         },
         {
           "path": "skill-support/references/resources/source.json",
           "role": "resource-source-manifest",
           "required": true,
-          "sha256": "790bd845295b96e4c4ed8ae6f143eb04b090d47eecdbd25737ea51b2c223a4e5"
+          "sha256": "dc3483d9b03e7a24eb81f549c870c415aef6ba9894eaf1576d43723c72f56c94"
         },
         {
           "path": "skill-support/references/routes/micro-revision.md",
           "role": "route-reference",
           "required": true,
-          "sha256": "fab2fe82c2566329f21ffb5e70fc70e909cc52ae97b49ce2a68859dfa3fdc1c8"
+          "sha256": "cc4b98e9eed228aa0b21c760ee5c14e81cd5d0762abe092d83e5f05a103c6745"
         }
       ]
     },
     "skill-maintenance": {
       "id": "skill-maintenance",
       "dynamicMaterials": [],
-      "materialsDigest": "40d04226dc5a0ccf1a1fa620f1f8b52e0e07a43223e47fa3befadbad088c8e0b",
+      "materialsDigest": "a89e5d825c29d3be7f0f8cee942888d4226d58c4923277070ec70996ef68ad5a",
       "materials": [
         {
           "path": "packages/tokens/src/token-runtime-map.json",
@@ -263,7 +263,7 @@
           "path": "scripts/workflow-policy.mjs",
           "role": "workflow-policy",
           "required": true,
-          "sha256": "2ff2ad9cfd8147394fc9fceb882070f366694670903a258833e6c15a398bf848"
+          "sha256": "bfe9bbfda333db571e7ccc121beb3e9c5711a2c64419aeb7f69cf875bb3d1b9b"
         },
         {
           "path": "skill-support/assets/design-system/pattern-contracts.json",
@@ -287,7 +287,7 @@
           "path": "skill-support/references/components/component-selection-rules.json",
           "role": "component-selection-rules",
           "required": true,
-          "sha256": "e0ced3b848d01ea8d0dd977410fed4ca7b3200495dd29fbf91c8306066090378"
+          "sha256": "6c370d8677a0b5bec23dd920df9c49d94b4e5b507622787e7a9ae3c361febc8a"
         },
         {
           "path": "skill-support/references/components/source-resolution.md",
@@ -299,7 +299,7 @@
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
+          "sha256": "f04cdf8817c478dd9899289873b1f7a4f43c700a8919c4f09252c82b5af71978"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -311,25 +311,25 @@
           "path": "skill-support/references/requirement-spec.md",
           "role": "requirement-contract",
           "required": true,
-          "sha256": "75d6b6c95c4a85a3d9a5c13ae51c40d4fc4c2e2e321f695319b414ed19c3cb31"
+          "sha256": "63e6c55270de72d62fe109b144c7e377ce92ae1828f920bd95b5efe921c4d3cf"
         },
         {
           "path": "skill-support/references/resource-workflow.md",
           "role": "stage-resource-workflow",
           "required": true,
-          "sha256": "38f849f2e275b83bffc527bc8c79f980e124ec475ff604176a8db649d79e725f"
+          "sha256": "404344bb1b82088fcf64c3eeef1186fcae270968a83175c0e0ccf3675dbacc5e"
         },
         {
           "path": "skill-support/references/resources/source.json",
           "role": "resource-source-manifest",
           "required": true,
-          "sha256": "790bd845295b96e4c4ed8ae6f143eb04b090d47eecdbd25737ea51b2c223a4e5"
+          "sha256": "dc3483d9b03e7a24eb81f549c870c415aef6ba9894eaf1576d43723c72f56c94"
         },
         {
           "path": "skill-support/references/routes/skill-maintenance.md",
           "role": "route-reference",
           "required": true,
-          "sha256": "4a97f24e84277e5dbaab90d914dfddc931a750073dffb310a82b393afbf5ab5c"
+          "sha256": "1302e94fec27cbd8d2c974a58e04f65712f4a57a811edcb8b32a4a9a22360884"
         }
       ]
     },
@@ -342,7 +342,7 @@
         "selected-component-contracts",
         "selected-component-runtime"
       ],
-      "materialsDigest": "293ec5ba20554c4ea01053c1700340cb9bfe758f1197b6dcfd5e7da1fc84ea53",
+      "materialsDigest": "1cf2b413ef49c8819db3d7bce3df517a2a18b300bb5cd69a0a89d9bdc9198bc9",
       "materials": [
         {
           "path": "packages/pattern-runtime/README.md",
@@ -366,7 +366,7 @@
           "path": "skill-support/assets/design-system/titlebar-scene-contracts.json",
           "role": "titlebar-scene-contract",
           "required": true,
-          "sha256": "56c53568f289e221dc8084f2377a5ee74b3ac6076e5146ae18ec1725b42c2565"
+          "sha256": "1f316887b121b284d8eedd63b94ae8ba0a1244b6f824969348bab99e2bbf1f23"
         },
         {
           "path": "skill-support/assets/icons/icon-aliases.json",
@@ -384,7 +384,7 @@
           "path": "skill-support/references/components/component-selection-rules.json",
           "role": "component-selection-rules",
           "required": true,
-          "sha256": "e0ced3b848d01ea8d0dd977410fed4ca7b3200495dd29fbf91c8306066090378"
+          "sha256": "6c370d8677a0b5bec23dd920df9c49d94b4e5b507622787e7a9ae3c361febc8a"
         },
         {
           "path": "skill-support/references/components/local-component-delivery.md",
@@ -414,19 +414,19 @@
           "path": "skill-support/references/html-output-rules.md",
           "role": "dynamic-output-contract",
           "required": true,
-          "sha256": "4a479dee70c30b32e3d1d55802ab65df2e555ee4e8335ae21b8c7a47e5dfa9c9"
+          "sha256": "ce069215addeb2dd475239d9ff571a867a75eaaa1f53199697738c7cf88e119a"
         },
         {
           "path": "skill-support/references/index/generated/resource-index.json",
           "role": "focused-resource-index",
           "required": true,
-          "sha256": "5f6924435c36f37f64bfce1cdf32fa6dd95e1557fd888516a428f2098c858c48"
+          "sha256": "f04cdf8817c478dd9899289873b1f7a4f43c700a8919c4f09252c82b5af71978"
         },
         {
           "path": "skill-support/references/index/task-routes.source.json",
           "role": "task-route-registry",
           "required": true,
-          "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
+          "sha256": "3948edd0c610fe1a1d410bfbac09f3a0e99794b0353163f4cc7b895552111297"
         },
         {
           "path": "skill-support/references/layouts/html-layout-routing.md",
@@ -450,25 +450,25 @@
           "path": "skill-support/references/requirement-spec.md",
           "role": "requirement-contract",
           "required": true,
-          "sha256": "75d6b6c95c4a85a3d9a5c13ae51c40d4fc4c2e2e321f695319b414ed19c3cb31"
+          "sha256": "63e6c55270de72d62fe109b144c7e377ce92ae1828f920bd95b5efe921c4d3cf"
         },
         {
           "path": "skill-support/references/resource-workflow.md",
           "role": "stage-resource-workflow",
           "required": true,
-          "sha256": "38f849f2e275b83bffc527bc8c79f980e124ec475ff604176a8db649d79e725f"
+          "sha256": "404344bb1b82088fcf64c3eeef1186fcae270968a83175c0e0ccf3675dbacc5e"
         },
         {
           "path": "skill-support/references/resources/source.json",
           "role": "resource-source-manifest",
           "required": true,
-          "sha256": "790bd845295b96e4c4ed8ae6f143eb04b090d47eecdbd25737ea51b2c223a4e5"
+          "sha256": "dc3483d9b03e7a24eb81f549c870c415aef6ba9894eaf1576d43723c72f56c94"
         },
         {
           "path": "skill-support/references/routes/normalize-demo.md",
           "role": "route-reference",
           "required": true,
-          "sha256": "29c42e08496a95064a1e7319766b65ac99842c805bc4aeaf75e5230e2a364aa6"
+          "sha256": "c543d8425a4d54b6804d37c3dc9ee78e75e3d74c74ffd7e3ebce8d6bb69d03b6"
         },
         {
           "path": "skill-support/references/workflows/fast-preview.md",
@@ -479,5 +479,5 @@
       ]
     }
   },
-  "indexDigest": "a82125925760987791ba8b4b7b6fc63f5099c3878dbba185d29fce44ab7636d3"
+  "indexDigest": "fc7ab75750f6c3ced30ea6f7ed2797c125cdd7d266e91b6754ce6288831e9eb0"
 }

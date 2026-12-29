@@ -3,9 +3,6 @@
   "name": "text-to-ui-html-new",
   "kind": "html",
   "version": "0.1.1",
-  "handoffSchemaVersions": [
-    1
-  ],
   "workflows": [
     "new-page",
     "micro-revision",
@@ -20,7 +17,5 @@
     "styling",
     "validation"
   ],
-  "sharedDataPublisher": "ahai66666/text-to-ui-html",
-  "releaseStatus": "candidate",
-  "sharedDataVersion": "1.0.3"
+  "releaseStatus": "candidate"
 }

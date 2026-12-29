@@ -26,8 +26,6 @@
     "page:components": "node scripts/prepare-page-components.mjs",
     "page:styles": "node scripts/prepare-page-styles.mjs",
     "page:validate": "node scripts/validate-page-project.mjs",
-    "page:handoff": "node scripts/html-handoff.mjs create",
-    "data:export": "node scripts/shared-data.mjs export",
     "preview": "node scripts/preview-page.mjs",
     "components:index:build": "node scripts/build-component-route-index.mjs",
     "components:index:check": "node scripts/build-component-route-index.mjs --check",

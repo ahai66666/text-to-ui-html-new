@@ -305,7 +305,6 @@ export function renderRuntimeHtmlComponent(id, options = {}) {
   if (id === "badge") return badgeSpecimens();
   if (id === "status-tag") return statusTagSpecimens();
   if (id === "table") return tableState("table");
-  if (id === "data-table") return tableState("data-table");
   if (id === "pagination") return paginationState();
   if (id === "breadcrumb") return breadcrumbState();
   if (id === "progress") return progressState();

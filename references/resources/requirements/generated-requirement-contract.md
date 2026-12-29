@@ -108,7 +108,7 @@ Create a compact internal or project-level requirement contract before HTML gene
 - Direction approval evidence:
 - Design strategy file, if required:
 - Final frontend views:
-- HTML handoff and accepted dependency digest:
+- HTML entry path and verified dependencies:
 - Verification scope:
 - Exact final artifact component-reuse verification and runtime evidence:
 - Release validation status: blocked-until-direction-approval / in-progress / passed

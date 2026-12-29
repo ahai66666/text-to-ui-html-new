@@ -7,7 +7,8 @@
       "logicalName": "Accordion/Default",
       "variants": [
         "default",
-        "open"
+        "open",
+        "filled"
       ],
       "states": [
         "default",
@@ -25,7 +26,8 @@
         "contentId",
         "disabled",
         "state",
-        "className"
+        "className",
+        "filled"
       ],
       "slots": [
         "label",
@@ -948,7 +950,9 @@
         "primary",
         "secondary",
         "ghost",
-        "danger"
+        "danger",
+        "secondary-neutral",
+        "secondary-brand"
       ],
       "sizes": [
         "standard",
@@ -958,7 +962,8 @@
         "text",
         "icon-text",
         "icon",
-        "split-dropdown"
+        "split-dropdown",
+        "icon-text-dropdown"
       ],
       "states": [
         "default",
@@ -1232,7 +1237,8 @@
       "id": "calendar",
       "logicalName": "Calendar/Default",
       "variants": [
-        "default"
+        "default",
+        "small"
       ],
       "states": [
         "default",
@@ -1245,7 +1251,10 @@
         "value",
         "disabled",
         "state",
-        "className"
+        "className",
+        "size",
+        "eventDays",
+        "selectedDay"
       ],
       "slots": [
         "label",
@@ -1337,7 +1346,12 @@
       "iconAliases": [
         "field/calendar"
       ],
-      "comparisonGroup": "choices"
+      "comparisonGroup": "choices",
+      "purpose": "日历支持 default 和 small 两种尺寸，eventDays 标记事件日期，selectedDay 指定选中日期。",
+      "sizes": [
+        "default",
+        "small"
+      ]
     },
     {
       "id": "checkbox",
@@ -2366,7 +2380,8 @@
       "id": "dropdown-menu",
       "logicalName": "Dropdown Menu/Default",
       "variants": [
-        "default"
+        "default",
+        "contact"
       ],
       "states": [
         "default",
@@ -2380,7 +2395,12 @@
         "value",
         "disabled",
         "state",
-        "className"
+        "className",
+        "variant",
+        "showTitle",
+        "items",
+        "panelOnly",
+        "contacts"
       ],
       "slots": [
         "label",
@@ -2479,7 +2499,8 @@
       "iconAliases": [
         "action/more"
       ],
-      "comparisonGroup": "actions"
+      "comparisonGroup": "actions",
+      "purpose": "普通菜单通过 items 提供选项。联系人面板使用 panelOnly=true 和 variant=\"contact\"，通过 contacts 提供联系人，showTitle 控制标题。"
     },
     {
       "id": "field",
@@ -2588,7 +2609,9 @@
       "logicalName": "Form Field/Default",
       "variants": [
         "input",
-        "select"
+        "select",
+        "readonly",
+        "tag-entry"
       ],
       "states": [
         "default",
@@ -2602,7 +2625,14 @@
         "disabled",
         "state",
         "surface",
-        "className"
+        "className",
+        "control",
+        "readonly",
+        "value",
+        "layout",
+        "placeholder",
+        "options",
+        "tags"
       ],
       "slots": [
         "label",
@@ -2712,7 +2742,8 @@
       ],
       "iconSlots": [],
       "iconAliases": [],
-      "comparisonGroup": "containers"
+      "comparisonGroup": "containers",
+      "purpose": "只读表单使用 control=\"readonly\" 或 readonly=true，通过 value 传值。标签录入使用 control=\"tag-entry\" 和 tags。"
     },
     {
       "id": "hover-card",
@@ -2839,7 +2870,9 @@
         "default",
         "error",
         "disabled",
-        "tag-entry"
+        "tag-entry",
+        "underline-text",
+        "underline-people"
       ],
       "states": [
         "default",
@@ -3080,7 +3113,8 @@
       "variants": [
         "default",
         "selected",
-        "unread"
+        "unread",
+        "collection"
       ],
       "states": [
         "default",
@@ -3095,7 +3129,9 @@
         "description",
         "meta",
         "selected",
-        "unread"
+        "unread",
+        "items",
+        "trailingSlot"
       ],
       "slots": [
         "leading",
@@ -3229,7 +3265,8 @@
         }
       ],
       "iconSemantic": "navigation/list",
-      "comparisonGroup": "containers"
+      "comparisonGroup": "containers",
+      "purpose": "传入 items 组合白色卡片组 list-card-group，单行或组内各项可用 trailingSlot 指定尾部内容。"
     },
     {
       "id": "native-select",
@@ -6047,7 +6084,8 @@
         "mainDetailActions",
         "onMainDetailAction",
         "onAction",
-        "className"
+        "className",
+        "leadingSelect"
       ],
       "slots": [
         "logo",
@@ -6479,7 +6517,8 @@
         "windowControls": "final-segment-only",
         "slotAPI": "declarative-content; no arbitrary HTML"
       },
-      "comparisonGroup": "navigation"
+      "comparisonGroup": "navigation",
+      "purpose": "独立 small 标题栏可用 leadingSelect。两栏主内容和三栏中栏可用 paneTitle。两栏和三栏末栏操作由 mainDetailActions 渲染，三栏消费接口使用 main-detail-actions 插槽。"
     },
     {
       "id": "tooltip",

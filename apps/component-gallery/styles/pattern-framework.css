@@ -225,7 +225,7 @@
 .pattern-skeleton-panel > span:nth-child(3) { width: 68%; }
 .pattern-skeleton-panel > span:nth-child(4) { width: 74%; }
 .btn { height: var(--height-button); padding: 0 var(--padding-button-x); display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-button-icon-label); border: 0; border-radius: var(--radius-button); cursor: pointer; font-family: var(--font-sans); font-size: var(--type-body-l-size); line-height: var(--type-body-l-leading); font-weight: var(--type-body-l-weight); letter-spacing: var(--letter-spacing-normal); white-space: nowrap; }
-.btn:focus-visible, .icon-btn:focus-visible, .choice:focus-visible, .switch:focus-visible, .nav-link:focus-visible, .tab:focus-visible, .sort-button:focus-visible, .pagination-item:focus-visible, .data-table tbody tr:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.btn:focus-visible, .icon-btn:focus-visible, .choice:focus-visible, .switch:focus-visible, .nav-link:focus-visible, .tab:focus-visible, .sort-button:focus-visible, .pagination-item:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .btn-primary { color: var(--color-primary-text); background: var(--color-primary); }
 .btn-primary:hover { background: linear-gradient(var(--state-layer-hover), var(--state-layer-hover)), var(--color-primary); }
 .btn-primary:active { background: linear-gradient(var(--state-layer-pressed), var(--state-layer-pressed)), var(--color-primary); }

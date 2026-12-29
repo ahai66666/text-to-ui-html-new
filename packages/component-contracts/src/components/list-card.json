@@ -4,7 +4,8 @@
   "variants": [
     "default",
     "selected",
-    "unread"
+    "unread",
+    "collection"
   ],
   "states": [
     "default",
@@ -19,7 +20,9 @@
     "description",
     "meta",
     "selected",
-    "unread"
+    "unread",
+    "items",
+    "trailingSlot"
   ],
   "slots": [
     "leading",
@@ -153,5 +156,6 @@
     }
   ],
   "iconSemantic": "navigation/list",
-  "comparisonGroup": "containers"
+  "comparisonGroup": "containers",
+  "purpose": "传入 items 组合白色卡片组 list-card-group，单行或组内各项可用 trailingSlot 指定尾部内容。"
 }

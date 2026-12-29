@@ -31,6 +31,13 @@ function componentNode(node, region, bindingById) {
 function compositionNode(node, region, bindingById) {
   if (!node || typeof node !== 'object') throw new Error(`Invalid UI Scene composition node in region '${region}'`);
   if (node.kind === 'component') return componentNode(node, region, bindingById);
+  if (node.kind === 'block') {
+    return {
+      id: node.id, name: node.block, type: 'frame', region,
+      layout: baseLayout(), style: baseStyle(),
+      metadata: { block: node.block, options: node.options }, children: [],
+    };
+  }
   if (node.kind === 'text') {
     return {
       id: node.id ?? `text-${region}`,

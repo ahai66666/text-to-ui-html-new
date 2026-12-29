@@ -1531,8 +1531,7 @@
         "linkBase": "references"
       },
       "extensionReferences": [
-        "skeleton",
-        "data-table"
+        "skeleton"
       ],
       "readPolicy": "stage"
     },

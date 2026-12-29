@@ -2,6 +2,8 @@ function normalize(value) {
   return String(value ?? '')
     .normalize('NFKC')
     .toLowerCase()
+    .replace(/([a-z0-9])([\p{Script=Han}])/gu, '$1 $2')
+    .replace(/([\p{Script=Han}])([a-z0-9])/gu, '$1 $2')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
     .replace(/\s+/g, ' ');
@@ -104,6 +106,13 @@ export function selectTaskRoute(query, routes, explicitRouteId) {
   if (match.candidates.length > 1) {
     // Disambiguate compound Chinese/English tasks by longest matched term and latest (head-noun) position.
     const compact = normalize(query).replaceAll(' ', '');
+    // An embedded calendar shares the mail workbench. A separate settings
+    // or contacts request still goes through the standard disambiguation.
+    if (match.candidates.length === 2 && match.candidates.some(r => r.id === 'dashboard-or-settings')
+        && /(?:coremail|邮件|邮箱|收件箱)/.test(compact) && /(?:日历|日程|calendar|schedule)$/.test(compact.replace(/(?:模块|场景|页面|月视图|周视图|安排|管理)$/, ''))) {
+      const mail = match.candidates.find(r => r.id === 'communication-workbench');
+      if (mail) return { route:mail, source:'embedded-calendar', candidates:match.candidates, evidence:match.evidence };
+    }
     const scored = (match.evidence || []).map(ev => {
       let bestLen = 0, bestEnd = -1;
       for (const t of ev.matchedTerms || []) {

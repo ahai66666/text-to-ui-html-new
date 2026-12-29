@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { blockTypes, contentBlocks } from "./block-route.mjs";
+import { pageRuntimeEntries } from "./page-runtime-paths.mjs";
 import fs from "node:fs";
 import { projectEntryName, sourcePageHost } from "./project-preview-host.mjs";
 import path from "node:path";
@@ -88,18 +90,9 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
     }
     add(target, contents, relative, bytes);
   };
-  for (const entry of [
-    "packages/components-html/src/color-references/index.js",
-    "packages/components-html/src/shared/disclosure-behavior.js",
-    "packages/components-html/src/shared/sidebar-behavior.js",
-    "packages/components-html/src/runtime.js", "packages/components-html/src/input/behavior.js",
-    "packages/components-html/src/titlebar-overflow.js",
-    "packages/components-html/src/shared/component-interactions.js",
-    "packages/components-html/src/styles.css",
-    "packages/components-html/src/pattern-shell.css", "packages/pattern-runtime/src/index.js",
-    "packages/pattern-runtime/src/styles.css", "packages/tokens/src/index.css",
-    "packages/component-styles/src/index.css"
-  ]) loadRuntime(entry);
+  for (const entry of pageRuntimeEntries) loadRuntime(entry);
+  const blocks = blockTypes(input);
+  for (const id of blocks) loadRuntime('packages/components-html/src/blocks/' + id + '.js');
   if (input?.pageModules?.length) loadRuntime("packages/components-html/src/shared/business-module.js");
   const controlledModules = input?.pageModules?.some(module => Array.isArray(module.consumerBindings));
   if (controlledModules) loadRuntime("packages/components-html/src/shared/consumer-options.js");
@@ -112,6 +105,7 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
   const entries = ordered.map((component, index) => JSON.stringify(component.id) + ": render" + index);
   add("components/index.js", [
     ...imports,
+    ...blocks.map(id => 'export { ' + contentBlocks[id] + ' } from "./_runtime/packages/components-html/src/blocks/' + id + '.js";'),
     'export { bindColorReferences } from "./_runtime/packages/components-html/src/color-references/index.js";',
     'export { selectSidebarItem } from "./_runtime/packages/components-html/src/shared/sidebar-behavior.js";',
     'export { toggleDisclosure } from "./_runtime/packages/components-html/src/shared/disclosure-behavior.js";',

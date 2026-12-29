@@ -1,4 +1,7 @@
-import { renderHtmlComponent } from "../registry.js";
+import { render as renderButtonComponent } from "../button/index.js";
+import { render as renderSidebarComponent } from "../sidebar/index.js";
+import { render as renderTitlebarComponent } from "../titlebar/index.js";
+import { render as renderCalendarComponent } from "../calendar/index.js";
 import { PRIMARY_NAVIGATION_DEFAULT_ITEMS, renderPrimaryNavigationBar } from "../primary-navigation-item/index.js";
 import { DEFAULT_COLLAPSIBLE_NAV_GROUPS, renderCollapsibleNavigationGroup } from "./collapsible-navigation-group.js";
 
@@ -26,7 +29,7 @@ const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
 function renderActionButton(action, collapsed = false) {
   if (!action) return "";
   if (collapsed) {
-    return renderHtmlComponent("button", {
+    return renderButtonComponent({
       label: action.label,
       variant: "secondary-brand",
       size: action.size ?? "standard",
@@ -35,7 +38,7 @@ function renderActionButton(action, collapsed = false) {
       extraAttrs: ` title="${esc(action.label)}"`
     });
   }
-  return renderHtmlComponent("button", {
+  return renderButtonComponent({
     label: action.label,
     variant: action.variant ?? "secondary",
     size: action.size ?? "standard",
@@ -46,7 +49,7 @@ function renderActionButton(action, collapsed = false) {
 
 function renderFooterButton(footerAction) {
   if (!footerAction) return "";
-  return renderHtmlComponent("button", {
+  return renderButtonComponent({
     label: footerAction.label,
     icon: footerAction.icon ?? footerAction.iconName ?? "action/settings",
     variant: footerAction.variant ?? "ghost",
@@ -83,7 +86,7 @@ function renderSidebarNav({ ariaLabel = DEFAULT_ARIA_LABEL, menuVariant, groupIt
   }
   return {
     menuVariant: "single",
-    markup: renderHtmlComponent("sidebar", {
+    markup: renderSidebarComponent({
       ariaLabel,
       collapsed,
       items: Array.isArray(items) ? items : DEFAULT_ITEMS.map((item) => ({ ...item }))
@@ -125,7 +128,7 @@ export function renderPrimaryNavigationSidebar(options = {}) {
     ? rawPrimaryItems
     : (footerAction ? null : DEFAULT_PRIMARY_ITEMS.map((item) => ({ ...item })));
 
-  const collapseToggleButton = renderHtmlComponent("button", {
+  const collapseToggleButton = renderButtonComponent({
     label: collapsed ? "展开左侧导航" : "收起左侧导航",
     variant: "ghost",
     size: "standard",
@@ -135,7 +138,7 @@ export function renderPrimaryNavigationSidebar(options = {}) {
   });
 
   const headerMarkup = showBrandHeader
-    ? `<div class="tui-block-primary-nav__header">${renderHtmlComponent("titlebar", {
+    ? `<div class="tui-block-primary-nav__header">${renderTitlebarComponent({
         preset: "brand",
         label: brandLabel,
         size: "large",
@@ -151,7 +154,7 @@ export function renderPrimaryNavigationSidebar(options = {}) {
   const calendarOptions = { size: "small", ...(calendar && typeof calendar === "object" ? calendar : {}) };
   const hasCalendar = Boolean(showCalendar || calendar);
   const calendarMarkup = hasCalendar
-    ? `<div class="tui-block-primary-nav__calendar">${renderHtmlComponent("calendar", calendarOptions)}</div>`
+    ? `<div class="tui-block-primary-nav__calendar">${renderCalendarComponent(calendarOptions)}</div>`
     : "";
 
   const { menuVariant, markup: sidebarMarkup } = renderSidebarNav({

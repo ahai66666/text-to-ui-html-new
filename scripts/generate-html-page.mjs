@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { blockTypes, contentBlocks, checkBlockOptions } from "./block-route.mjs";
 import { catalog, consumerContract, ruleForOptions, optionsFor } from './consumer-lib.mjs';
 import { sidebarInstanceCount } from "../packages/components-html/src/sidebar/index.js";
 import fs from "node:fs";
@@ -95,7 +96,7 @@ if (context.layout?.id !== resolvedPattern.pattern.id) throw new Error("Context 
 const rawBindings = input.componentBindings ?? input.components ?? input.bindings ?? [];
 if (!Array.isArray(rawBindings) || rawBindings.length === 0) throw new Error("Bindings must contain at least one registered component");
 const titlebarPreset = titlebarScenePreset({ repositoryRoot: skillRoot, patternId: resolvedPattern.pattern.id }).preset;
-const titlebarDetailScene = titlebarPreset?.segments?.find((segment) => segment.id === "main-detail") ?? null;
+const titlebarDetailScene = titlebarPreset?.segments?.find((segment) => segment.businessActionSlot) ?? null;
 const available = new Map((context.renderer.components ?? []).map((component) => [component.logicalName, component]));
 const selectionRulesPath = path.join(skillRoot, "references/components/component-selection-rules.json");
 const selectionRules = fs.existsSync(selectionRulesPath) ? read(selectionRulesPath).rules ?? [] : [];
@@ -115,12 +116,12 @@ const bindings = rawBindings.map((binding, index) => {
   const readiness = resolveComponentReadiness(canonicalComponent, readinessPolicy);
   if (!readiness.allowedInFastPreview) throw new Error(`${binding.logicalName}: component readiness is ${readiness.level}; ${readiness.reason}`);
   const slots = binding.slots && typeof binding.slots === "object" && !Array.isArray(binding.slots) ? { ...binding.slots } : {};
-  const legacyActions = binding.semanticContext === "main-detail-titlebar" ? binding.options?.mainDetailActions : undefined;
+  const legacyActions = titlebarDetailScene && binding.semanticContext === titlebarDetailScene.semanticContext ? binding.options?.mainDetailActions : undefined;
   if (legacyActions !== undefined) {
     if (Object.hasOwn(slots, "main-detail-actions")) throw new Error("DUPLICATE_TITLEBAR_ACTIONS: " + binding.id);
     slots["main-detail-actions"] = legacyActions;
   }
-  if (binding.semanticContext === "main-detail-titlebar" && Array.isArray(slots["main-detail-actions"]) && titlebarDetailScene?.defaultBusinessActionMode) {
+  if (titlebarDetailScene && binding.semanticContext === titlebarDetailScene.semanticContext && Array.isArray(slots["main-detail-actions"]) && titlebarDetailScene?.defaultBusinessActionMode) {
     slots["main-detail-actions"] = slots["main-detail-actions"].map((action) => {
       if (!action || typeof action !== "object" || action.buttonType) return action;
       const isMore = action.id === "more" || action.overflowTrigger === true || action.icon === "action/more";
@@ -224,7 +225,24 @@ const bindings = rawBindings.map((binding, index) => {
     readiness,
   };
 });
-const errors = validatePatternBindings({ resolvedPattern, layoutContract, bindings, requireSlots: args.includes("--require-slots"), navigationMode });
+// Navigation blocks occupy shell slots without introducing fake component
+// dependencies in the project manifest or runtime evidence.
+const slotBindings = [...bindings];
+if (navigationMode) {
+  function collectNavigationBlocks(nodes, slot) {
+    for (const node of nodes) {
+      if (node.kind === "group") collectNavigationBlocks(node.children ?? [], slot);
+      if (node.kind === "block") {
+        if (slot !== "secondary-navigation-content" || node.block !== "collapsible-navigation-group") {
+          throw Error("NAVIGATION_BLOCK_SLOT: " + node.id + " / " + slot);
+        }
+        slotBindings.push({id: node.id, region: "primary-navigation", slot, semanticContext: "secondary-navigation"});
+      }
+    }
+  }
+  for (const [slot,nodes] of Object.entries(input.patternShell?.navigation?.slots ?? {})) collectNavigationBlocks(nodes,slot);
+}
+const errors = validatePatternBindings({ resolvedPattern, layoutContract, bindings: slotBindings, requireSlots: args.includes("--require-slots"), navigationMode });
 if (errors.length) throw new Error(`HTML page Pattern binding failed:\n${errors.join("\n")}`);
 if (iconDiagnostics.length) {
   const details = iconDiagnostics.map((entry) => `${entry.path}: '${entry.alias}' is not a registered semantic icon alias`).join("\n");
@@ -272,6 +290,14 @@ const htmlCompositionExpression = (node, region) => {
     if (binding.region !== region) throw new Error(`Composition binding ${node.bindingId} belongs to ${binding.region}, not ${region}`);
     referencedBindings.push(node.bindingId);
     return componentExpression(binding);
+  }
+  if (node.kind === "block") {
+    if (!Object.hasOwn(contentBlocks,node.block) || !context.blockCandidates?.some(b => b.id === node.block && b.region === region)) {
+      throw Error("BLOCK_NOT_APPLICABLE: " + node.block + " / " + region);
+    }
+    checkBlockOptions(node.block, node.options);
+    const start = JSON.stringify('<div data-composition-id="' + escapeHtml(node.id) + '">');
+    return start + " + " + contentBlocks[node.block] + "(" + JSON.stringify(node.options) + ') + "</div>"';
   }
   if (node.kind === "text") {
     const tag = node.tag ?? "span";
@@ -713,10 +739,18 @@ const partitionDeclaredSlots = (nodes, region) => {
       slots.push({ slotId: binding.slot, node });
       return [];
     }
+    // The runtime assembles navigation from slots only. Region content is ignored there.
+    if (region === "primary-navigation" && node.kind === "block" && node.block === "collapsible-navigation-group") {
+      const slotId = declaredPatternSlotIds.has("secondary-navigation-content") ? "secondary-navigation-content" : "primary-navigation-shell";
+      if (!declaredPatternSlotIds.has(slotId)) throw Error("Missing navigation slot for " + node.id);
+      slots.push({slotId, node});
+      return [];
+    }
     // Keep a navigation module's mount point with its registered content.
     if (region === "primary-navigation" && declaredPatternSlotIds.has("secondary-navigation-content")
       && node.kind === "group" && moduleHostIds.has(node.id)
       && node.children?.length && node.children.every((child) => {
+        if (child.kind === "block") return child.block === "collapsible-navigation-group";
         if (child.kind !== "component") return false;
         const binding = bindingById.get(child.bindingId);
         return binding?.slot === "secondary-navigation-content"
@@ -730,6 +764,8 @@ const partitionDeclaredSlots = (nodes, region) => {
   return { body: walk(nodes), slots };
 };
 let source;
+  const blockImports = blockTypes(input).map(id => contentBlocks[id]);
+  if (blockImports.length) imports.push('import { ' + blockImports.join(', ') + ' } from ' + JSON.stringify(context.renderer.package) + ';');
   imports.push(`import { renderHtmlComponent } from ${JSON.stringify(context.renderer.package)};`);
   imports.push('import { renderPatternHtml } from "@text-to-ui/pattern-runtime";');
   const runtimeSlots = new Map();
@@ -761,10 +797,12 @@ let source;
     }
     regionContent.set(region, declared.body.map((node) => htmlCompositionExpression(node, region)).join(" + ") || '""');
   }
-  for (const recipe of pageContentRecipes?.recipes ?? []) if (recipe.kind === "content-composition") {
+  for (const recipe of pageContentRecipes?.recipes ?? []) if (["content-composition","block-composition"].includes(recipe.kind)) {
     const find = nodes => { for (const node of nodes ?? []) { if (node.id === recipe.compositionId) return node; const nested = find(node.children); if (nested) return nested; } };
-    const group = find(compositionRegions[recipe.region]);
-    const onlyContent = node => node && (node.kind === "text" || node.kind === "group" && !node.customUi && (node.children ?? []).every(onlyContent));
+    const group = navigationShellDefinition?.region === recipe.region
+      ? find(Object.values(navigationShell.slots).flat())
+      : find(compositionRegions[recipe.region]);
+    const onlyContent = node => node && (node.kind === "text" || (recipe.kind === "block-composition" && node.kind === "block") || node.kind === "group" && !node.customUi && (node.children ?? []).every(onlyContent));
     if (!group || !onlyContent(group)) throw new Error("Content-only recipe cannot replace a registered control: " + recipe.id);
   }
   const missingBindings = bindings.filter((binding) => !referencedBindings.includes(binding.id)).map((binding) => binding.id);

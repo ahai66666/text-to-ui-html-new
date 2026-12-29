@@ -49,7 +49,7 @@ export function workPlan(command,{project,modules=[],step,note,artifact,maxBytes
    const input=JSON.parse(fs.readFileSync(local(r.path),'utf8'));const groups=input.groups.filter(g=>r.groups.includes(g.id));if(groups.length!==new Set(r.groups).size)throw Error('Unknown group in current read scope');
    const ids=new Set();const walk=ns=>{for(const n of ns||[]){if(n.id)ids.add(n.id);walk(n.children);}};groups.forEach(g=>walk(g.children));
    const selectedGroupIds=new Set(r.groups);
-   const includeDetailActions=groups.some(g=>g.region==='main-detail')&&Array.isArray(input.detailActions)&&input.detailActions.length>0;
+   const includeDetailActions=groups.some(g=>['main-detail','main-content'].includes(g.region))&&Array.isArray(input.detailActions)&&input.detailActions.length>0;
    const detailBehaviors=new Set(includeDetailActions?input.detailActions.map(a=>a.behavior):[]);
    const matchedInteractions=(input.interactions||[]).filter(i=>
     (i.triggers||[]).some(id=>ids.has(id))

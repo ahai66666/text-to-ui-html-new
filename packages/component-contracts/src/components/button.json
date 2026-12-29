@@ -5,7 +5,9 @@
     "primary",
     "secondary",
     "ghost",
-    "danger"
+    "danger",
+    "secondary-neutral",
+    "secondary-brand"
   ],
   "sizes": [
     "standard",
@@ -15,7 +17,8 @@
     "text",
     "icon-text",
     "icon",
-    "split-dropdown"
+    "split-dropdown",
+    "icon-text-dropdown"
   ],
   "states": [
     "default",

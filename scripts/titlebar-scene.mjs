@@ -102,8 +102,11 @@ export function resolveTitlebarScene({ repositoryRoot, resolvedPattern, bindings
     const size = assertTitlebarSize(globalTitlebar, policy, "global-title-layer");
     const titleSegments = resolvedPattern.pattern.titleLayer?.segments ?? [];
     const titlebarBindings = bindings.filter(isTitlebar);
+    const actionSegment = preset.segments.find(s => s.businessActionSlot);
     const segments = titlebarBindings.map((binding) => ({
       id: binding.slot ?? binding.id,
+      ...(actionSegment && binding.slot === actionSegment.patternSlot
+        ? {businessActions: assertUniformActionMode(binding, actionSegment)} : {}),
       kind: "titlebar",
       bindingId: binding.id,
       logicalName: binding.logicalName,

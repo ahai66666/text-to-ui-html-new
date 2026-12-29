@@ -16,6 +16,13 @@ export function validateValue(value,schema,location){
   }
  }
 }
+export function checkOverrides(value) {
+ if (!value || typeof value !== 'object') return;
+ for (const [key, item] of Object.entries(value)) {
+  if (['className','style','extraAttrs'].includes(key)) throw Error('CONSUMER_STYLE_OVERRIDE: '+key);
+  checkOverrides(item);
+ }
+}
 export function optionsFor(contract,options={}){
  if(contract.requiresContext)throw Error(`REQUIRED_CONTEXT: ${contract.id}; choose ${contract.availableContexts.join(', ')}`);
  if(!options||typeof options!=='object'||Array.isArray(options))throw Error('options must be an object');
@@ -26,7 +33,7 @@ export function optionsFor(contract,options={}){
   if(rule.type&&value!==null&&!(Array.isArray(rule.type)?rule.type:[rule.type]).includes(Array.isArray(value)?'array':typeof value))throw Error(`PROP_TYPE: ${contract.id}.${key} requires ${rule.type}`);
   if(rule.items||rule.properties||rule.nonEmpty||rule.additionalProperties===false)validateValue(value,rule,contract.id+'.'+key);
  }
- const check=value=>{if(!value||typeof value!=='object')return;for(const[k,v]of Object.entries(value)){if(['className','style','extraAttrs'].includes(k))throw Error('CONSUMER_STYLE_OVERRIDE: '+k);check(v);}};check(options);
+ checkOverrides(options);
  for(const key of contract.requiredProps||[])if(options[key]===undefined||options[key]===null||options[key]===''||(Array.isArray(options[key])&&!options[key].some(Boolean)))throw Error('REQUIRED_PROP: '+contract.id+'.'+key);
  const result={...options,...contract.fixed};
  if(contract.allowedModes&&result.mode&&!contract.allowedModes.includes(result.mode))throw Error(`PROP_ENUM: ${contract.id}.mode`);

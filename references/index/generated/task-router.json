@@ -3,11 +3,11 @@
   "generatedFrom": [
     {
       "path": "skill-support/references/index/task-routes.source.json",
-      "sha256": "2804c2253721777a400a1b7af29b25cf3e5ded4124c3c8a359c1e71804bb6a6e"
+      "sha256": "3948edd0c610fe1a1d410bfbac09f3a0e99794b0353163f4cc7b895552111297"
     },
     {
       "path": "packages/component-contracts/src/registry.json",
-      "sha256": "7b2868f6620268c5360c1e88215df5d28418b6698dd704a3c249ee92ce8a9eec"
+      "sha256": "2289fab9a0dab9b58cb5bc9a8790b07baf0e629f68477a4d05a6bdb8aa314413"
     },
     {
       "path": "skill-support/references/index/layout-routes.source.json",
@@ -44,7 +44,9 @@
         "primary-navigation-sidebar",
         "grouped-mail-list",
         "collapsible-navigation-group",
-        "titlebar-action-overflow"
+        "titlebar-action-overflow",
+        "card",
+        "icon-button-group"
       ],
       "aliases": [
         "mail-workbench",
@@ -52,6 +54,9 @@
         "邮件工作台",
         "邮箱",
         "coremail",
+        "coremail 日历",
+        "邮箱日历",
+        "邮件日历",
         "邮件",
         "邮件页面",
         "收件箱",
@@ -119,7 +124,9 @@
         "primary-navigation-sidebar",
         "grouped-mail-list",
         "collapsible-navigation-group",
-        "titlebar-action-overflow"
+        "titlebar-action-overflow",
+        "card",
+        "icon-button-group"
       ],
       "aliases": [
         "contacts",
@@ -199,7 +206,9 @@
       "blockCandidates": [
         "primary-navigation-sidebar",
         "collapsible-navigation-group",
-        "titlebar-action-overflow"
+        "titlebar-action-overflow",
+        "card",
+        "icon-button-group"
       ],
       "aliases": [
         "dashboard",
@@ -227,6 +236,11 @@
         "配置中心",
         "配置表单",
         "设置表单",
+        "日历",
+        "日程安排",
+        "日程管理",
+        "calendar",
+        "schedule",
         "个人中心",
         "账号设置",
         "首页",
@@ -276,7 +290,9 @@
       "id": "tool-workspace",
       "blockCandidates": [
         "primary-navigation-sidebar",
-        "collapsible-navigation-group"
+        "collapsible-navigation-group",
+        "card",
+        "icon-button-group"
       ],
       "aliases": [
         "file-manager",

@@ -864,16 +864,6 @@
 .tui-slider:has(input:active:not(:disabled)) .tui-slider__thumb { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 6px var(--state-layer-pressed); }
 .tui-slider:has(input:disabled), .tui-slider[data-state="disabled"] { opacity: var(--state-disabled-opacity); cursor: not-allowed; }
 .tui-slider:has(input:disabled) input, .tui-slider[data-state="disabled"] input { cursor: not-allowed; }
-.tui-input-otp { display: grid; gap: var(--space-3); border: 0; padding: 0; }
-.tui-input-otp legend { padding: 0; color: var(--color-text); }
-.tui-input-otp__cells { display: flex; gap: var(--space-2); }
-.tui-input-otp__cell { width: var(--height-input); height: var(--height-input); padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-input); color: var(--color-text); background: var(--color-input-bg-on-default); text-align: center; font: inherit; }
-.tui-input-otp__cell:focus { border-color: var(--color-primary); outline: 0; background: var(--color-input-focus-bg-on-default); }
-.tui-kbd { min-height: var(--height-tag); display: inline-flex; align-items: center; width: max-content; padding-inline: var(--padding-tag-x); border: 1px solid var(--color-border); border-radius: var(--radius-badge); color: var(--color-text); background: var(--color-bg-subtle); }
-.tui-chart { display: grid; gap: var(--space-3); margin: 0; color: var(--color-primary); }
-.tui-chart figcaption { color: var(--color-text); }
-.tui-chart__svg { width: 100%; max-width: 320px; height: 96px; overflow: visible; }
-.tui-chart__svg path:last-child { color: var(--color-border); }
 .tui-calendar { display: grid; gap: var(--space-3); width: min(100%, 320px); color: var(--color-text); }
 .tui-calendar > header { display: grid; grid-template-columns: var(--size-icon-button) minmax(0, 1fr) var(--size-icon-button); align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); }
 .tui-calendar > header strong { min-width: 0; margin: 0; text-align: center; }

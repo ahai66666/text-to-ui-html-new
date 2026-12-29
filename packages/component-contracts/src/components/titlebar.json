@@ -28,7 +28,8 @@
     "mainDetailActions",
     "onMainDetailAction",
     "onAction",
-    "className"
+    "className",
+    "leadingSelect"
   ],
   "slots": [
     "logo",
@@ -460,5 +461,6 @@
     "windowControls": "final-segment-only",
     "slotAPI": "declarative-content; no arbitrary HTML"
   },
-  "comparisonGroup": "navigation"
+  "comparisonGroup": "navigation",
+  "purpose": "独立 small 标题栏可用 leadingSelect。两栏主内容和三栏中栏可用 paneTitle。两栏和三栏末栏操作由 mainDetailActions 渲染，三栏消费接口使用 main-detail-actions 插槽。"
 }

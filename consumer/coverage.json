@@ -4,7 +4,7 @@
     {
       "id": "accordion",
       "source": "packages/components-html/src/accordion/index.js",
-      "contractSha256": "367c94dea23757a3dac04640345a10a7384261a6dc61d85247f2353eb55296a5",
+      "contractSha256": "2b7d1a7e9363c6124c568a56f64dd914a318b8b56b87162cd0317f37c7f9210a",
       "parameters": {
         "title": {
           "disposition": "model-writable",
@@ -27,6 +27,9 @@
           "disposition": "model-writable"
         },
         "state": {
+          "disposition": "model-writable"
+        },
+        "filled": {
           "disposition": "model-writable"
         }
       },
@@ -308,7 +311,7 @@
     {
       "id": "button",
       "source": "packages/components-html/src/button/index.js",
-      "contractSha256": "5fe21e0684a1bc77723cec127fbce8b8cc866f9c9295b0dc267d67741f9b2dbf",
+      "contractSha256": "e632114d32b2f82a74b6935c006786b2f6f5889ac0a5657a423fe7b31026825c",
       "parameters": {
         "label": {
           "disposition": "model-writable"
@@ -498,6 +501,80 @@
           }
         },
         {
+          "context": "icon-text-dropdown",
+          "capabilities": [
+            "icon-text-dropdown"
+          ],
+          "parameters": {
+            "label": {
+              "disposition": "model-writable"
+            },
+            "variant": {
+              "disposition": "model-writable"
+            },
+            "size": {
+              "disposition": "scenario-fixed",
+              "value": "standard"
+            },
+            "mode": {
+              "disposition": "scenario-fixed",
+              "value": "icon-text-dropdown"
+            },
+            "iconOnly": {
+              "disposition": "not-exposed-in-context"
+            },
+            "icon": {
+              "disposition": "model-writable"
+            },
+            "iconSize": {
+              "disposition": "not-exposed-in-context"
+            },
+            "disabled": {
+              "disposition": "model-writable"
+            },
+            "menuItems": {
+              "disposition": "model-writable"
+            }
+          }
+        },
+        {
+          "context": "split-dropdown",
+          "capabilities": [
+            "split-dropdown"
+          ],
+          "parameters": {
+            "label": {
+              "disposition": "model-writable"
+            },
+            "variant": {
+              "disposition": "model-writable"
+            },
+            "size": {
+              "disposition": "scenario-fixed",
+              "value": "standard"
+            },
+            "mode": {
+              "disposition": "scenario-fixed",
+              "value": "split-dropdown"
+            },
+            "iconOnly": {
+              "disposition": "model-writable"
+            },
+            "icon": {
+              "disposition": "model-writable"
+            },
+            "iconSize": {
+              "disposition": "not-exposed-in-context"
+            },
+            "disabled": {
+              "disposition": "model-writable"
+            },
+            "menuItems": {
+              "disposition": "model-writable"
+            }
+          }
+        },
+        {
           "context": "destructive-action",
           "capabilities": [
             "button",
@@ -547,7 +624,7 @@
     {
       "id": "calendar",
       "source": "packages/components-html/src/calendar/index.js",
-      "contractSha256": "633310e492fc029e73eb19b922f9f12883217f652521ca06b2aeacf11b078257",
+      "contractSha256": "e7dc3f6b3161253f912dd1e0c857361abdf4030b00c78e9275e90b2c6605eb52",
       "parameters": {
         "label": {
           "disposition": "model-writable",
@@ -564,6 +641,15 @@
         "state": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
+        },
+        "size": {
+          "disposition": "model-writable"
+        },
+        "eventDays": {
+          "disposition": "model-writable"
+        },
+        "selectedDay": {
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -893,7 +979,7 @@
     {
       "id": "dropdown-menu",
       "source": "packages/components-html/src/dropdown-menu/index.js",
-      "contractSha256": "ecb2612a139d4aa2ee5b84b5122f734d14a0d84922235c023ba89f2adaab5c85",
+      "contractSha256": "968c6af5b702462de26b685ffd8b2c1ae06a2513000a617527182162562f46b6",
       "parameters": {
         "label": {
           "disposition": "model-writable"
@@ -908,6 +994,21 @@
         "state": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
+        },
+        "variant": {
+          "disposition": "model-writable"
+        },
+        "showTitle": {
+          "disposition": "model-writable"
+        },
+        "items": {
+          "disposition": "model-writable"
+        },
+        "panelOnly": {
+          "disposition": "model-writable"
+        },
+        "contacts": {
+          "disposition": "model-writable"
         }
       },
       "scenarios": [],
@@ -949,7 +1050,7 @@
     {
       "id": "form-field",
       "source": "packages/components-html/src/form-field/index.js",
-      "contractSha256": "2419fad30955b260674a33182298387bb05104390b3cb9dba3d56ba523cb03a5",
+      "contractSha256": "120d62deadc3f400ed3a5ce90ab1221cc02202e14c8c360da419238c94f53bc6",
       "parameters": {
         "label": {
           "disposition": "model-writable",
@@ -969,6 +1070,27 @@
           "typeStatus": "not-declared; upstream validation retained"
         },
         "surface": {
+          "disposition": "model-writable"
+        },
+        "control": {
+          "disposition": "model-writable"
+        },
+        "readonly": {
+          "disposition": "model-writable"
+        },
+        "value": {
+          "disposition": "model-writable"
+        },
+        "layout": {
+          "disposition": "model-writable"
+        },
+        "placeholder": {
+          "disposition": "model-writable"
+        },
+        "options": {
+          "disposition": "model-writable"
+        },
+        "tags": {
           "disposition": "model-writable"
         }
       },
@@ -996,6 +1118,27 @@
               "disposition": "model-writable"
             },
             "surface": {
+              "disposition": "model-writable"
+            },
+            "control": {
+              "disposition": "model-writable"
+            },
+            "readonly": {
+              "disposition": "model-writable"
+            },
+            "value": {
+              "disposition": "model-writable"
+            },
+            "layout": {
+              "disposition": "model-writable"
+            },
+            "placeholder": {
+              "disposition": "model-writable"
+            },
+            "options": {
+              "disposition": "model-writable"
+            },
+            "tags": {
               "disposition": "model-writable"
             }
           }
@@ -1039,7 +1182,7 @@
     {
       "id": "input",
       "source": "packages/components-html/src/input/index.js",
-      "contractSha256": "b3a68f6d2b762252d37adeefd8ddb01499b75345de98d6748451a7feb02d698e",
+      "contractSha256": "234b020476b49858a38574da26be3da4aca22850c6c1047a3d54c0e90677aff5",
       "parameters": {
         "value": {
           "disposition": "model-writable"
@@ -1116,7 +1259,7 @@
     {
       "id": "list-card",
       "source": "packages/components-html/src/list-card/index.js",
-      "contractSha256": "2c67d674bb10d52b87ee29d458bf31352743c60f1a74c630c6f80d63a58c07ad",
+      "contractSha256": "7eab66d440c59df3182a696178c8ac3769e98894ac09fd774e0b87396e19d111",
       "parameters": {
         "title": {
           "disposition": "model-writable",
@@ -1137,6 +1280,12 @@
         "unread": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
+        },
+        "items": {
+          "disposition": "model-writable"
+        },
+        "trailingSlot": {
+          "disposition": "model-writable"
         }
       },
       "scenarios": [
@@ -1160,6 +1309,12 @@
               "disposition": "model-writable"
             },
             "unread": {
+              "disposition": "model-writable"
+            },
+            "items": {
+              "disposition": "model-writable"
+            },
+            "trailingSlot": {
               "disposition": "model-writable"
             }
           }
@@ -2258,7 +2413,7 @@
     {
       "id": "titlebar",
       "source": "packages/components-html/src/titlebar/index.js",
-      "contractSha256": "db123d170477fcdfb0bb98d28d976285caaac6e9e5cd324fb8ee868fd4b95a83",
+      "contractSha256": "982be11d72c84ff0e90acfe2f255937384817afe12f64d2762c0a7f0fc0ffe83",
       "parameters": {
         "label": {
           "disposition": "model-writable",
@@ -2307,9 +2462,61 @@
         "mainDetailActions": {
           "disposition": "model-writable",
           "typeStatus": "not-declared; upstream validation retained"
+        },
+        "leadingSelect": {
+          "disposition": "model-writable"
         }
       },
       "scenarios": [
+        {
+          "context": "main-content-titlebar",
+          "capabilities": [
+            "main-content-titlebar"
+          ],
+          "parameters": {
+            "label": {
+              "disposition": "model-writable"
+            },
+            "paneTitle": {
+              "disposition": "model-writable"
+            },
+            "size": {
+              "disposition": "model-writable"
+            },
+            "layout": {
+              "disposition": "scenario-fixed",
+              "value": "two-column"
+            },
+            "segmentRole": {
+              "disposition": "scenario-fixed",
+              "value": "main-content"
+            },
+            "showWindowControls": {
+              "disposition": "system-managed"
+            },
+            "showLogo": {
+              "disposition": "system-managed"
+            },
+            "logoSrc": {
+              "disposition": "system-managed"
+            },
+            "logoAlt": {
+              "disposition": "system-managed"
+            },
+            "disabled": {
+              "disposition": "model-writable"
+            },
+            "state": {
+              "disposition": "model-writable"
+            },
+            "mainDetailActions": {
+              "disposition": "not-exposed-in-context"
+            },
+            "leadingSelect": {
+              "disposition": "not-exposed-in-context"
+            }
+          }
+        },
         {
           "context": "main-detail-titlebar",
           "capabilities": [
@@ -2353,6 +2560,9 @@
               "disposition": "model-writable"
             },
             "mainDetailActions": {
+              "disposition": "not-exposed-in-context"
+            },
+            "leadingSelect": {
               "disposition": "not-exposed-in-context"
             }
           }
@@ -2400,6 +2610,9 @@
             },
             "mainDetailActions": {
               "disposition": "model-writable"
+            },
+            "leadingSelect": {
+              "disposition": "model-writable"
             }
           }
         },
@@ -2444,6 +2657,9 @@
               "disposition": "model-writable"
             },
             "mainDetailActions": {
+              "disposition": "model-writable"
+            },
+            "leadingSelect": {
               "disposition": "model-writable"
             }
           }

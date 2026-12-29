@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { selectTaskRoute } from "./task-route-lib.mjs";
+import { applicableBlock } from "./block-route.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -6,7 +8,7 @@ import { catalog, select, ROOT } from "./consumer-lib.mjs";
 import { pageTitlebarPolicy } from "./titlebar-scene.mjs";
 import { readPatternRegistry } from "./pattern-contract-lib.mjs";
 
-const USAGE = "consumer.mjs list | find <意图> [--type component|block|pattern|all] [--pattern <ID> --region <窗格> --scope detail-action --limit <N>] | describe <id...> [--context <语义>] [--full] [--since <已读接口状态.json>] [--write-state <状态.json>]";
+const USAGE = "consumer.mjs list | find <意图> [--type component|block|pattern|all] [--task <任务> --task-route <ID>] [--pattern <ID> --region <窗格> --scope detail-action --limit <N>] | describe <id...> [--context <语义>] [--full] [--since <已读接口状态.json>] [--write-state <状态.json>]";
 
 const patternAliases = {
   "pattern-a-two-pane": "两栏 两栏布局 双栏 设置页 控制台 概览",
@@ -69,7 +71,7 @@ for (let i = 0; i < args.length; i++) {
   const arg = args[i];
   if (["--help", "-h"].includes(arg)) {
     flags.set("--help", true);
-  } else if (["--context", "--since", "--write-state", "--pattern", "--region", "--scope", "--limit", "--type"].includes(arg)) {
+  } else if (["--task", "--task-route", "--context", "--since", "--write-state", "--pattern", "--region", "--scope", "--limit", "--type"].includes(arg)) {
     if (!args[i + 1] || args[i + 1].startsWith("--")) throw Error("Missing " + arg);
     flags.set(arg, args[++i]);
   } else if (arg === "--full") {
@@ -104,9 +106,13 @@ try {
     let changed = 0;
     let unchanged = 0;
 
-    for (const id of ids) {
+    const requests = ids.flatMap(id => id === "button" && context === "toolbar-action"
+      ? ["toolbar-icon-action", "toolbar-icon-text-action"] : [id]);
+    for (const id of requests) {
       const c = select(id, context);
-      const key = JSON.stringify([c.id, c.context, Boolean(flags.get("--full"))]);
+      const use = c.context === "toolbar-action"
+        ? (c.fixed.mode === "icon" ? "toolbar-icon-action" : "toolbar-icon-text-action") : c.id;
+      const key = JSON.stringify([use, c.context, Boolean(flags.get("--full"))]);
       if (seen.has(key)) continue;
       seen.add(key);
 
@@ -157,17 +163,23 @@ try {
         name + ": " + (rule.items?.required ?? []).join(", ") + " 必填"
         + (rule.items?.properties?.buttonType?.enum ? "；buttonType=" + rule.items.properties.buttonType.enum.join("|") : "")
       );
-      const example = { use: c.id, ...(c.context ? { context: c.context } : {}), options };
+      if (c.context === "toolbar-action") options.icon = "action/settings";
+      if (["split-dropdown","icon-text-dropdown"].includes(c.context)) {
+        options.icon = "action/add";
+        options.menuItems = ["新建文档", "新建表格"];
+      }
+      const example = { use, ...(c.context ? { context: c.context } : {}), options };
       if (Object.hasOwn(c.slotSchemas, "main-detail-actions")) {
         example.slots = { "main-detail-actions": [{ id: "delete", label: "删除", icon: "action/delete" }] };
         example.actionBehaviors = { delete: "delete-current" };
       }
 
       const writable = open.map(([k, r]) =>
-        k + (r.enum ? ":" + r.enum.join("|") : r.type ? ":" + r.type : "") + (Object.hasOwn(r, "default") ? "=" + JSON.stringify(r.default) : "")
+        k + (r.enum ? ":" + r.enum.join("|") : r.type ? ":" + [r.type].flat().join("|") : "") + (Object.hasOwn(r, "default") ? "=" + JSON.stringify(r.default) : "")
       ).join(", ");
       console.log(
         `${c.id}${c.context ? " / " + c.context : ""}: ${c.keywords || c.summary}\n`
+        + (c.keywords && c.summary !== c.logicalName ? c.summary + "\n" : "")
         + `可写: ${writable}\n`
         + `插槽: ${c.slots.join(", ") || "无"}`
         + `${c.requiredProps.length ? "\n必填: " + c.requiredProps.join(", ") : ""}`
@@ -195,7 +207,19 @@ try {
     if (!["component", "block", "pattern", "all"].includes(type)) {
       throw Error("Invalid --type (use component|block|pattern|all)");
     }
-    const patternId = flags.get("--pattern");
+    const task = flags.get("--task");
+    const route = task || flags.has("--task-route")
+      ? selectTaskRoute(task, JSON.parse(fs.readFileSync(path.join(ROOT, "references/index/task-routes.source.json"), "utf8")).routes, flags.get("--task-route")).route
+      : null;
+    if (task && !route) throw Error("NO_TASK_ROUTE_MATCH: use discover-page.mjs --task to select a route");
+    const patternId = flags.get("--pattern") || route?.layout;
+    if (route && !route.allowedPatterns.includes(patternId)) throw Error("PATTERN_NOT_ALLOWED: " + patternId);
+    const blockQuery = id => {
+      const args = ["discover-page.mjs", "--task", JSON.stringify(task || route?.id || "<任务>")];
+      if (flags.has("--task-route")) args.push("--task-route", route.id);
+      if (patternId && route?.layout !== patternId) args.push("--pattern", patternId, "--pattern-reason", '"<选择该布局的业务原因>"');
+      return [...args, "--block", id, "--block-only"].join(" ");
+    };
     const region = flags.get("--region");
     const scope = flags.get("--scope");
     const registry = readPatternRegistry();
@@ -219,12 +243,13 @@ try {
     if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw Error("Invalid --limit (use 1..50)");
 
     const blocks = JSON.parse(fs.readFileSync(path.join(ROOT, "references/blocks/index.json"), "utf8")).blocks || [];
-    const blockHits = blocks.map(b => ({
+    const relevant = blocks.filter(b => (!route || route.blockCandidates?.includes(b.id)) && (!pattern || applicableBlock(b, pattern, region)));
+    const blockHits = relevant.map(b => ({
       b,
-      score: scoreMatch(q, b.id, b.title || "", b.when || "", (b.scenarios || []).map(s => `${s.name} ${s.description}`))
+      score: scoreMatch(q, b.id, [b.title, ...(b.aliases || [])].join(" "), b.when || "", [...(b.scenarios || []), ...(b.variants || [])].map(s => `${s.name} ${s.description}`))
     })).filter(x => x.score > 0).sort((a, b) => b.score - a.score || a.b.id.localeCompare(b.b.id)).slice(0, limit);
 
-    const patternHits = registry.patterns.map(p => ({
+    const patternHits = registry.patterns.filter(p => !route || route.allowedPatterns.includes(p.id)).map(p => ({
       p,
       score: scoreMatch(q, p.id, patternAliases[p.id] || "", p.name || "", p.paneOrder || [])
     })).filter(x => x.score > 0).sort((a, b) => b.score - a.score || a.p.id.localeCompare(b.p.id)).slice(0, limit);
@@ -238,20 +263,27 @@ try {
           const slot = slots.get(r.requiredSlot);
           return slot && (!region || slot.owner === region || slot.owner === "page");
         });
-      const base = scoreMatch(q, c.id, c.keywords || "", c.summary || "", rules.flatMap(r => [r.context, ...r.capabilities]));
+      const base = scoreMatch(q, c.id, c.keywords || "", c.summary || "", rules.flatMap(r => [r.context, ...r.capabilities, ...(r.aliases ?? [])]));
       // Region scoping breaks ties only; never overrides an exact component ID/keyword hit.
       const scopedBonus = base > 0 && region && rules.some(r => slots.get(r.requiredSlot)?.owner === region) ? 15 : 0;
       return { c, rules, score: base + scopedBonus };
     })
-      .filter(x => x.score > 0 && (!context || x.rules.length))
+      .filter(x => x.score > 0 && (x.rules.length || (!context && !data.rules.some(r => r.rendererKey === x.c.id))))
       .sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id))
       .slice(0, limit);
 
     const lines = [];
+    const preferredBlock = blockHits[0]?.b;
+    if (!flags.has("--type") && preferredBlock &&
+        (preferredBlock.id === q || preferredBlock.title === q || preferredBlock.aliases?.includes(q))) {
+      console.log('推荐 Block: ' + preferredBlock.id + ' (' + preferredBlock.title + ') — ' + blockQuery(preferredBlock.id));
+      process.exit(0);
+    }
     if (type === "component" || type === "all") {
       if (type === "all" && compHits.length) lines.push("[component]");
       for (const { c, rules } of compHits) {
-        const contexts = [...new Set(rules.map(r => r.context))];
+        const matches = r => r.context === q || r.capabilities.includes(q) || r.aliases?.includes(q);
+        const contexts = [...new Set([...rules.filter(matches), ...rules].map(r => r.context))];
         const shown = contexts.slice(0, 3);
         const more = contexts.length > 3 ? ` (+${contexts.length - 3} more，用 describe ${c.id} 查看全部)` : "";
         lines.push(c.id + ": " + (c.keywords || c.summary) + (shown.length ? "\n场景: " + shown.join(", ") + more : ""));
@@ -260,7 +292,7 @@ try {
     if (type === "block" || type === "all") {
       if (type === "all" && blockHits.length) lines.push("[block]");
       for (const { b } of blockHits) {
-        lines.push(`${b.id} (${b.title}): ${b.when}\n读取: discover-page.mjs --task "<任务>" --block ${b.id}`);
+        lines.push(`${b.id} (${b.title}): ${b.when}\n读取: ${blockQuery(b.id)}`);
       }
     }
     if (type === "pattern" || type === "all") {
@@ -271,7 +303,7 @@ try {
     }
     if (type === "component") {
       if (!compHits.length && blockHits.length) {
-        lines.push(`推荐 Block: ${blockHits[0].b.id} (${blockHits[0].b.title}) — 用 --type block 或 discover-page.mjs --block ${blockHits[0].b.id}`);
+        lines.push(`推荐 Block: ${blockHits[0].b.id} (${blockHits[0].b.title}) — ${blockQuery(blockHits[0].b.id)}`);
       } else if (!compHits.length && patternHits.length) {
         lines.push(`推荐 Pattern: ${patternHits[0].p.id} — 用 --type pattern 查看`);
       } else if (blockHits.length && blockHits[0].score >= 140) {

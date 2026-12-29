@@ -3,7 +3,9 @@
   "logicalName": "Form Field/Default",
   "variants": [
     "input",
-    "select"
+    "select",
+    "readonly",
+    "tag-entry"
   ],
   "states": [
     "default",
@@ -17,7 +19,14 @@
     "disabled",
     "state",
     "surface",
-    "className"
+    "className",
+    "control",
+    "readonly",
+    "value",
+    "layout",
+    "placeholder",
+    "options",
+    "tags"
   ],
   "slots": [
     "label",
@@ -127,5 +136,6 @@
   ],
   "iconSlots": [],
   "iconAliases": [],
-  "comparisonGroup": "containers"
+  "comparisonGroup": "containers",
+  "purpose": "只读表单使用 control=\"readonly\" 或 readonly=true，通过 value 传值。标签录入使用 control=\"tag-entry\" 和 tags。"
 }

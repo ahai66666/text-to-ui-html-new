@@ -21,7 +21,24 @@
           "allowedSizes": ["medium", "large", "xlarge"]
         }
       },
-      "segments": [],
+      "segments": [
+        {
+          "id": "main-content",
+          "kind": "titlebar",
+          "patternSlot": "main-content-title",
+          "semanticContext": "main-content-titlebar",
+          "layout": "two-column",
+          "segmentRole": "main-content",
+          "optional": true,
+          "businessActionSlot": "main-detail-actions",
+          "businessActionModes": [
+            "icon",
+            "icon-text-ghost"
+          ],
+          "defaultBusinessActionMode": "icon-text-ghost",
+          "overflow": "collapse-to-more"
+        }
+      ],
       "rule": "one global Titlebar binding is mandatory; additional pane title segments are resolved from the Pattern contract"
     },
     "pattern-b-three-pane": {

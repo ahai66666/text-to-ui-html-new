@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';import path from 'node:path';import {spawnSync} from 'node:child_process';
+import {contentBlocks,checkBlockOptions} from "./block-route.mjs";
 import {assertSingleEntry,markDelivery,inspectDelivery} from './delivery-entry.mjs';
 import {initPageProject} from './project-init.mjs';
 import {verifyProjectLocales} from './project-locales.mjs';
@@ -50,8 +51,18 @@ function resolveNavigationMode(pattern, requested, contextsByRegion) {
  });
 }
 
+function walkNodes(nodes, visit) {
+ for (const node of nodes ?? []) {
+  visit(node);
+  walkNodes(node.children, visit);
+ }
+}
+
 function placeNavigationGroup(group, rendered, bindings, mode, slots) {
  const destinations = new Set(bindings.map(binding => binding.patternSlot));
+ walkNodes(group.children, node => {
+  if (node.block === 'collapsible-navigation-group') destinations.add(mode.shellSlots.find(slot => slot.placement === 'middle-scroll')?.id);
+ });
  if (destinations.size !== 1) throw Error(`NAVIGATION_GROUP_SLOT: ${group.id}; group content by one navigation slot (${mode.shellSlots.map(slot => slot.id).join(', ')})`);
  const [slotId] = destinations;
  const destination = mode.shellSlots.find(slot => slot.id === slotId);
@@ -115,7 +126,6 @@ function compile(){
   for(const field of ['regionPurposes','density'])if(design[field]!==undefined&&(!design[field]||typeof design[field]!=='object'||Array.isArray(design[field])||Object.values(design[field]).some(v=>typeof v!=='string'||!v.trim())))throw Error('DESIGN_INPUT: '+field+' maps regions to text');
   for(const field of ['readingOrder','informationPriority','relationships'])if(design[field]!==undefined&&!Array.isArray(design[field]))throw Error('DESIGN_INPUT: '+field+' must be an array');
  }
- const walkNodes=(nodes,fn)=>{for(const n of nodes||[]){fn(n);walkNodes(n.children,fn);}};
  const capabilities = new Set(['titlebar', 'primary-navigation-item']);
  const contextsByRegion = new Map();
  for (const group of input.groups) {
@@ -136,9 +146,11 @@ function compile(){
  const navigation = previous&&!previous.navigationMode?undefined:resolveNavigationMode(pattern, layoutInput.navigationMode, contextsByRegion);
  const titlePolicy=pageTitlebarPolicy(ROOT,pattern.id);
  const titlebarSize=assertTitlebarSize({options:{size:layoutInput.titlebarSize}},titlePolicy,'global-title-layer');
- const detailSegment=titlePolicy.preset.segments.find(segment=>segment.businessActionSlot);
+ const actionSegment=titlePolicy.preset.segments.find(segment=>segment.businessActionSlot);
+ const splitTitle = actionSegment?.optional && (input.detailActions?.length || contextsByRegion.get(actionSegment.id)?.has(actionSegment.semanticContext));
+ const detailSegment = actionSegment?.optional && !splitTitle ? null : actionSegment;
  const actionSlot=detailSegment?.businessActionSlot;
- if(Object.hasOwn(input,'detailActions')&&(!actionSlot||!Array.isArray(input.detailActions)))throw Error('DETAIL_ACTIONS_UNAVAILABLE: detailActions requires a Pattern with a detail action slot and an array of actions');
+ if(Object.hasOwn(input,'detailActions')&&(!actionSegment||!Array.isArray(input.detailActions)))throw Error('DETAIL_ACTIONS_UNAVAILABLE: detailActions requires a Pattern with a detail action slot and an array of actions');
  for(const region of [...Object.keys(design?.regionPurposes??{}),...Object.keys(design?.density??{})])if(!pattern.paneOrder.includes(region))throw Error('UNKNOWN_PATTERN_REGION: design / '+region);
  const groupIds=new Set(input.groups.map(g=>g.id));
  const entityMap=new Map(input.entities.map(e=>[e.id,e]));
@@ -161,7 +173,22 @@ function compile(){
  const bindings=[],groups=[],recipes=[],stylePlan=[],regions=Object.fromEntries(pattern.paneOrder.map(r=>[r,[]])),used=new Set();
  const claim=id=>{if(!id||used.has(id))throw Error('MISSING_OR_DUPLICATE_ID: '+id);used.add(id);};
  const addBinding=(id,c,region,options,extra={})=>{const behaviorId=extra.behaviorId;bindings.push({id,logicalName:c.logicalName,region,...(c.context?{semanticContext:c.context}:{}),options,...extra});return {kind:'component',bindingId:id};};
- function node(n,region,groupId){keys(n,['id','use','context','options','slots','slot','behavior','actionBehaviors','text','tag','children','composition'],'node');claim(n.id);
+ const blockGroups = new Set();
+ function node(n,region,groupId){
+  if (n.block) {
+   keys(n, ['id','block','options'], 'block');
+   claim(n.id);
+   if (!Object.hasOwn(contentBlocks,n.block)) throw Error('STRUCTURAL_OR_UNKNOWN_BLOCK: '+n.block+'; use discover-page --block-only');
+   if (!context.blockCandidates?.some(b=>b.id===n.block && b.region===region)) throw Error('BLOCK_NOT_APPLICABLE: '+n.block+' / '+region);
+   const options=n.options??{};
+   checkBlockOptions(n.block,options);
+   if(n.block==='card') options.id??=n.id;
+   if(n.block==='collapsible-navigation-group') options.idPrefix??=n.id;
+   if(n.block==='grouped-mail-list' && Array.isArray(options.groups)) options.groups.forEach((g,i)=>{g.contentId??=n.id+'-'+i});
+   blockGroups.add(groupId);
+   return {kind:'block',id:n.id,block:n.block,options};
+  }
+  keys(n,['id','use','context','options','slots','slot','behavior','actionBehaviors','text','tag','children','composition'],'node');claim(n.id);
  if(n.use){
   const c = select(n.use, n.context);
   const supplied=n.options&&typeof n.options==='object'&&!Array.isArray(n.options)?{...n.options}:n.options??{};
@@ -210,7 +237,7 @@ function compile(){
  const shellId='system-shell',navRegion=pattern.paneOrder[0];claim(shellId);const shellChildren=[];
  const title=select('titlebar','global-titlebar');
  const globalSegment=titlePolicy.preset.segments.find(segment=>segment.patternSlot===title.requiredSlot);
- const titleOptions={label:input.title,layout:globalSegment?.layout??previous?.globalTitlebarLayout??(pattern.titleLayer.segments.length>2?'three-column':'two-column'),segmentRole:globalSegment?.segmentRole??'global',size:titlebarSize};
+ const titleOptions={label:input.title,layout:globalSegment?.layout??previous?.globalTitlebarLayout??(pattern.titleLayer.segments.length>2?'three-column':'two-column'),segmentRole:splitTitle?'primary-navigation':globalSegment?.segmentRole??'global',size:titlebarSize};
  shellChildren.push(addBinding('system-title',title,navRegion,optionsFor(title,titleOptions),{patternSlot:'global-title-layer'}));
  const navGroups=input.groups.filter(g=>g.region===navRegion);if(!navGroups.length)throw Error('Navigation content must be provided in '+navRegion);
  for(const g of input.groups){keys(g,['id','region','purpose','children','composition','entities','module'],'group');claim(g.id);if(!regions[g.region])throw Error('UNKNOWN_PATTERN_REGION: '+g.region);if(!g.purpose||!Array.isArray(g.children))throw Error('Group requires purpose and children');
@@ -222,7 +249,7 @@ function compile(){
  const groupEntities=g.entities??input.entities.map(e=>e.id);
  if(!Array.isArray(groupEntities)||groupEntities.some(id=>!entityMap.has(id)))throw Error('GROUP_ENTITY: '+g.id);
  groups.push({id:g.id,region:g.region,purpose:g.purpose,dataEntities:groupEntities});
- const ids=bindings.slice(before).map(b=>b.id);recipes.push({id:g.id+'-recipe',contentGroupId:g.id,region:g.region,compositionId:g.id,...(ids.length?{kind:'registered-composition',bindingIds:ids}:{kind:'content-composition'})});
+ const ids=bindings.slice(before).map(b=>b.id);recipes.push({id:g.id+'-recipe',contentGroupId:g.id,region:g.region,compositionId:g.id,...(ids.length?{kind:'registered-composition',bindingIds:ids}:{kind:blockGroups.has(g.id)?'block-composition':'content-composition'})});
  if(g.module){moduleBindings.set(g.id,ids);const moduleStates=pageStates.filter(s=>!s.appliesTo?.length||s.appliesTo.includes(g.id)).map(s=>s.id);const m=g.module;for(const key of ['source','stylesheet','missingCapability','registryQueries','reviewedCandidates'])if(m[key]===undefined)throw Error('module requires '+key);const recipe=recipes.at(-1);Object.assign(recipe,{kind:'page-composite',fields:[...new Set(groupEntities.flatMap(id=>entityMap.get(id).fields))],states:moduleStates.length?moduleStates:['default'],missingCapability:m.missingCapability,registryQueries:m.registryQueries,reviewedCandidates:m.reviewedCandidates,tokenRoles:['space/5'],disposition:'page-owned'});}
  stylePlan.push({id:g.id,region:g.region,className:rendered.className,tokenRoles:['space/5'],componentBoundary:'preserve'});
  }

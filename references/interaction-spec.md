@@ -157,7 +157,7 @@ Use the lightest overlay that supports the task:
 - **PROJECT:** Card titles use Title_S (20px / 28px / Bold 700). Card body content keeps its component-specific Body or Caption role.
 
 - **PROJECT:** A standard Form Field stacks title above the content control. The title uses Body_M (14px / 20px / Regular 400) and the primary text color; title-to-control spacing is the 8px `--gap-field-label` token. Adjacent fields, including row and column gaps in a multi-column form, use the 16px `--gap-form-field` token.
-- **PROJECT:** Text entered or displayed inside Input, Search, Textarea, field Select/Combobox, Date Picker, Time Picker, and Input OTP always uses Body_L (16px / 22px / Regular 400). Popup menu options and helper text retain their own component typography.
+- **PROJECT:** Text entered or displayed inside Input, Search, Textarea, field Select/Combobox, Date Picker, and Time Picker always uses Body_L (16px / 22px / Regular 400). Popup menu options and helper text retain their own component typography.
 - **PROJECT:** Allow users to type without disruptive validation on every keystroke unless immediate validation is necessary.
 - **PROJECT:** Run complete validation on blur or submit according to field semantics.
 - **PROJECT:** Place field errors near the affected control and explain how to resolve them.

@@ -2,7 +2,8 @@
   "id": "calendar",
   "logicalName": "Calendar/Default",
   "variants": [
-    "default"
+    "default",
+    "small"
   ],
   "states": [
     "default",
@@ -15,7 +16,10 @@
     "value",
     "disabled",
     "state",
-    "className"
+    "className",
+    "size",
+    "eventDays",
+    "selectedDay"
   ],
   "slots": [
     "label",
@@ -107,5 +111,10 @@
   "iconAliases": [
     "field/calendar"
   ],
-  "comparisonGroup": "choices"
+  "comparisonGroup": "choices",
+  "purpose": "日历支持 default 和 small 两种尺寸，eventDays 标记事件日期，selectedDay 指定选中日期。",
+  "sizes": [
+    "default",
+    "small"
+  ]
 }

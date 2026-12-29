@@ -67,7 +67,49 @@ for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort()){
  coverage.push({id:contract.id,source:impl,contractSha256:sha(fs.readFileSync(path.join(dir,file))),parameters:Object.fromEntries(Object.keys(inputs).map(k=>[k,{disposition:'model-writable',...(inputs[k].type?{}:{typeStatus:'not-declared; upstream validation retained'})}])),scenarios:rules.filter(r=>r.rendererKey===contract.id).map(r=>({context:r.context,capabilities:r.capabilities,parameters:Object.fromEntries(Object.keys(inputs).map(k=>[k,{disposition:Object.hasOwn(r.requiredOptions||{},k)?'scenario-fixed':r.systemManaged?.includes(k)?'system-managed':r.allowedProps&&!r.allowedProps.includes(k)?'not-exposed-in-context':'model-writable',...(Object.hasOwn(r.requiredOptions||{},k)?{value:r.requiredOptions[k]}:{})}]))})),systemManaged:['component-identity','implementation','canonical-style-loading',...managed.filter(k=>(contract.props||[]).includes(k))],unsupported:unsupported.map(name=>({name,reason:'JSON consumer binds behavior through interactions; function callbacks require a declared business module'}))});
 }
 for(const r of rules){const c=components.find(c=>c.id===r.rendererKey);if(!c)throw Error('Unknown rule component '+r.rendererKey);for(const key of r.allowedSlots||[])if(!c.slots.includes(key))throw Error('Unknown scenario slot '+r.context+'.'+key);for(const key of [...(r.allowedProps||[]),...(r.requiredProps||[])])if(!c.inputs[key])throw Error('Unknown scenario property '+r.context+'.'+key);for(const key of r.requiredProps||[])if(r.allowedProps&&!r.allowedProps.includes(key))throw Error('Required scenario property hidden: '+r.context+'.'+key);for(const[k,v]of Object.entries(r.requiredOptions||{}))if(!c.inputs[k]||(c.inputs[k].enum&&!c.inputs[k].enum.includes(v)))throw Error('Invalid fixed option '+r.context+'.'+k);}
-fs.mkdirSync(path.join(ROOT,'consumer'),{recursive:true});
-fs.writeFileSync(path.join(ROOT,'consumer/catalog.json'),JSON.stringify({schemaVersion:1,skill:'text-to-ui-html-new',version:'0.1.1',components,rules}));
-fs.writeFileSync(path.join(ROOT,'consumer/coverage.json'),JSON.stringify({schemaVersion:1,components:coverage},null,2)+'\n');
+
+// Handwritten usage notes stay in the first three columns. Refresh the interface
+// column from the same contracts that back consumer.mjs describe.
+function usageIndex(markdown) {
+ const byId = new Map(components.map(c => [c.id, c]));
+ const seen = new Set();
+ const start = markdown.indexOf('## 5.');
+ if (start < 0) throw Error('Missing component usage table');
+ const rows = markdown.slice(start).split('\n').map(line => {
+  if (line.startsWith('| 组件 ID |')) return '| 组件 ID | 用途 | 使用说明 | 公开场景或参数（自动生成） |';
+  if (line.startsWith('| --- |')) return '| --- | --- | --- | --- |';
+  const id = line.match(/^\| (?:★ )?`([\w-]+)` \|/)?.[1];
+  if (!id) return line;
+  const component = byId.get(id);
+  if (!component || seen.has(id)) throw Error('Unknown or duplicate usage entry: '+id);
+  seen.add(id);
+  const contexts = [...new Set(rules.filter(r => r.rendererKey === id).map(r => r.context))];
+  const fields = Object.entries(component.inputs).map(([key, schema]) =>
+   schema.enum && ['variant','mode','size'].includes(key) ? key+'='+schema.enum.join('/') : key);
+  const summary = contexts.length ? 'context '+contexts.join(', ') : fields.join(', ') || '—';
+  const cells = line.split(' | ');
+  return cells.slice(0,3).join(' | ').replace(/ \|$/, '')+' | '+summary+' |';
+ }).join('\n');
+ for (const id of byId.keys()) if (!seen.has(id)) throw Error('Missing usage note for '+id);
+ const counted = rows.split(/(?=^### )/m).map(section => {
+  const count = section.split('\n').filter(line => /^\| (?:★ )?`/.test(line)).length;
+  return section.replace(/^(### [^\n（]+)（\d+）/, '$1（'+count+'）');
+ }).join('').replace(/^(## 5\.[^\n（]+)（\d+）/, '$1（'+components.length+'）');
+ return markdown.slice(0,start).replace(/全部 \d+ 个组件/, '全部 '+components.length+' 个组件')+counted;
+}
+
+const check = process.argv.includes('--check');
+function publish(relative, text) {
+ const file = path.join(ROOT,relative);
+ if (check) {
+  if (fs.readFileSync(file,'utf8') !== text) throw Error('Stale generated file: '+relative);
+ } else {
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  fs.writeFileSync(file,text);
+ }
+}
+const guide = 'references/components_index.md';
+publish(guide,usageIndex(fs.readFileSync(path.join(ROOT,guide),'utf8')));
+publish('consumer/catalog.json',JSON.stringify({schemaVersion:1,skill:'text-to-ui-html-new',version:'0.1.1',components,rules}));
+publish('consumer/coverage.json',JSON.stringify({schemaVersion:1,components:coverage},null,2)+'\n');
 console.log(JSON.stringify({ok:true,components:components.length,scenarios:rules.length}));

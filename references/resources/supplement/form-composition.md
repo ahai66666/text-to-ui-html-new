@@ -11,6 +11,4 @@
 | Native Select | Label, native select, 16px disclosure icon | Prefer for small stable option sets when platform-native menus are desirable. The disclosure icon is inset from the right by `--padding-select-x`; trailing content padding reserves the icon, gap, and right inset. |
 | Slider | Label, range input, value output | Arrow keys adjust; Home/End reach limits; visible value and min/max semantics are present. |
 | Toggle | Toggle button | Uses `aria-pressed`; icon-only variants require an accessible name. |
-| Input OTP | Segmented numeric inputs | Auto-advance, Backspace recovery, paste support, and a complete group label. |
-| Kbd | Keyboard token | Presentation only; shortcut also appears in accessible text or control label. |
 

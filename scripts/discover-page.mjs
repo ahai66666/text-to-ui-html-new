@@ -7,11 +7,13 @@ import {pageTitlebarPolicy} from './titlebar-scene.mjs';
 import {navigationSlotRequired} from './pattern-contract-lib.mjs';
 const rawArgs=process.argv.slice(2);
 if(!rawArgs.length||rawArgs.includes('--help')||rawArgs.includes('-h')){
- console.log('discover-page.mjs --task "<任务>" [--pattern <ID>] [--pattern-reason "<原因>"] [--block <ID>] [--interaction secondary-page] [--capabilities <cap,...>] [--pretty]');
+ console.log('discover-page.mjs --task "<任务>" [--pattern <ID>] [--pattern-reason "<原因>"] [--block <ID> [--block-only]] [--interaction secondary-page] [--capabilities <cap,...>] [--pretty]');
  process.exit(0);
 }
 const pretty=rawArgs.includes('--pretty');
-const args=rawArgs.filter(arg=>arg!=='--pretty');
+const blockOnly=rawArgs.includes('--block-only');
+if(blockOnly && !rawArgs.includes('--block')) throw Error('--block-only requires --block <ID>');
+const args=rawArgs.filter(arg=>arg!=='--pretty' && arg!=='--block-only');
 const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts/resolve-context.mjs'),...args,'--discover','--repo',ROOT,'--skill-root',ROOT],{cwd:ROOT,encoding:'utf8',maxBuffer:20*1024*1024});
 if(cp.status!==0){
  const err=cp.stderr||cp.stdout;
@@ -47,6 +49,11 @@ if(cp.status!==0){
 }
 const c=JSON.parse(cp.stdout);
 if(!c.route?.allowedPatterns?.length)throw Error('Missing allowed Pattern decisions in resolved context');
+if (blockOnly) {
+  const {id,region,placement,example,examples} = c.block;
+  console.log(JSON.stringify({id,pattern:c.layout.id,region,placement,example,examples},null,pretty?2:0));
+  process.exit(0);
+}
 const pattern = c.layout.contract;
 const navigationModes = (pattern.navigationModes ?? []).map(mode => ({
   input: {navigationMode: mode.id},

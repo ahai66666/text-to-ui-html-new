@@ -1,10 +1,10 @@
 (()=>{'use strict';const __modules={0:(__exports,__require)=>{
 const __imp0 = __require(1); const bindColorReferences = __imp0["bindColorReferences"];
 const __imp1 = __require(4); const DEFAULT_CHECKBOX_CARD_ITEMS = __imp1["DEFAULT_CHECKBOX_CARD_ITEMS"]; const DEFAULT_MAIL_CARD_ITEMS = __imp1["DEFAULT_MAIL_CARD_ITEMS"]; const DEFAULT_SCHEDULE_CARD_ITEMS = __imp1["DEFAULT_SCHEDULE_CARD_ITEMS"]; const renderCard = __imp1["renderCard"]; const renderCollapsibleNavigationGroup = __imp1["renderCollapsibleNavigationGroup"]; const renderGroupedMailList = __imp1["renderGroupedMailList"]; const renderHtmlComponent = __imp1["renderHtmlComponent"]; const renderIconButtonGroup = __imp1["renderIconButtonGroup"]; const renderPrimaryNavigationSidebar = __imp1["renderPrimaryNavigationSidebar"]; const renderRuntimeHtmlComponent = __imp1["renderRuntimeHtmlComponent"];
-const __imp2 = __require(92); const bindPreviewInteractions = __imp2["bindPreviewInteractions"];
-const __imp3 = __require(93); const renderContractInspectorBodyHtml = __imp3["renderContractInspectorBodyHtml"];
-const __imp4 = __require(94); const readinessInfoFor = __imp4["readinessInfoFor"]; const setCatalogPolicy = __imp4["setCatalogPolicy"];
-const __imp5 = __require(95); const mountPatternBaseline = __imp5["mountPatternBaseline"];
+const __imp2 = __require(88); const bindPreviewInteractions = __imp2["bindPreviewInteractions"];
+const __imp3 = __require(89); const renderContractInspectorBodyHtml = __imp3["renderContractInspectorBodyHtml"];
+const __imp4 = __require(90); const readinessInfoFor = __imp4["readinessInfoFor"]; const setCatalogPolicy = __imp4["setCatalogPolicy"];
+const __imp5 = __require(91); const mountPatternBaseline = __imp5["mountPatternBaseline"];
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const chevronSvg = '<svg class="gallery-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
@@ -1469,6 +1469,7 @@ __exports["cssText"] = cssText;
 3:(__exports,__require)=>{
 // Generated from packages/tokens/src/tokens.colors.css. Do not edit.
 const canonicalColorVariables = Object.freeze([
+  "--border-hairline",
   "--color-accent",
   "--color-accent-hover",
   "--color-accent-hover-layer",
@@ -1604,6 +1605,30 @@ const canonicalColorVariables = Object.freeze([
   "--color-primary",
   "--color-primary-level-unselected",
   "--color-primary-text",
+  "--color-schedule-0-soft",
+  "--color-schedule-0-solid",
+  "--color-schedule-0-text",
+  "--color-schedule-1-soft",
+  "--color-schedule-1-solid",
+  "--color-schedule-1-text",
+  "--color-schedule-2-soft",
+  "--color-schedule-2-solid",
+  "--color-schedule-2-text",
+  "--color-schedule-3-soft",
+  "--color-schedule-3-solid",
+  "--color-schedule-3-text",
+  "--color-schedule-4-soft",
+  "--color-schedule-4-solid",
+  "--color-schedule-4-text",
+  "--color-schedule-5-soft",
+  "--color-schedule-5-solid",
+  "--color-schedule-5-text",
+  "--color-schedule-6-soft",
+  "--color-schedule-6-solid",
+  "--color-schedule-6-text",
+  "--color-schedule-7-soft",
+  "--color-schedule-7-solid",
+  "--color-schedule-7-text",
   "--color-secondary",
   "--color-secondary-hover",
   "--color-sidebar-accent",
@@ -1648,24 +1673,24 @@ __exports["canonicalColorVariables"] = canonicalColorVariables;
 },
 4:(__exports,__require)=>{
 const __imp0 = __require(5); const baseHtmlComponents = __imp0["htmlComponents"]; const renderHtmlComponent = __imp0["renderHtmlComponent"]; const resolveHtmlRendererKey = __imp0["resolveHtmlRendererKey"];
-const __imp1 = __require(78); const renderButtonGallery = __imp1["renderButtonGallery"]; const renderInputGallery = __imp1["renderInputGallery"]; const renderSearchGallery = __imp1["renderSearchGallery"]; const renderSidebarGallery = __imp1["renderSidebarGallery"]; const renderPrimaryNavigationItemGallery = __imp1["renderPrimaryNavigationItemGallery"]; const renderListCardGallery = __imp1["renderListCardGallery"]; const renderRuntimeHtmlComponent = __imp1["renderRuntimeHtmlComponent"];
+const __imp1 = __require(74); const renderButtonGallery = __imp1["renderButtonGallery"]; const renderInputGallery = __imp1["renderInputGallery"]; const renderSearchGallery = __imp1["renderSearchGallery"]; const renderSidebarGallery = __imp1["renderSidebarGallery"]; const renderPrimaryNavigationItemGallery = __imp1["renderPrimaryNavigationItemGallery"]; const renderListCardGallery = __imp1["renderListCardGallery"]; const renderRuntimeHtmlComponent = __imp1["renderRuntimeHtmlComponent"];
 
-const __re2 = __require(79); __exports["toggleDisclosure"] = __re2["toggleDisclosure"];
-const __re3 = __require(80); __exports["selectSidebarItem"] = __re3["selectSidebarItem"];
+const __re2 = __require(75); __exports["toggleDisclosure"] = __re2["toggleDisclosure"];
+const __re3 = __require(76); __exports["selectSidebarItem"] = __re3["selectSidebarItem"];
 const __re4 = __require(1); __exports["bindColorReferences"] = __re4["bindColorReferences"];
 const __re5 = __require(29); __exports["createTitlebarSegments"] = __re5["createTitlebarSegments"];
 const __re6 = __require(28); __exports["renderTitlebarSegment"] = __re6["renderTitlebarSegment"];
-const __re7 = __require(81); __exports["bindTitlebarOverflow"] = __re7["bindTitlebarOverflow"];
-const __re8 = __require(82); __exports["bindInputTagEntry"] = __re8["bindInputTagEntry"];
-const __re9 = __require(83); __exports["bindComponentInteractions"] = __re9["bindComponentInteractions"];
-const __re10 = __require(84); __exports["renderPrimaryNavigationSidebar"] = __re10["renderPrimaryNavigationSidebar"]; __exports["createPrimaryNavigationBlockSlots"] = __re10["createPrimaryNavigationBlockSlots"];
-const __re11 = __require(85); __exports["renderCollapsibleNavigationGroup"] = __re11["renderCollapsibleNavigationGroup"]; __exports["DEFAULT_COLLAPSIBLE_NAV_GROUPS"] = __re11["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
-const __re12 = __require(86); __exports["renderCard"] = __re12["renderCard"]; __exports["renderMailCard"] = __re12["renderMailCard"]; __exports["renderCheckboxCard"] = __re12["renderCheckboxCard"]; __exports["renderScheduleCard"] = __re12["renderScheduleCard"]; __exports["DEFAULT_MAIL_CARD_ITEMS"] = __re12["DEFAULT_MAIL_CARD_ITEMS"]; __exports["DEFAULT_CHECKBOX_CARD_ITEMS"] = __re12["DEFAULT_CHECKBOX_CARD_ITEMS"]; __exports["DEFAULT_SCHEDULE_CARD_ITEMS"] = __re12["DEFAULT_SCHEDULE_CARD_ITEMS"];
-const __re13 = __require(87); __exports["renderGroupedMailList"] = __re13["renderGroupedMailList"]; __exports["DEFAULT_GROUPED_MAIL_LIST"] = __re13["DEFAULT_GROUPED_MAIL_LIST"];
+const __re7 = __require(77); __exports["bindTitlebarOverflow"] = __re7["bindTitlebarOverflow"];
+const __re8 = __require(78); __exports["bindInputTagEntry"] = __re8["bindInputTagEntry"];
+const __re9 = __require(79); __exports["bindComponentInteractions"] = __re9["bindComponentInteractions"];
+const __re10 = __require(80); __exports["renderPrimaryNavigationSidebar"] = __re10["renderPrimaryNavigationSidebar"]; __exports["createPrimaryNavigationBlockSlots"] = __re10["createPrimaryNavigationBlockSlots"];
+const __re11 = __require(81); __exports["renderCollapsibleNavigationGroup"] = __re11["renderCollapsibleNavigationGroup"]; __exports["DEFAULT_COLLAPSIBLE_NAV_GROUPS"] = __re11["DEFAULT_COLLAPSIBLE_NAV_GROUPS"];
+const __re12 = __require(82); __exports["renderCard"] = __re12["renderCard"]; __exports["renderMailCard"] = __re12["renderMailCard"]; __exports["renderCheckboxCard"] = __re12["renderCheckboxCard"]; __exports["renderScheduleCard"] = __re12["renderScheduleCard"]; __exports["DEFAULT_MAIL_CARD_ITEMS"] = __re12["DEFAULT_MAIL_CARD_ITEMS"]; __exports["DEFAULT_CHECKBOX_CARD_ITEMS"] = __re12["DEFAULT_CHECKBOX_CARD_ITEMS"]; __exports["DEFAULT_SCHEDULE_CARD_ITEMS"] = __re12["DEFAULT_SCHEDULE_CARD_ITEMS"];
+const __re13 = __require(83); __exports["renderGroupedMailList"] = __re13["renderGroupedMailList"]; __exports["DEFAULT_GROUPED_MAIL_LIST"] = __re13["DEFAULT_GROUPED_MAIL_LIST"];
 const __re14 = __require(30); __exports["renderTitlebarActionOverflow"] = __re14["renderTitlebarActionOverflow"];
-const __re15 = __require(88); __exports["renderIconButtonGroup"] = __re15["renderIconButtonGroup"]; __exports["DEFAULT_ICON_BUTTON_GROUP_ITEMS"] = __re15["DEFAULT_ICON_BUTTON_GROUP_ITEMS"];
+const __re15 = __require(84); __exports["renderIconButtonGroup"] = __re15["renderIconButtonGroup"]; __exports["DEFAULT_ICON_BUTTON_GROUP_ITEMS"] = __re15["DEFAULT_ICON_BUTTON_GROUP_ITEMS"];
 const __re16 = __require(24); __exports["renderPrimaryNavigationBar"] = __re16["renderPrimaryNavigationBar"];
-const __re17 = __require(89); __exports["collectHtmlComponentEvidence"] = __re17["collectHtmlComponentEvidence"]; __exports["collectHtmlVisualSnapshot"] = __re17["collectHtmlVisualSnapshot"];
+const __re17 = __require(85); __exports["collectHtmlComponentEvidence"] = __re17["collectHtmlComponentEvidence"]; __exports["collectHtmlVisualSnapshot"] = __re17["collectHtmlVisualSnapshot"];
 __exports["renderHtmlComponent"] = renderHtmlComponent; __exports["resolveHtmlRendererKey"] = resolveHtmlRendererKey; __exports["renderButtonGallery"] = renderButtonGallery; __exports["renderInputGallery"] = renderInputGallery; __exports["renderSearchGallery"] = renderSearchGallery; __exports["renderSidebarGallery"] = renderSidebarGallery; __exports["renderPrimaryNavigationItemGallery"] = renderPrimaryNavigationItemGallery; __exports["renderListCardGallery"] = renderListCardGallery; __exports["renderRuntimeHtmlComponent"] = renderRuntimeHtmlComponent;
 
 const htmlComponents = {
@@ -1713,32 +1738,28 @@ const __imp26 = __require(17); const render_avatar = __imp26["render"];
 const __imp27 = __require(46); const render_badge = __imp27["render"];
 const __imp28 = __require(47); const render_status_tag = __imp28["render"];
 const __imp29 = __require(48); const render_table = __imp29["render"];
-const __imp30 = __require(49); const render_data_table = __imp30["render"];
-const __imp31 = __require(50); const render_pagination = __imp31["render"];
-const __imp32 = __require(51); const render_breadcrumb = __imp32["render"];
-const __imp33 = __require(52); const render_progress = __imp33["render"];
-const __imp34 = __require(53); const render_empty = __imp34["render"];
-const __imp35 = __require(54); const render_label = __imp35["render"];
-const __imp36 = __require(55); const render_alert = __imp36["render"];
-const __imp37 = __require(56); const render_tooltip = __imp37["render"];
-const __imp38 = __require(57); const render_snackbar = __imp38["render"];
-const __imp39 = __require(58); const render_chips = __imp39["render"];
-const __imp40 = __require(59); const render_dialog = __imp40["render"];
-const __imp41 = __require(62); const render_alert_dialog = __imp41["render"];
-const __imp42 = __require(63); const render_semi_modal = __imp42["render"];
-const __imp43 = __require(64); const render_context_menu = __imp43["render"];
-const __imp44 = __require(19); const render_dropdown_menu = __imp44["render"];
-const __imp45 = __require(65); const render_popover = __imp45["render"];
-const __imp46 = __require(66); const render_hover_card = __imp46["render"];
-const __imp47 = __require(67); const render_slider = __imp47["render"];
-const __imp48 = __require(68); const render_color_picker = __imp48["render"];
-const __imp49 = __require(69); const render_input_otp = __imp49["render"];
-const __imp50 = __require(70); const render_kbd = __imp50["render"];
-const __imp51 = __require(71); const render_chart = __imp51["render"];
-const __imp52 = __require(72); const render_calendar = __imp52["render"];
-const __imp53 = __require(74); const render_date_picker = __imp53["render"];
-const __imp54 = __require(76); const render_time_picker = __imp54["render"];
-const __imp55 = __require(77); const render_attachment = __imp55["render"];
+const __imp30 = __require(49); const render_pagination = __imp30["render"];
+const __imp31 = __require(50); const render_breadcrumb = __imp31["render"];
+const __imp32 = __require(51); const render_progress = __imp32["render"];
+const __imp33 = __require(52); const render_empty = __imp33["render"];
+const __imp34 = __require(53); const render_label = __imp34["render"];
+const __imp35 = __require(54); const render_alert = __imp35["render"];
+const __imp36 = __require(55); const render_tooltip = __imp36["render"];
+const __imp37 = __require(56); const render_snackbar = __imp37["render"];
+const __imp38 = __require(57); const render_chips = __imp38["render"];
+const __imp39 = __require(58); const render_dialog = __imp39["render"];
+const __imp40 = __require(61); const render_alert_dialog = __imp40["render"];
+const __imp41 = __require(62); const render_semi_modal = __imp41["render"];
+const __imp42 = __require(63); const render_context_menu = __imp42["render"];
+const __imp43 = __require(19); const render_dropdown_menu = __imp43["render"];
+const __imp44 = __require(64); const render_popover = __imp44["render"];
+const __imp45 = __require(65); const render_hover_card = __imp45["render"];
+const __imp46 = __require(66); const render_slider = __imp46["render"];
+const __imp47 = __require(67); const render_color_picker = __imp47["render"];
+const __imp48 = __require(68); const render_calendar = __imp48["render"];
+const __imp49 = __require(70); const render_date_picker = __imp49["render"];
+const __imp50 = __require(72); const render_time_picker = __imp50["render"];
+const __imp51 = __require(73); const render_attachment = __imp51["render"];
 
 const htmlComponents = {
   "native-select": render_native_select,
@@ -1779,7 +1800,6 @@ const htmlComponents = {
   "status-tag": render_status_tag,
   "statusTag": render_status_tag,
   "table": render_table,
-  "dataTable": render_data_table,
   "pagination": render_pagination,
   "breadcrumb": render_breadcrumb,
   "progress": render_progress,
@@ -1798,9 +1818,6 @@ const htmlComponents = {
   "hover-card": render_hover_card,
   "slider": render_slider,
   "color-picker": render_color_picker,
-  "input-otp": render_input_otp,
-  "kbd": render_kbd,
-  "chart": render_chart,
   "calendar": render_calendar,
   "date-picker": render_date_picker,
   "time-picker": render_time_picker,
@@ -1917,6 +1934,7 @@ const renderIconTextDropdown = ({ label = "新建项目", iconName = "action/add
 
 const componentId = "button";
 const renderer = (options = {}) => {
+  if (options?.icon && !options.iconName) options = { ...options, iconName: options.icon };
   if (options?.mode === "split-dropdown") return renderSplitDropdown(options);
   if (options?.mode === "icon-text-dropdown") return renderIconTextDropdown(options);
   return renderButton(options);
@@ -3780,7 +3798,7 @@ const tableState = (id = "table", { title = "项目列表", columns = ["名称",
     const tone = index === 2 ? ({ "进行中": "info", "已完成": "success" }[String(value)] ?? null) : null;
     return `<td data-typography-role="body-l">${tone ? `<span class="tui-badge tui-badge--${tone}" data-typography-role="body-s">${label}</span>` : label}</td>`;
   };
-  return `<div class="tui-component tui-table" ${attrs(id, `${id === "data-table" ? "Data Table" : "Table"}/Default`, "default", "default")}><div class="tui-table__heading"><h4 data-slot="title" data-typography-role="title-s">${escapeHtml(title)}</h4><span data-slot="description" data-typography-role="body-m">${rows.length} 个项目</span></div><table><thead><tr>${columns.map((name) => `<th scope="col" data-typography-role="body-m">${escapeHtml(name)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tui-component tui-table" ${attrs(id, "Table/Default", "default", "default")}><div class="tui-table__heading"><h4 data-slot="title" data-typography-role="title-s">${escapeHtml(title)}</h4><span data-slot="description" data-typography-role="body-m">${rows.length} 个项目</span></div><table><thead><tr>${columns.map((name) => `<th scope="col" data-typography-role="body-m">${escapeHtml(name)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
 };
 
 const componentId = "table";
@@ -3793,18 +3811,6 @@ __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
 49:(__exports,__require)=>{
-const __imp0 = __require(48); const tableState = __imp0["tableState"];
-const __imp1 = __require(8); const renderMarkup = __imp1["renderMarkup"];
-
-const componentId = "data-table";
-const renderer = (options = {}) => tableState("data-table", options);
-const render = (options) => renderMarkup(componentId, options, renderer);
-__exports.default = render;
-
-__exports["componentId"] = componentId;
-__exports["render"] = render;
-},
-50:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(9); const icon = __imp2["icon"];
@@ -3834,7 +3840,7 @@ __exports["paginationState"] = paginationState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-51:(__exports,__require)=>{
+50:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(9); const icon = __imp2["icon"];
@@ -3877,7 +3883,7 @@ __exports["breadcrumbState"] = breadcrumbState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-52:(__exports,__require)=>{
+51:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -3893,7 +3899,7 @@ __exports["progressState"] = progressState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-53:(__exports,__require)=>{
+52:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -3909,7 +3915,7 @@ __exports["emptyState"] = emptyState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-54:(__exports,__require)=>{
+53:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -3925,7 +3931,7 @@ __exports["labelState"] = labelState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-55:(__exports,__require)=>{
+54:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(9); const icon = __imp2["icon"];
@@ -3952,7 +3958,7 @@ __exports["alertState"] = alertState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-56:(__exports,__require)=>{
+55:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -3973,7 +3979,7 @@ __exports["tooltipState"] = tooltipState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-57:(__exports,__require)=>{
+56:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(6); const escapeHtml = __imp1["escapeHtml"];
 const __imp2 = __require(11); const attrs = __imp2["attrs"];
@@ -4001,7 +4007,7 @@ __exports["snackbarState"] = snackbarState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-58:(__exports,__require)=>{
+57:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(9); const icon = __imp2["icon"];
@@ -4022,9 +4028,9 @@ __exports["chipsState"] = chipsState;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-59:(__exports,__require)=>{
+58:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(60); const overlayLayer = __imp1["overlayLayer"];
+const __imp1 = __require(59); const overlayLayer = __imp1["overlayLayer"];
 
 const dialog = (options = {}) => {
   const hasCustom = Object.keys(options).some(k => options[k] !== undefined);
@@ -4077,9 +4083,9 @@ __exports["dialog"] = dialog;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-60:(__exports,__require)=>{
+59:(__exports,__require)=>{
 const __imp0 = __require(6); const escapeHtml = __imp0["escapeHtml"];
-const __imp1 = __require(61); const openOverlayHandler = __imp1["openOverlayHandler"]; const closeOverlayHandler = __imp1["closeOverlayHandler"]; const escapeOverlayHandler = __imp1["escapeOverlayHandler"];
+const __imp1 = __require(60); const openOverlayHandler = __imp1["openOverlayHandler"]; const closeOverlayHandler = __imp1["closeOverlayHandler"]; const escapeOverlayHandler = __imp1["escapeOverlayHandler"];
 const __imp2 = __require(11); const attrs = __imp2["attrs"];
 const __imp3 = __require(16); const icon = __imp3["icon"];
 
@@ -4103,7 +4109,7 @@ const overlayLayer = ({ id, componentId = id, triggerLabel, role = "dialog", tit
 
 __exports["overlayLayer"] = overlayLayer;
 },
-61:(__exports,__require)=>{
+60:(__exports,__require)=>{
 const openOverlayHandler = `const l=this.nextElementSibling;l.hidden=false;const d=l.querySelector('.tui-dialog');d.dataset.state='open';d.focus()`;
 
 const closeOverlayHandler = `const e=this.closest('[data-overlay-example]');this.closest('.tui-overlay-layer').hidden=true;e.querySelector('[data-overlay-trigger]').focus()`;
@@ -4114,9 +4120,9 @@ __exports["openOverlayHandler"] = openOverlayHandler;
 __exports["closeOverlayHandler"] = closeOverlayHandler;
 __exports["escapeOverlayHandler"] = escapeOverlayHandler;
 },
-62:(__exports,__require)=>{
+61:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(60); const overlayLayer = __imp1["overlayLayer"];
+const __imp1 = __require(59); const overlayLayer = __imp1["overlayLayer"];
 
 const alertDialog = ({
   id = "alert-dialog",
@@ -4152,12 +4158,12 @@ __exports["alertDialog"] = alertDialog;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-63:(__exports,__require)=>{
+62:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(16); const icon = __imp1["icon"];
 const __imp2 = __require(11); const attrs = __imp2["attrs"];
 const __imp3 = __require(6); const escapeHtml = __imp3["escapeHtml"];
-const __imp4 = __require(61); const closeOverlayHandler = __imp4["closeOverlayHandler"]; const escapeOverlayHandler = __imp4["escapeOverlayHandler"];
+const __imp4 = __require(60); const closeOverlayHandler = __imp4["closeOverlayHandler"]; const escapeOverlayHandler = __imp4["escapeOverlayHandler"];
 
 const semiModal = ({
   id = "semi-modal",
@@ -4190,7 +4196,7 @@ __exports["semiModal"] = semiModal;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-64:(__exports,__require)=>{
+63:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -4238,7 +4244,7 @@ __exports["contextMenu"] = contextMenu;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-65:(__exports,__require)=>{
+64:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -4262,7 +4268,7 @@ __exports["popover"] = popover;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-66:(__exports,__require)=>{
+65:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -4283,7 +4289,7 @@ __exports["hoverCard"] = hoverCard;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-67:(__exports,__require)=>{
+66:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
@@ -4310,7 +4316,7 @@ __exports["slider"] = slider;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-68:(__exports,__require)=>{
+67:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 
@@ -4337,56 +4343,11 @@ __exports["colorPicker"] = colorPicker;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-69:(__exports,__require)=>{
-const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(11); const attrs = __imp1["attrs"];
-
-const inputOtp = () => `<fieldset class="tui-component tui-input-otp" ${attrs("input-otp", "Input OTP/Default")}><legend data-typography-role="body-m">验证码</legend><div class="tui-input-otp__cells">${[1, 2, 3, 4, 5, 6].map((n) => `<input class="tui-input-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 ${n} 位验证码" data-typography-role="body-l" />`).join("")}</div><small data-typography-role="body-s">请输入 6 位验证码</small></fieldset>`;
-
-const componentId = "input-otp";
-const renderer = inputOtp;
-const render = (options) => renderMarkup(componentId, options, renderer);
-__exports.default = render;
-
-__exports["inputOtp"] = inputOtp;
-__exports["componentId"] = componentId;
-__exports["render"] = render;
-},
-70:(__exports,__require)=>{
-const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(11); const attrs = __imp1["attrs"];
-
-const kbd = () => `<kbd class="tui-component tui-kbd" ${attrs("kbd", "Kbd/Default")} data-typography-role="body-m">⌘ K</kbd>`;
-
-const componentId = "kbd";
-const renderer = kbd;
-const render = (options) => renderMarkup(componentId, options, renderer);
-__exports.default = render;
-
-__exports["kbd"] = kbd;
-__exports["componentId"] = componentId;
-__exports["render"] = render;
-},
-71:(__exports,__require)=>{
-const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(11); const attrs = __imp1["attrs"];
-
-const chart = () => `<figure class="tui-component tui-chart" ${attrs("chart", "Chart/Default")}><figcaption data-typography-role="title-s">项目趋势</figcaption><svg class="tui-chart__svg" viewBox="0 0 240 96" role="img" aria-label="项目趋势图" data-svg-role="chart"><path d="M8 78L52 58L96 64L140 32L184 42L232 14" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 80H232" fill="none" stroke="currentColor" stroke-width="1" opacity=".24" /></svg><span data-typography-role="body-s">本周完成度 84%</span></figure>`;
-
-const componentId = "chart";
-const renderer = chart;
-const render = (options) => renderMarkup(componentId, options, renderer);
-__exports.default = render;
-
-__exports["chart"] = chart;
-__exports["componentId"] = componentId;
-__exports["render"] = render;
-},
-72:(__exports,__require)=>{
+68:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(11); const attrs = __imp1["attrs"];
 const __imp2 = __require(16); const icon = __imp2["icon"];
-const __imp3 = __require(73); const calendarWeekMarkup = __imp3["calendarWeekMarkup"]; const calendarDayMarkup = __imp3["calendarDayMarkup"];
+const __imp3 = __require(69); const calendarWeekMarkup = __imp3["calendarWeekMarkup"]; const calendarDayMarkup = __imp3["calendarDayMarkup"];
 
 const calendar = ({ selectedDay = "7", size = "default", eventDays, className = "" } = {}) => {
   const isSmall = size === "small";
@@ -4407,7 +4368,7 @@ __exports["calendar"] = calendar;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-73:(__exports,__require)=>{
+69:(__exports,__require)=>{
 const calendarDays = [
   "27", "28", "29", "30", "31", "1", "2",
   "3", "4", "5", "6", "7", "8", "9",
@@ -4452,10 +4413,10 @@ __exports["calendarWeekMarkup"] = calendarWeekMarkup;
 __exports["DEFAULT_CALENDAR_EVENT_DAYS"] = DEFAULT_CALENDAR_EVENT_DAYS;
 __exports["calendarDayMarkup"] = calendarDayMarkup;
 },
-74:(__exports,__require)=>{
+70:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(75); const picker = __imp1["picker"];
-const __imp2 = __require(72); const calendar = __imp2["calendar"];
+const __imp1 = __require(71); const picker = __imp1["picker"];
+const __imp2 = __require(68); const calendar = __imp2["calendar"];
 
 const datePicker = ({
   label = "日期",
@@ -4478,7 +4439,7 @@ __exports["datePicker"] = datePicker;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-75:(__exports,__require)=>{
+71:(__exports,__require)=>{
 const __imp0 = __require(11); const attrs = __imp0["attrs"];
 const __imp1 = __require(6); const escapeHtml = __imp1["escapeHtml"];
 const __imp2 = __require(16); const icon = __imp2["icon"];
@@ -4487,9 +4448,9 @@ const picker = (id, logicalName, label, value, iconName, panel) => `<div class="
 
 __exports["picker"] = picker;
 },
-76:(__exports,__require)=>{
+72:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
-const __imp1 = __require(75); const picker = __imp1["picker"];
+const __imp1 = __require(71); const picker = __imp1["picker"];
 const __imp2 = __require(6); const escapeHtml = __imp2["escapeHtml"];
 
 const timePicker = ({
@@ -4512,7 +4473,7 @@ __exports["timePicker"] = timePicker;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-77:(__exports,__require)=>{
+73:(__exports,__require)=>{
 const __imp0 = __require(8); const renderMarkup = __imp0["renderMarkup"];
 const __imp1 = __require(16); const icon = __imp1["icon"];
 const __imp2 = __require(11); const attrs = __imp2["attrs"];
@@ -4542,7 +4503,7 @@ __exports["attachment"] = attachment;
 __exports["componentId"] = componentId;
 __exports["render"] = render;
 },
-78:(__exports,__require)=>{
+74:(__exports,__require)=>{
 __exports["renderInputGallery"] = renderInputGallery;
 __exports["renderSearchGallery"] = renderSearchGallery;
 __exports["renderSidebarGallery"] = renderSidebarGallery;
@@ -4554,9 +4515,9 @@ const __imp1 = __require(46); const badgeState = __imp1["badgeState"];
 const __imp2 = __require(47); const statusTagState = __imp2["statusTagState"];
 const __imp3 = __require(24); const primaryNavigationItemState = __imp3["primaryNavigationItemState"]; const renderPrimaryNavigationBar = __imp3["renderPrimaryNavigationBar"];
 const __imp4 = __require(6); const escapeHtml = __imp4["escapeHtml"];
-const __imp5 = __require(55); const alertState = __imp5["alertState"];
-const __imp6 = __require(57); const snackbarState = __imp6["snackbarState"];
-const __imp7 = __require(58); const chipsState = __imp7["chipsState"];
+const __imp5 = __require(54); const alertState = __imp5["alertState"];
+const __imp6 = __require(56); const snackbarState = __imp6["snackbarState"];
+const __imp7 = __require(57); const chipsState = __imp7["chipsState"];
 const __imp8 = __require(12); const inputState = __imp8["inputState"];
 const __imp9 = __require(18); const searchState = __imp9["searchState"];
 const __imp10 = __require(9); const icon = __imp10["icon"];
@@ -4582,12 +4543,12 @@ const __imp29 = __require(43); const treeViewState = __imp29["treeViewState"];
 const __imp30 = __require(23); const disclosureState = __imp30["disclosureState"];
 const __imp31 = __require(17); const avatarState = __imp31["avatarState"];
 const __imp32 = __require(48); const tableState = __imp32["tableState"];
-const __imp33 = __require(50); const paginationState = __imp33["paginationState"];
-const __imp34 = __require(51); const breadcrumbState = __imp34["breadcrumbState"];
-const __imp35 = __require(52); const progressState = __imp35["progressState"];
-const __imp36 = __require(53); const emptyState = __imp36["emptyState"];
-const __imp37 = __require(54); const labelState = __imp37["labelState"];
-const __imp38 = __require(56); const tooltipState = __imp38["tooltipState"];
+const __imp33 = __require(49); const paginationState = __imp33["paginationState"];
+const __imp34 = __require(50); const breadcrumbState = __imp34["breadcrumbState"];
+const __imp35 = __require(51); const progressState = __imp35["progressState"];
+const __imp36 = __require(52); const emptyState = __imp36["emptyState"];
+const __imp37 = __require(53); const labelState = __imp37["labelState"];
+const __imp38 = __require(55); const tooltipState = __imp38["tooltipState"];
 
 const badgeSpecimens = () => `<div class="tui-badge-group" aria-label="Badge 颜色示例">${badgeState({ label: "进行中", tone: "info" })}${badgeState({ label: "已完成", tone: "success" })}${badgeState({ label: "待处理", tone: "warning" })}${badgeState({ label: "错误", tone: "danger" })}${badgeState({ label: "未开始", tone: "neutral" })}</div>`;
 
@@ -4856,7 +4817,6 @@ function renderRuntimeHtmlComponent(id, options = {}) {
   if (id === "badge") return badgeSpecimens();
   if (id === "status-tag") return statusTagSpecimens();
   if (id === "table") return tableState("table");
-  if (id === "data-table") return tableState("data-table");
   if (id === "pagination") return paginationState();
   if (id === "breadcrumb") return breadcrumbState();
   if (id === "progress") return progressState();
@@ -4927,7 +4887,7 @@ __exports["stateLabel"] = stateLabel;
 __exports["galleryCell"] = galleryCell;
 __exports["sectionRule"] = sectionRule;
 },
-79:(__exports,__require)=>{
+75:(__exports,__require)=>{
 __exports["toggleDisclosure"] = toggleDisclosure;
 // The trigger owns identity and state; the surrounding scope only relates content.
 function toggleDisclosure(trigger) {
@@ -4943,7 +4903,7 @@ function toggleDisclosure(trigger) {
 }
 
 },
-80:(__exports,__require)=>{
+76:(__exports,__require)=>{
 __exports["selectSidebarItem"] = selectSidebarItem;
 function selectSidebarItem(target) {
   if (!target?.matches?.('button.tui-sidebar-item[data-component="sidebar"]') || target.disabled) return false;
@@ -4959,7 +4919,7 @@ function selectSidebarItem(target) {
 }
 
 },
-81:(__exports,__require)=>{
+77:(__exports,__require)=>{
 __exports["bindTitlebarOverflow"] = bindTitlebarOverflow;
 /**
  * Shared browser behavior for Titlebar main-detail action groups.
@@ -5101,7 +5061,7 @@ function bindTitlebarOverflow(root, { onAction = () => {} } = {}) {
 }
 
 },
-82:(__exports,__require)=>{
+78:(__exports,__require)=>{
 __exports["bindInputTagEntry"] = bindInputTagEntry;
 const __imp0 = __require(13); const renderInputTagChip = __imp0["renderInputTagChip"];
 
@@ -5312,11 +5272,11 @@ function bindInputTagEntry(root = document) {
 }
 
 },
-83:(__exports,__require)=>{
-const __imp0 = __require(80); const selectSidebarItem = __imp0["selectSidebarItem"];
-const __imp1 = __require(79); const toggleDisclosure = __imp1["toggleDisclosure"];
-const __imp2 = __require(82); const bindInputTagEntry = __imp2["bindInputTagEntry"];
-const __imp3 = __require(81); const bindTitlebarOverflow = __imp3["bindTitlebarOverflow"];
+79:(__exports,__require)=>{
+const __imp0 = __require(76); const selectSidebarItem = __imp0["selectSidebarItem"];
+const __imp1 = __require(75); const toggleDisclosure = __imp1["toggleDisclosure"];
+const __imp2 = __require(78); const bindInputTagEntry = __imp2["bindInputTagEntry"];
+const __imp3 = __require(77); const bindTitlebarOverflow = __imp3["bindTitlebarOverflow"];
 
 const alignDropdownPanel = (menu, trigger) => {
   if (!menu || menu.hidden) return;
@@ -5621,7 +5581,8 @@ const bindComponentInteractions = (root, options = {}) => {
       onStatus(`导航 · ${sidebarSubmenuItem.textContent.trim()}`);
       return;
     }
-    const isAdvancedMenuInteraction = event.target.closest?.(".tui-advanced-menu__trigger, .tui-advanced-menu__item");
+    // Dropdown triggers read the current open state before closing sibling menus.
+    const isAdvancedMenuInteraction = event.target.closest?.(".tui-advanced-menu__trigger, .tui-advanced-menu__item, .tui-split-button__trigger, .tui-button-dropdown__trigger");
     const isInputTagEntryInteraction = event.target.closest?.("[data-input-tag-entry]");
     if (isInputTagEntryInteraction && !event.target.closest?.(".tui-select")) return;
     if (root.contains(event.target) && !event.target.closest(".tui-attachment__actions") && !isAdvancedMenuInteraction) closeMenus();
@@ -6277,7 +6238,7 @@ const bindComponentInteractions = (root, options = {}) => {
   };
 
   const onInput = (event) => {
-    const input = event.target.closest(".tui-search input, .tui-field__control input, .tui-textarea textarea, .tui-generated--field input, .tui-generated--field textarea, .tui-input-otp__cell, .tui-slider input, .tui-color-picker__track, .tui-color-picker__hex-input, .tui-combobox__input, .tui-number-selector input");
+    const input = event.target.closest(".tui-search input, .tui-field__control input, .tui-textarea textarea, .tui-generated--field input, .tui-generated--field textarea, .tui-slider input, .tui-color-picker__track, .tui-color-picker__hex-input, .tui-combobox__input, .tui-number-selector input");
     if (!input || !root.contains(input)) return;
     const search = input.closest(".tui-search");
     const clear = search?.querySelector("[data-slot=clear]");
@@ -6287,10 +6248,6 @@ const bindComponentInteractions = (root, options = {}) => {
       const advanced = Boolean(search.querySelector("[data-slot=advanced-search]"));
       search.dataset.state = input.value ? "typing" : "focus";
       search.dataset.variant = scoped ? (advanced ? "scoped-advanced-search" : "scoped-search") : (advanced ? "advanced-search" : "default");
-    }
-    if (input.matches(".tui-input-otp__cell") && input.value) {
-      const cells = [...input.closest(".tui-input-otp__cells")?.querySelectorAll(".tui-input-otp__cell") ?? []];
-      cells[cells.indexOf(input) + 1]?.focus();
     }
     if (input.matches(".tui-combobox__input")) {
       const component = input.closest(".tui-combobox");
@@ -6433,12 +6390,15 @@ const bindComponentInteractions = (root, options = {}) => {
 
 __exports["bindComponentInteractions"] = bindComponentInteractions;
 },
-84:(__exports,__require)=>{
+80:(__exports,__require)=>{
 __exports["renderPrimaryNavigationSidebar"] = renderPrimaryNavigationSidebar;
 __exports["createPrimaryNavigationBlockSlots"] = createPrimaryNavigationBlockSlots;
-const __imp0 = __require(5); const renderHtmlComponent = __imp0["renderHtmlComponent"];
-const __imp1 = __require(24); const PRIMARY_NAVIGATION_DEFAULT_ITEMS = __imp1["PRIMARY_NAVIGATION_DEFAULT_ITEMS"]; const renderPrimaryNavigationBar = __imp1["renderPrimaryNavigationBar"];
-const __imp2 = __require(85); const DEFAULT_COLLAPSIBLE_NAV_GROUPS = __imp2["DEFAULT_COLLAPSIBLE_NAV_GROUPS"]; const renderCollapsibleNavigationGroup = __imp2["renderCollapsibleNavigationGroup"];
+const __imp0 = __require(7); const renderButtonComponent = __imp0["render"];
+const __imp1 = __require(21); const renderSidebarComponent = __imp1["render"];
+const __imp2 = __require(28); const renderTitlebarComponent = __imp2["render"];
+const __imp3 = __require(68); const renderCalendarComponent = __imp3["render"];
+const __imp4 = __require(24); const PRIMARY_NAVIGATION_DEFAULT_ITEMS = __imp4["PRIMARY_NAVIGATION_DEFAULT_ITEMS"]; const renderPrimaryNavigationBar = __imp4["renderPrimaryNavigationBar"];
+const __imp5 = __require(81); const DEFAULT_COLLAPSIBLE_NAV_GROUPS = __imp5["DEFAULT_COLLAPSIBLE_NAV_GROUPS"]; const renderCollapsibleNavigationGroup = __imp5["renderCollapsibleNavigationGroup"];
 
 const DEFAULT_BRAND_LABEL = "项目空间";
 const DEFAULT_ARIA_LABEL = "主导航";
@@ -6464,7 +6424,7 @@ const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
 function renderActionButton(action, collapsed = false) {
   if (!action) return "";
   if (collapsed) {
-    return renderHtmlComponent("button", {
+    return renderButtonComponent({
       label: action.label,
       variant: "secondary-brand",
       size: action.size ?? "standard",
@@ -6473,7 +6433,7 @@ function renderActionButton(action, collapsed = false) {
       extraAttrs: ` title="${esc(action.label)}"`
     });
   }
-  return renderHtmlComponent("button", {
+  return renderButtonComponent({
     label: action.label,
     variant: action.variant ?? "secondary",
     size: action.size ?? "standard",
@@ -6484,7 +6444,7 @@ function renderActionButton(action, collapsed = false) {
 
 function renderFooterButton(footerAction) {
   if (!footerAction) return "";
-  return renderHtmlComponent("button", {
+  return renderButtonComponent({
     label: footerAction.label,
     icon: footerAction.icon ?? footerAction.iconName ?? "action/settings",
     variant: footerAction.variant ?? "ghost",
@@ -6521,7 +6481,7 @@ function renderSidebarNav({ ariaLabel = DEFAULT_ARIA_LABEL, menuVariant, groupIt
   }
   return {
     menuVariant: "single",
-    markup: renderHtmlComponent("sidebar", {
+    markup: renderSidebarComponent({
       ariaLabel,
       collapsed,
       items: Array.isArray(items) ? items : DEFAULT_ITEMS.map((item) => ({ ...item }))
@@ -6563,7 +6523,7 @@ function renderPrimaryNavigationSidebar(options = {}) {
     ? rawPrimaryItems
     : (footerAction ? null : DEFAULT_PRIMARY_ITEMS.map((item) => ({ ...item })));
 
-  const collapseToggleButton = renderHtmlComponent("button", {
+  const collapseToggleButton = renderButtonComponent({
     label: collapsed ? "展开左侧导航" : "收起左侧导航",
     variant: "ghost",
     size: "standard",
@@ -6573,7 +6533,7 @@ function renderPrimaryNavigationSidebar(options = {}) {
   });
 
   const headerMarkup = showBrandHeader
-    ? `<div class="tui-block-primary-nav__header">${renderHtmlComponent("titlebar", {
+    ? `<div class="tui-block-primary-nav__header">${renderTitlebarComponent({
         preset: "brand",
         label: brandLabel,
         size: "large",
@@ -6589,7 +6549,7 @@ function renderPrimaryNavigationSidebar(options = {}) {
   const calendarOptions = { size: "small", ...(calendar && typeof calendar === "object" ? calendar : {}) };
   const hasCalendar = Boolean(showCalendar || calendar);
   const calendarMarkup = hasCalendar
-    ? `<div class="tui-block-primary-nav__calendar">${renderHtmlComponent("calendar", calendarOptions)}</div>`
+    ? `<div class="tui-block-primary-nav__calendar">${renderCalendarComponent(calendarOptions)}</div>`
     : "";
 
   const { menuVariant, markup: sidebarMarkup } = renderSidebarNav({
@@ -6661,13 +6621,13 @@ function createPrimaryNavigationBlockSlots(options = {}) {
 }
 
 },
-85:(__exports,__require)=>{
+81:(__exports,__require)=>{
 __exports["renderCollapsibleNavigationGroup"] = renderCollapsibleNavigationGroup;
 const __imp0 = __require(6); const escapeHtml = __imp0["escapeHtml"];
 const __imp1 = __require(23); const disclosureState = __imp1["disclosureState"];
 const __imp2 = __require(21); const sidebarNavMarkup = __imp2["sidebarNavMarkup"];
 const __imp3 = __require(17); const avatarState = __imp3["avatarState"];
-const __imp4 = __require(86); const DEFAULT_CHECKBOX_CARD_ITEMS = __imp4["DEFAULT_CHECKBOX_CARD_ITEMS"]; const renderCheckboxCard = __imp4["renderCheckboxCard"];
+const __imp4 = __require(82); const DEFAULT_CHECKBOX_CARD_ITEMS = __imp4["DEFAULT_CHECKBOX_CARD_ITEMS"]; const renderCheckboxCard = __imp4["renderCheckboxCard"];
 
 const DEFAULT_CHECKBOX_NAV_GROUPS = Object.freeze([
   Object.freeze({
@@ -6818,14 +6778,15 @@ function renderCollapsibleNavigationGroup({
 __exports["DEFAULT_CHECKBOX_NAV_GROUPS"] = DEFAULT_CHECKBOX_NAV_GROUPS;
 __exports["DEFAULT_COLLAPSIBLE_NAV_GROUPS"] = DEFAULT_COLLAPSIBLE_NAV_GROUPS;
 },
-86:(__exports,__require)=>{
+82:(__exports,__require)=>{
 __exports["renderMailCard"] = renderMailCard;
 __exports["renderCheckboxCard"] = renderCheckboxCard;
 __exports["renderScheduleCard"] = renderScheduleCard;
 __exports["renderCard"] = renderCard;
 const __imp0 = __require(9); const icon = __imp0["icon"];
 const __imp1 = __require(6); const escapeHtml = __imp1["escapeHtml"];
-const __imp2 = __require(5); const renderHtmlComponent = __imp2["renderHtmlComponent"];
+const __imp2 = __require(27); const renderCheckboxComponent = __imp2["render"];
+const __imp3 = __require(7); const renderButtonComponent = __imp3["render"];
 
 const LOCK_ICON_SVG = '<svg class="tui-icon tui-icon--regular" data-icon-size="16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.5" r="1" fill="none" stroke="currentColor"/></svg>';
 
@@ -6902,7 +6863,7 @@ function renderMailCard(options = {}) {
   if (important) statusIcons.push(`<span class="tui-block-mail-card__status-icon is-important" title="重要邮件" aria-label="重要邮件">${icon("action/mark-important", "", { size: 16 })}</span>`);
 
   const selectionMarkup = multiSelect
-    ? `<div class="tui-block-mail-card__selection">${renderHtmlComponent("checkbox", { label: "", checked: Boolean(checked), disabled: Boolean(disabled) })}</div>`
+    ? `<div class="tui-block-mail-card__selection">${renderCheckboxComponent({ label: "", checked: Boolean(checked), disabled: Boolean(disabled) })}</div>`
     : "";
 
   const subjectLeadingCjkBracket = /^[【\[（]/.test(String(subject));
@@ -6946,13 +6907,13 @@ function renderCheckboxCard(options = {}) {
     className = ""
   } = options;
 
-  const checkboxMarkup = renderHtmlComponent("checkbox", {
+  const checkboxMarkup = renderCheckboxComponent({
     label: "",
     checked: Boolean(checked),
     disabled: Boolean(disabled),
     ...(checkedColor ? { checkedColor } : {})
   });
-  const deleteButtonMarkup = renderHtmlComponent("button", {
+  const deleteButtonMarkup = renderButtonComponent({
     mode: "icon",
     variant: "ghost",
     size: "small",
@@ -7011,7 +6972,7 @@ const DEFAULT_SCHEDULE_CARD_ITEMS = Object.freeze([
 /**
  * 渲染「卡片」Block 中的日程卡片变体（card / type="schedule"）。
  * 内容：日程标题（最多 3 行，随高度逐级折叠至 2 行 → 1 行）、会议地址、发起会议人。
- * Gap 0px，内边距上下 14px、左右 16px；外边距左/上/下 2px、右 12px；无左侧竖线。
+ * Gap 4px，内边距上下 4px、左右 8px；外边距左/上/下 2px、右 12px；无左侧竖线。
  * 状态：organized（我发起）| shared（别人分享）| cancelled（已取消）| expired（已过期），支持 8 色循环（colorIndex 0–7，默认 0 浅蓝）。
  */
 function renderScheduleCard(options = {}) {
@@ -7078,11 +7039,11 @@ __exports["DEFAULT_MAIL_CARD_ITEMS"] = DEFAULT_MAIL_CARD_ITEMS;
 __exports["DEFAULT_CHECKBOX_CARD_ITEMS"] = DEFAULT_CHECKBOX_CARD_ITEMS;
 __exports["DEFAULT_SCHEDULE_CARD_ITEMS"] = DEFAULT_SCHEDULE_CARD_ITEMS;
 },
-87:(__exports,__require)=>{
+83:(__exports,__require)=>{
 __exports["renderGroupedMailList"] = renderGroupedMailList;
-const __imp0 = __require(5); const renderHtmlComponent = __imp0["renderHtmlComponent"];
+const __imp0 = __require(44); const renderAccordionComponent = __imp0["render"];
 const __imp1 = __require(6); const escapeHtml = __imp1["escapeHtml"];
-const __imp2 = __require(86); const DEFAULT_MAIL_CARD_ITEMS = __imp2["DEFAULT_MAIL_CARD_ITEMS"]; const renderCard = __imp2["renderCard"];
+const __imp2 = __require(82); const DEFAULT_MAIL_CARD_ITEMS = __imp2["DEFAULT_MAIL_CARD_ITEMS"]; const renderCard = __imp2["renderCard"];
 
 const DEFAULT_GROUPED_MAIL_LIST = Object.freeze([
   Object.freeze({
@@ -7111,6 +7072,7 @@ const DEFAULT_GROUPED_MAIL_LIST = Object.freeze([
 function renderGroupedMailList({
   groups = DEFAULT_GROUPED_MAIL_LIST,
   selectedId = "design-review",
+  filled = false,
   multiSelect = false,
   checkedIds = [],
   className = ""
@@ -7129,9 +7091,10 @@ function renderGroupedMailList({
       selected: !multiSelect && item.id === selectedId,
       checked: multiSelect && checkedSet.has(item.id)
     })).join("")}</div>`;
-    return renderHtmlComponent("accordion", {
+    return renderAccordionComponent({
       title: group.title ?? `分组 ${index + 1}`,
       expanded: group.expanded !== false,
+      filled: (group.filled ?? filled) === true,
       contentId,
       content: cardsMarkup
     });
@@ -7142,7 +7105,7 @@ function renderGroupedMailList({
 
 __exports["DEFAULT_GROUPED_MAIL_LIST"] = DEFAULT_GROUPED_MAIL_LIST;
 },
-88:(__exports,__require)=>{
+84:(__exports,__require)=>{
 __exports["renderIconButtonGroup"] = renderIconButtonGroup;
 const __imp0 = __require(7); const renderButton = __imp0["renderButton"];
 const __imp1 = __require(6); const escapeHtml = __imp1["escapeHtml"];
@@ -7196,11 +7159,11 @@ function renderIconButtonGroup({
 
 __exports["DEFAULT_ICON_BUTTON_GROUP_ITEMS"] = DEFAULT_ICON_BUTTON_GROUP_ITEMS;
 },
-89:(__exports,__require)=>{
+85:(__exports,__require)=>{
 __exports["collectHtmlComponentEvidence"] = collectHtmlComponentEvidence;
 __exports["visualNodeState"] = visualNodeState;
 __exports["collectHtmlVisualSnapshot"] = collectHtmlVisualSnapshot;
-const __imp0 = __require(90); const componentIdentityEvidence = __imp0["componentIdentityEvidence"]; const collectComponentIdentityViolations = __imp0["collectComponentIdentityViolations"];
+const __imp0 = __require(86); const componentIdentityEvidence = __imp0["componentIdentityEvidence"]; const collectComponentIdentityViolations = __imp0["collectComponentIdentityViolations"];
 
 function collectHtmlComponentEvidence(root = document) {
   const nodes = [...root.querySelectorAll(".tui-component[data-component][data-logical-component]")];
@@ -7356,11 +7319,11 @@ function collectHtmlVisualSnapshot(root = document, options = {}) {
 }
 
 },
-90:(__exports,__require)=>{
+86:(__exports,__require)=>{
 __exports["componentIdentityEvidence"] = componentIdentityEvidence;
 __exports["validateComponentIdentityEvidence"] = validateComponentIdentityEvidence;
 __exports["collectComponentIdentityViolations"] = collectComponentIdentityViolations;
-const __imp0 = __require(91); const componentIdentityContracts = __imp0["componentIdentityContracts"];
+const __imp0 = __require(87); const componentIdentityContracts = __imp0["componentIdentityContracts"];
 
 function componentIdentityEvidence(node) {
   const id = node.dataset.component;
@@ -7435,7 +7398,7 @@ function collectComponentIdentityViolations(root) {
 }
 
 },
-91:(__exports,__require)=>{
+87:(__exports,__require)=>{
 // Generated from component-contracts/src/components/*.json. Do not edit.
 const componentIdentityContracts = Object.freeze({
   "accordion": {
@@ -7465,7 +7428,7 @@ const componentIdentityContracts = Object.freeze({
 
 __exports["componentIdentityContracts"] = componentIdentityContracts;
 },
-92:(__exports,__require)=>{
+88:(__exports,__require)=>{
 // Adapted from the canonical Text-to-UI HTML Gallery runtime.
 // Origin and source hashes: maintenance/gallery-source.json. License: MIT.
 const __imp0 = __require(4); const bindComponentInteractions = __imp0["bindComponentInteractions"];
@@ -7531,8 +7494,8 @@ const bindPreviewInteractions = (root, setStatus = () => {}, runtimeComponents =
 
 __exports["bindPreviewInteractions"] = bindPreviewInteractions;
 },
-93:(__exports,__require)=>{
-const __imp0 = __require(94); const frameworkLabels = __imp0["frameworkLabels"]; const sourceFor = __imp0["sourceFor"];
+89:(__exports,__require)=>{
+const __imp0 = __require(90); const frameworkLabels = __imp0["frameworkLabels"]; const sourceFor = __imp0["sourceFor"];
 
 const list = (values) => Array.isArray(values) ? values.filter(Boolean) : [];
 
@@ -7592,7 +7555,7 @@ __exports["contractInspectorData"] = contractInspectorData;
 __exports["contractInspectorGroups"] = contractInspectorGroups;
 __exports["renderContractInspectorBodyHtml"] = renderContractInspectorBodyHtml;
 },
-94:(__exports,__require)=>{
+90:(__exports,__require)=>{
 __exports["resolveComponentReadiness"] = resolveComponentReadiness;
 let policy;
 const setCatalogPolicy = value => { policy = value; };
@@ -7645,9 +7608,9 @@ __exports["readinessDimensionLabels"] = readinessDimensionLabels;
 __exports["sourceFor"] = sourceFor;
 __exports["readinessInfoFor"] = readinessInfoFor;
 },
-95:(__exports,__require)=>{
+91:(__exports,__require)=>{
 const __imp0 = __require(4); const createTitlebarSegments = __imp0["createTitlebarSegments"]; const renderHtmlComponent = __imp0["renderHtmlComponent"]; const renderPrimaryNavigationSidebar = __imp0["renderPrimaryNavigationSidebar"];
-const __imp1 = __require(96); const bindPatternPaneResizers = __imp1["bindPatternPaneResizers"]; const createPatternRuntime = __imp1["createPatternRuntime"]; const createSecondaryPageRuntime = __imp1["createSecondaryPageRuntime"];
+const __imp1 = __require(92); const bindPatternPaneResizers = __imp1["bindPatternPaneResizers"]; const createPatternRuntime = __imp1["createPatternRuntime"]; const createSecondaryPageRuntime = __imp1["createSecondaryPageRuntime"];
 
 let patternRegistry = globalThis.__TUI_GALLERY_DATA__?.patternRegistry ?? null;
 
@@ -7903,7 +7866,7 @@ const mountPatternBaseline = async (mount, preloadedRegistry = null, only = null
 
 __exports["mountPatternBaseline"] = mountPatternBaseline;
 },
-96:(__exports,__require)=>{
+92:(__exports,__require)=>{
 __exports["composePatternTitleSlots"] = composePatternTitleSlots;
 const SLOT_CARDINALITY_RE = /^(\d+)(?:\.\.(\d+|n))?$/;
 

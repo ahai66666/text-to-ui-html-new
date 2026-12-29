@@ -26,7 +26,7 @@ export function workflowCommands(policy, stage, options, packet, card) {
     checks:["build-resource-index.mjs","build-skill-catalog-index.mjs","build-navigation-index.mjs"].map(f=>tool(f)+" --repo \"<RULES_ROOT>\" --skill-root \"<RULES_ROOT>\" --check"),
     manifest:tool("skill-distribution.mjs")+" manifest",finish:policy.completion};
   const mode = packet?.request.mode || "fast-preview";
-  const commands = {validate:tool("validate-page-project.mjs")+" --project \"<PROJECT_DIR>\" --skill-root \"<RULES_ROOT>\" --mode "+mode,stylesCheck:tool("prepare-page-styles.mjs")+" --project \"<PROJECT_DIR>\" --check",handoff:tool("html-handoff.mjs")+" create --project \"<PROJECT_DIR>\" --url \"<preview-url>\" --evidence \"<relative-validation-evidence.json>\"",finish:policy.completion};
+  const commands = {validate:tool("validate-page-project.mjs")+" --project \"<PROJECT_DIR>\" --skill-root \"<RULES_ROOT>\" --mode "+mode,stylesCheck:tool("prepare-page-styles.mjs")+" --project \"<PROJECT_DIR>\" --check",finish:policy.completion};
   if (policy.id === "micro-revision") {
     commands.apply="Edit only the recorded page inputs or page-owned styles. For managed output, regenerate with the original project entry (normalize-demo or new-page), preserving its source and preservation record; never change generated files directly.";
     return commands;

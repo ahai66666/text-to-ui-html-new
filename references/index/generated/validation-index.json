@@ -3,7 +3,7 @@
   "generatedFrom": [
     {
       "path": "package.json",
-      "sha256": "840f1b61d16f602ecf28c48afbe6ca147caae5cf3ad55c6bb3ecb6867dd4980d"
+      "sha256": "30c20fd11c40f8bcb8cb3d5065d4bf3f27658bcbc96c76b5479e7444f8c6b0e1"
     }
   ],
   "modes": {
@@ -62,8 +62,6 @@
     "page:components": "node scripts/prepare-page-components.mjs",
     "page:styles": "node scripts/prepare-page-styles.mjs",
     "page:validate": "node scripts/validate-page-project.mjs",
-    "page:handoff": "node scripts/html-handoff.mjs create",
-    "data:export": "node scripts/shared-data.mjs export",
     "preview": "node scripts/preview-page.mjs",
     "components:index:build": "node scripts/build-component-route-index.mjs",
     "components:index:check": "node scripts/build-component-route-index.mjs --check",

@@ -2,7 +2,8 @@
   "id": "dropdown-menu",
   "logicalName": "Dropdown Menu/Default",
   "variants": [
-    "default"
+    "default",
+    "contact"
   ],
   "states": [
     "default",
@@ -16,7 +17,12 @@
     "value",
     "disabled",
     "state",
-    "className"
+    "className",
+    "variant",
+    "showTitle",
+    "items",
+    "panelOnly",
+    "contacts"
   ],
   "slots": [
     "label",
@@ -115,5 +121,6 @@
   "iconAliases": [
     "action/more"
   ],
-  "comparisonGroup": "actions"
+  "comparisonGroup": "actions",
+  "purpose": "普通菜单通过 items 提供选项。联系人面板使用 panelOnly=true 和 variant=\"contact\"，通过 contacts 提供联系人，showTitle 控制标题。"
 }

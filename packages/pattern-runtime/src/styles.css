@@ -100,10 +100,13 @@
 /* The final Titlebar owns responsive business-action overflow. Its menu must
    be allowed to escape the segment while the component keeps the fixed
    3×40px window-control group protected on the trailing edge. */
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] {
   overflow: visible;
 }
 
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"] > [data-tui-behavior],
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"] > [data-tui-action-behaviors],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] > [data-tui-behavior],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] > [data-tui-action-behaviors] {
   display: block;

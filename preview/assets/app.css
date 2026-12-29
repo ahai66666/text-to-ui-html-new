@@ -1811,16 +1811,6 @@
 .tui-slider:has(input:active:not(:disabled)) .tui-slider__thumb { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 6px var(--state-layer-pressed); }
 .tui-slider:has(input:disabled), .tui-slider[data-state="disabled"] { opacity: var(--state-disabled-opacity); cursor: not-allowed; }
 .tui-slider:has(input:disabled) input, .tui-slider[data-state="disabled"] input { cursor: not-allowed; }
-.tui-input-otp { display: grid; gap: var(--space-3); border: 0; padding: 0; }
-.tui-input-otp legend { padding: 0; color: var(--color-text); }
-.tui-input-otp__cells { display: flex; gap: var(--space-2); }
-.tui-input-otp__cell { width: var(--height-input); height: var(--height-input); padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-input); color: var(--color-text); background: var(--color-input-bg-on-default); text-align: center; font: inherit; }
-.tui-input-otp__cell:focus { border-color: var(--color-primary); outline: 0; background: var(--color-input-focus-bg-on-default); }
-.tui-kbd { min-height: var(--height-tag); display: inline-flex; align-items: center; width: max-content; padding-inline: var(--padding-tag-x); border: 1px solid var(--color-border); border-radius: var(--radius-badge); color: var(--color-text); background: var(--color-bg-subtle); }
-.tui-chart { display: grid; gap: var(--space-3); margin: 0; color: var(--color-primary); }
-.tui-chart figcaption { color: var(--color-text); }
-.tui-chart__svg { width: 100%; max-width: 320px; height: 96px; overflow: visible; }
-.tui-chart__svg path:last-child { color: var(--color-border); }
 .tui-calendar { display: grid; gap: var(--space-3); width: min(100%, 320px); color: var(--color-text); }
 .tui-calendar > header { display: grid; grid-template-columns: var(--size-icon-button) minmax(0, 1fr) var(--size-icon-button); align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); }
 .tui-calendar > header strong { min-width: 0; margin: 0; text-align: center; }
@@ -2950,10 +2940,13 @@
 /* The final Titlebar owns responsive business-action overflow. Its menu must
    be allowed to escape the segment while the component keeps the fixed
    3×40px window-control group protected on the trailing edge. */
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] {
   overflow: visible;
 }
 
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"] > [data-tui-behavior],
+[data-tui-pattern="pattern-a-two-pane"] [data-pattern-title-segment="main-content"] > [data-tui-action-behaviors],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] > [data-tui-behavior],
 [data-tui-pattern="pattern-b-three-pane"] [data-pattern-title-segment="main-detail"] > [data-tui-action-behaviors] {
   display: block;
@@ -4546,7 +4539,7 @@ code.tui-contract-inspector__chip { font-family: ui-monospace, SFMono-Regular, M
 .pattern-skeleton-panel > span:nth-child(3) { width: 68%; }
 .pattern-skeleton-panel > span:nth-child(4) { width: 74%; }
 .btn { height: var(--height-button); padding: 0 var(--padding-button-x); display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-button-icon-label); border: 0; border-radius: var(--radius-button); cursor: pointer; font-family: var(--font-sans); font-size: var(--type-body-l-size); line-height: var(--type-body-l-leading); font-weight: var(--type-body-l-weight); letter-spacing: var(--letter-spacing-normal); white-space: nowrap; }
-.btn:focus-visible, .icon-btn:focus-visible, .choice:focus-visible, .switch:focus-visible, .nav-link:focus-visible, .tab:focus-visible, .sort-button:focus-visible, .pagination-item:focus-visible, .data-table tbody tr:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.btn:focus-visible, .icon-btn:focus-visible, .choice:focus-visible, .switch:focus-visible, .nav-link:focus-visible, .tab:focus-visible, .sort-button:focus-visible, .pagination-item:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .btn-primary { color: var(--color-primary-text); background: var(--color-primary); }
 .btn-primary:hover { background: linear-gradient(var(--state-layer-hover), var(--state-layer-hover)), var(--color-primary); }
 .btn-primary:active { background: linear-gradient(var(--state-layer-pressed), var(--state-layer-pressed)), var(--color-primary); }

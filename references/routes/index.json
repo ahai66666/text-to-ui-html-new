@@ -26,7 +26,7 @@
       "entryScript": "generate-compliant-page.mjs",
       "completion": [
         "Source, build and browser evidence are recorded separately",
-        "html-handoff.json generated only after required evidence passes"
+        "Deliver the complete HTML project after required checks pass"
       ]
     },
     "micro-revision": {
@@ -50,7 +50,7 @@
       "completion": [
         "Requested narrow change is verified",
         "Existing task, Pattern and confirmed interactions remain intact",
-        "Changed dependencies invalidate previous handoff"
+        "Rebuild and recheck the HTML project when dependencies change"
       ],
       "stageOverrides": {
         "intake": {
@@ -74,7 +74,7 @@
         "validation": {
           "objective": "验证受影响部分及相关回归；需要再生成时沿用项目原始入口。",
           "done": [
-            "所请求修改有真实证据；既有布局与行为得到保留；过期交接已更新或标记失效。"
+            "核实修改结果，保留既有布局与行为，重新构建并检查受影响的页面。"
           ]
         }
       }
@@ -144,7 +144,7 @@
       "completion": [
         "Original remains unchanged",
         "Every preservation item has browser evidence",
-        "Accepted HTML handoff is generated"
+        "Complete HTML project delivered with verified behavior"
       ],
       "stageOverrides": {
         "intake": {
@@ -158,7 +158,7 @@
           ]
         },
         "validation": {
-          "objective": "使用 normalize-demo.mjs 规范化副本；逐项核对保留行为后交接。",
+          "objective": "使用 normalize-demo.mjs 规范化副本，逐项核对保留行为后交付 HTML 工程。",
           "done": [
             "原件未变；保留项全部有浏览器结果；未验证项不可标记通过。"
           ]

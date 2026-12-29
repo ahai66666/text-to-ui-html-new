@@ -9,7 +9,7 @@ export const tableState = (id = "table", { title = "项目列表", columns = ["�
     const tone = index === 2 ? ({ "进行中": "info", "已完成": "success" }[String(value)] ?? null) : null;
     return `<td data-typography-role="body-l">${tone ? `<span class="tui-badge tui-badge--${tone}" data-typography-role="body-s">${label}</span>` : label}</td>`;
   };
-  return `<div class="tui-component tui-table" ${attrs(id, `${id === "data-table" ? "Data Table" : "Table"}/Default`, "default", "default")}><div class="tui-table__heading"><h4 data-slot="title" data-typography-role="title-s">${escapeHtml(title)}</h4><span data-slot="description" data-typography-role="body-m">${rows.length} 个项目</span></div><table><thead><tr>${columns.map((name) => `<th scope="col" data-typography-role="body-m">${escapeHtml(name)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tui-component tui-table" ${attrs(id, "Table/Default", "default", "default")}><div class="tui-table__heading"><h4 data-slot="title" data-typography-role="title-s">${escapeHtml(title)}</h4><span data-slot="description" data-typography-role="body-m">${rows.length} 个项目</span></div><table><thead><tr>${columns.map((name) => `<th scope="col" data-typography-role="body-m">${escapeHtml(name)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
 };
 
 export const componentId = "table";

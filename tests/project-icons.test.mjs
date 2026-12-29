@@ -28,6 +28,9 @@ const callsFor = async project => {
 };
 
 test("IconPlus uses requested aliases, preserves cached SVG, and falls back to current icons", async t => {
+  const offline = process.env.TUI_OFFLINE_ICONS;
+  delete process.env.TUI_OFFLINE_ICONS;
+  t.after(() => { if (offline !== undefined) process.env.TUI_OFFLINE_ICONS = offline; });
   const project = fs.mkdtempSync(path.join(os.tmpdir(), "tui-icon-test-"));
   t.after(() => fs.rmSync(project, { recursive: true, force: true }));
   fs.writeFileSync(path.join(project, "page-input.json"), JSON.stringify({

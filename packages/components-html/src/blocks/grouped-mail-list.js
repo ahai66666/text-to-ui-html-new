@@ -1,4 +1,4 @@
-import { renderHtmlComponent } from "../registry.js";
+import { render as renderAccordionComponent } from "../accordion/index.js";
 import { escapeHtml } from "../shared/core-escapeHtml.js";
 import { DEFAULT_MAIL_CARD_ITEMS, renderCard } from "./card.js";
 
@@ -29,6 +29,7 @@ export const DEFAULT_GROUPED_MAIL_LIST = Object.freeze([
 export function renderGroupedMailList({
   groups = DEFAULT_GROUPED_MAIL_LIST,
   selectedId = "design-review",
+  filled = false,
   multiSelect = false,
   checkedIds = [],
   className = ""
@@ -47,9 +48,10 @@ export function renderGroupedMailList({
       selected: !multiSelect && item.id === selectedId,
       checked: multiSelect && checkedSet.has(item.id)
     })).join("")}</div>`;
-    return renderHtmlComponent("accordion", {
+    return renderAccordionComponent({
       title: group.title ?? `分组 ${index + 1}`,
       expanded: group.expanded !== false,
+      filled: (group.filled ?? filled) === true,
       contentId,
       content: cardsMarkup
     });

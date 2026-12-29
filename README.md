@@ -14,9 +14,9 @@ node scripts/page.mjs init --artifact-folder /path/to/artifact-folder --name pag
 node scripts/page.mjs build --project /path/to/artifact-folder/page-demo
 ```
 
-The project contains a user-owned page-input.json. Read references/consumer-input.md for its format and source structure. Open `index.hotal.html` directly. Deliver its complete folder, including the local runtime, styles and assets under `public/library/` and business code under `src/`. It mounts the same component and Pattern implementations dynamically using classic scripts, without Vite, npm install or a server. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md. Single-file HTML remains an explicit `--format single-file` option.
+The project contains a user-owned page-input.json. Read references/consumer-input.md for its format and source structure. Run `node scripts/page.mjs check --project /path/to/artifact-folder/page-demo`. Open the `htmlPath` returned by build (`index.<project-name>.html`) directly. Deliver its complete folder, including the local runtime, styles and assets under `public/library/` and business code under `src/`. It mounts the same component and Pattern implementations dynamically using classic scripts, without Vite, npm install or a server. Rebuilding uses Node.js 20+ and this skill. See references/offline-delivery.md. Single-file HTML remains an explicit `--format single-file` option.
 
-The examples ZIP includes Pattern inputs and a bilingual inbox with their offline preview folders. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. Preview uses a local server; delivered page HTML does not.
+The examples ZIP includes Pattern inputs and a bilingual inbox with their offline preview folders. Copy an example folder outside the skill before editing. Optional preview ZIP overlays the consumer directory: copy its contents into the matching skill directory, then `node scripts/preview-components.mjs`. The full installation includes the offline gallery at `preview/index.text.html`. With the optional overlay, use `node scripts/preview-components.mjs --out preview` for an offline gallery.
 
 ## Boundaries
 
@@ -24,7 +24,7 @@ All 49 canonical component IDs are discoverable; original component maturity is 
 
 The portable linker supports the static ESM subset used by the component runtime. Cycles, mutable exports, dynamic imports, import.meta, runtime local fetch and workers fail explicitly. Image resources use explicit src/image options or static HTML attributes; arbitrary runtime-computed file paths are outside portable output. Remote service integration is outside the offline prototype scope.
 
-## Maintenance
+## Maintenance (source checkout only)
 
 The source snapshot, implementation notes, measurements and browser checks live in maintenance/. Build the consumer catalog with `node scripts/build-consumer.mjs`; pack the standard runtime with `node scripts/skill-distribution.mjs pack --out <new.zip>`. The optional compact distribution uses `node scripts/pack-consumer.mjs`. Source branches and releases are independent from the old skill.
 

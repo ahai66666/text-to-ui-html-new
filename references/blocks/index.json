@@ -32,12 +32,36 @@
         "分组头直接复用标准 Accordion（手风琴）组件，组内邮件条目直接复用卡片 Block（card）的邮件卡片变体（renderCard type=\"mail\"）。",
         "每组有明确标题及独立的展开状态。收起包含当前项的组时保留选择，展开后仍显示原选中项。",
         "未读等业务状态与选中态分别表达。以稳定的对象 ID 管理选择；页面有详情区时，选中项与详情同步。分组标题和可选项支持键盘操作。",
-        "沿用当前 Pattern 的内容对齐与滚动区域。分组依据、字段和底部统计由项目需求决定。"
+        "沿用当前 Pattern 的内容对齐与滚动区域。分组依据、字段和底部统计由项目需求决定。",
+        "分组设置 filled: true 使用带背景的 Accordion。"
       ],
       "checks": [
         "在目标栏宽内检查长文本截断，关键标识和辅助信息仍可读。",
         "折叠、展开和键盘选中后，选择状态正确；页面有详情区时，确认它与列表一致。"
-      ]
+      ],
+      "example": {
+        "id": "inbox",
+        "block": "grouped-mail-list",
+        "options": {
+          "groups": [
+            {
+              "id": "today",
+              "title": "今天",
+              "filled": true,
+              "items": [
+                {
+                  "id": "msg-1",
+                  "subject": "设计评审",
+                  "sender": "林晓",
+                  "preview": "请确认参会时间",
+                  "time": "15:00"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placement": "对应窗格的 groups[].children[]，动态操作通过所属业务模块绑定。"
     },
     {
       "id": "collapsible-navigation-group",
@@ -85,7 +109,26 @@
       "checks": [
         "1 组保留标题和折叠入口。",
         "2 组、3 组、4 组及多组能独立折叠，且同一个导航区内只有一个当前选中项。"
-      ]
+      ],
+      "example": {
+        "id": "folders",
+        "block": "collapsible-navigation-group",
+        "options": {
+          "groups": [
+            {
+              "id": "mail",
+              "title": "邮件",
+              "items": [
+                {
+                  "id": "inbox",
+                  "label": "收件箱"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "placement": "单层导航在 primary-navigation 的 children[] 中追加，保留一级入口。两级导航使用 secondary-navigation 分组。"
     },
     {
       "id": "icon-button-group",
@@ -127,7 +170,31 @@
       "checks": [
         "检查 2 / 3 / 4 个按钮对齐与间距一致，无换行或裁切。",
         "检查每个纯图标按钮具备 aria-label 和 title 提示。"
-      ]
+      ],
+      "regionsByPattern": {
+        "pattern-a-two-pane": "main-content",
+        "pattern-c-tool-workspace": "tool-workspace",
+        "pattern-d-inspector": "main-content"
+      },
+      "example": {
+        "id": "tools",
+        "block": "icon-button-group",
+        "options": {
+          "items": [
+            {
+              "id": "reply",
+              "label": "回复",
+              "icon": "action/reply"
+            },
+            {
+              "id": "forward",
+              "label": "转发",
+              "icon": "action/forward"
+            }
+          ]
+        }
+      },
+      "placement": "对应窗格的 groups[].children[]，动态操作通过所属业务模块绑定。"
     },
     {
       "id": "titlebar-action-overflow",
@@ -170,7 +237,21 @@
       "checks": [
         "分别在图标文字和纯图标样式下缩窄至只显示「更多」，再拉宽恢复全部业务按钮。检查按钮顺序及窗口控件位置。",
         "打开「更多」检查菜单顺序，并确认同一操作在两种入口中执行一致。"
-      ]
+      ],
+      "example": {
+        "detailActions": [
+          {
+            "id": "toggle",
+            "label": "切换提示",
+            "icon": "action/settings",
+            "behavior": "toggle-status"
+          }
+        ]
+      },
+      "placement": "页面顶层，interactions 声明 toggle-status。由末栏 Titlebar 自动管理溢出。",
+      "regionsByPattern": {
+        "pattern-a-two-pane": "main-content"
+      }
     },
     {
       "id": "primary-navigation-sidebar",
@@ -224,7 +305,27 @@
       "checks": [
         "在 Block 预览、Pattern A/B 一级页面与 Secondary Page 延续布局中核对顶部 brand 标题、新建按钮有/无变体、单菜单/分组菜单变体与底部一级导航结构一致。",
         "缩窄或降低容器高度时确认中间导航列表可独立滚动，底部一级导航不被挤压或重叠。"
-      ]
+      ],
+      "example": {
+        "id": "navigation",
+        "region": "primary-navigation",
+        "purpose": "一级导航",
+        "children": [
+          {
+            "id": "home",
+            "use": "primary-navigation-item",
+            "context": "primary-navigation-shell",
+            "slot": "primary-navigation-shell",
+            "options": {
+              "label": "首页",
+              "icon": "action/settings",
+              "selected": true
+            },
+            "behavior": "navigate"
+          }
+        ]
+      },
+      "placement": "groups[]，由 Pattern 组织导航。interactions 声明 navigate，triggers 包含 home。"
     },
     {
       "id": "card",
@@ -234,7 +335,10 @@
         "normalize-demo"
       ],
       "patterns": [
-        "pattern-b-three-pane"
+        "pattern-a-two-pane",
+        "pattern-b-three-pane",
+        "pattern-c-tool-workspace",
+        "pattern-d-inspector"
       ],
       "region": "secondary-list",
       "variants": [
@@ -261,15 +365,15 @@
         {
           "id": "checkbox-card",
           "name": "复选卡片（checkbox）",
-          "description": "40px 高、左内边距 4px、gap 8px，填充父级且文字超长省略号截断，hover 出现 --color-neutral-dark-05 底色与右侧小尺寸删除按钮。"
+          "description": "40px 高、内边距 8px、gap 8px，填充父级且文字超长省略号截断，hover 出现 --color-neutral-dark-05 底色与右侧小尺寸删除按钮。"
         },
         {
           "id": "schedule-card",
           "name": "日程卡片（schedule）",
-          "description": "顶对齐、无左侧竖线；含标题（最多 3 行 subtitle-m）、会议地址与发起人（body-m），gap 4px、padding 4px 8px、margin 2px 12px 2px 2px；支持 organized（品牌蓝底白字）、shared（半透明蓝底黑字）、cancelled/expired（灰底三级文本色）及 8 色循环。"
+          "description": "顶对齐、无左侧竖线；含标题（最多 3 行 subtitle-m）、会议地址与发起人（body-m），gap 4px、padding 4px 8px、margin 2px 12px 2px 2px；支持 organized（品牌蓝底白字）、shared（半透明蓝底黑字）、cancelled/expired（灰底三级文本色）及 8 色循环。 月视图使用 view=\"month\"，高度 32px。"
         }
       ],
-      "when": "需要在列表或内容区展示结构化对象卡片时使用；当前为邮件卡片（单一标准尺寸，支持单选/多选与已读/未读变体），后续可继续补充其他类型卡片。",
+      "when": "邮件列表使用邮件卡片，设置项可使用复选卡片，工作台可使用日程卡片。邮件选择和已读规则仅适用于邮件变体。",
       "scenarios": [
         {
           "id": "mail-unread-browse",
@@ -303,7 +407,46 @@
         "核对已读、未读与选中态交叉组合，确保未读圆点与品牌色主题不因选中丢失。",
         "在窄栏宽下检查长发件人、长主题、长摘要及多状态图标，确认时间完整且无横向溢出。",
         "切换多选模式时检查复选框对齐且不遮挡文字起始位置。"
-      ]
+      ],
+      "regionsByPattern": {
+        "pattern-a-two-pane": "main-content",
+        "pattern-c-tool-workspace": "tool-workspace",
+        "pattern-d-inspector": "main-content"
+      },
+      "example": {
+        "id": "mail-1",
+        "block": "card",
+        "options": {
+          "type": "mail",
+          "sender": "林晓",
+          "subject": "项目进度",
+          "time": "09:30",
+          "preview": "周五前确认计划"
+        }
+      },
+      "placement": "对应窗格的 groups[].children[]。日程或复选卡片用 examples 中的选项替换 example.options，动态操作通过所属业务模块绑定。",
+      "aliases": [
+        "邮件卡片",
+        "日程卡片",
+        "复选卡片",
+        "mail-card",
+        "checkbox-card",
+        "schedule-card",
+        "日历卡片"
+      ],
+      "examples": {
+        "checkbox": {
+          "type": "checkbox",
+          "label": "我的日历",
+          "checked": true
+        },
+        "schedule": {
+          "type": "schedule",
+          "title": "设计评审",
+          "view": "month",
+          "startTime": "10:00"
+        }
+      }
     }
   ]
 }

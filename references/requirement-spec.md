@@ -25,7 +25,7 @@ Do not read a fixed questionnaire aloud. Generate questions from the uncertainty
 
 For new pages, record the task brief in the blueprint and proceed to the first
 working preview. A build request authorizes this work. Ask only for a missing
-decision that materially changes the primary task or Pattern. HTML handoff follows acceptance; canvas import belongs to a separate skill. This reference adds no approval gate.
+decision that materially changes the primary task or Pattern. The deliverable is a complete HTML project. This reference adds no approval gate.
 
 The only shortcut is an exact micro revision to an already approved page or
 component that cannot change hierarchy, workflow, permissions, action scope, or
@@ -272,7 +272,7 @@ Create a compact internal or project-level requirement contract before HTML gene
 - Direction approval evidence:
 - Design strategy file, if required:
 - Final frontend views:
-- HTML handoff and accepted dependency digest:
+- HTML entry path and verified dependencies:
 - Verification scope:
 - Exact final artifact component-reuse verification and runtime evidence:
 - Release validation status: blocked-until-direction-approval / in-progress / passed

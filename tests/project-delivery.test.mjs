@@ -76,6 +76,10 @@ test("Pattern discovery lists compact Block uses and opens only the selected con
   assert.equal(inbox.pattern,"pattern-b-three-pane");
   assert.ok(inbox.blockCandidates.every(block => block.when && !block.rules));
   assert.equal(inbox.block,undefined);
+  for (const [id, region] of [["card", "secondary-list"], ["icon-button-group", "main-detail"]]) {
+    assert.equal(success(discover("--task", "邮箱", "--block", id)).block.region, region);
+    assert.equal(success(discover("--task", "设置", "--block", id)).block.region, "main-content");
+  }
   const selected = success(discover("--task","邮箱工作台","--block","grouped-mail-list","--interaction","secondary-page"));
   assert.equal(selected.block.id,"grouped-mail-list");
   assert.ok(selected.block.rules.length);

@@ -3,13 +3,16 @@
   "routes": [
     {
       "id": "communication-workbench",
-      "blockCandidates": ["primary-navigation-sidebar", "grouped-mail-list", "collapsible-navigation-group", "titlebar-action-overflow"],
+      "blockCandidates": ["primary-navigation-sidebar", "grouped-mail-list", "collapsible-navigation-group", "titlebar-action-overflow", "card", "icon-button-group"],
       "aliases": [
         "mail-workbench",
         "email-workbench",
         "邮件工作台",
         "邮箱",
         "coremail",
+        "coremail 日历",
+        "邮箱日历",
+        "邮件日历",
         "邮件",
         "邮件页面",
         "收件箱",
@@ -73,7 +76,7 @@
     },
     {
       "id": "record-management-workbench",
-      "blockCandidates": ["primary-navigation-sidebar", "grouped-mail-list", "collapsible-navigation-group", "titlebar-action-overflow"],
+      "blockCandidates": ["primary-navigation-sidebar", "grouped-mail-list", "collapsible-navigation-group", "titlebar-action-overflow", "card", "icon-button-group"],
       "aliases": [
         "contacts",
         "tasks",
@@ -149,7 +152,7 @@
     },
     {
       "id": "dashboard-or-settings",
-      "blockCandidates": ["primary-navigation-sidebar", "collapsible-navigation-group", "titlebar-action-overflow"],
+      "blockCandidates": ["primary-navigation-sidebar", "collapsible-navigation-group", "titlebar-action-overflow", "card", "icon-button-group"],
       "aliases": [
         "dashboard",
         "settings",
@@ -176,6 +179,11 @@
         "配置中心",
         "配置表单",
         "设置表单",
+        "日历",
+        "日程安排",
+        "日程管理",
+        "calendar",
+        "schedule",
         "个人中心",
         "账号设置",
         "首页",
@@ -223,7 +231,7 @@
     },
     {
       "id": "tool-workspace",
-      "blockCandidates": ["primary-navigation-sidebar", "collapsible-navigation-group"],
+      "blockCandidates": ["primary-navigation-sidebar", "collapsible-navigation-group", "card", "icon-button-group"],
       "aliases": [
         "file-manager",
         "editor",

@@ -74,6 +74,7 @@ export const renderIconTextDropdown = ({ label = "新建项目", iconName = "act
 
 export const componentId = "button";
 const renderer = (options = {}) => {
+  if (options?.icon && !options.iconName) options = { ...options, iconName: options.icon };
   if (options?.mode === "split-dropdown") return renderSplitDropdown(options);
   if (options?.mode === "icon-text-dropdown") return renderIconTextDropdown(options);
   return renderButton(options);

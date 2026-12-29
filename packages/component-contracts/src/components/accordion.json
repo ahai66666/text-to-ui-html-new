@@ -3,7 +3,8 @@
   "logicalName": "Accordion/Default",
   "variants": [
     "default",
-    "open"
+    "open",
+    "filled"
   ],
   "states": [
     "default",
@@ -21,7 +22,8 @@
     "contentId",
     "disabled",
     "state",
-    "className"
+    "className",
+    "filled"
   ],
   "slots": [
     "label",
