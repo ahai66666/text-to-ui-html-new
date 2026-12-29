@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+*.log
+
+# Build intermediates managed by text-to-ui-html-new (regenerated on `page.mjs build`)
+.text-to-ui/
+components/
+styles/
+scripts/
+package.json
+main.js
+generated-entry.js
+generated-page.js
+component-usage.json
+html-page-manifest.json
+titlebar-scene.json
+ui-scene.json

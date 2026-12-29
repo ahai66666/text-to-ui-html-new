@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { blockTypes, contentBlocks } from "./block-route.mjs";
-import { pageRuntimeEntries } from "./page-runtime-paths.mjs";
+import { officialBlockIds, pageRuntimeEntries } from "./page-runtime-paths.mjs";
 import fs from "node:fs";
 import { projectEntryName, sourcePageHost } from "./project-preview-host.mjs";
 import path from "node:path";
@@ -92,7 +92,24 @@ export function planPageComponents({ projectRoot, contextPath, bindingsPath = nu
   };
   for (const entry of pageRuntimeEntries) loadRuntime(entry);
   const blocks = blockTypes(input);
-  for (const id of blocks) loadRuntime('packages/components-html/src/blocks/' + id + '.js');
+  const sourceBlocks = new Set(blocks);
+  const allowedBlocks = new Set(officialBlockIds);
+  const scanSourceBlocks = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isSymbolicLink() || entry.name.startsWith(".")) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) scanSourceBlocks(full);
+      else if (entry.isFile() && /\.(?:m?js|ts)$/.test(entry.name)) {
+        const text = fs.readFileSync(full, "utf8");
+        for (const match of text.matchAll(/["']@text-to-ui\/components-html\/blocks\/([a-z0-9-]+)["']/g)) {
+          if (allowedBlocks.has(match[1])) sourceBlocks.add(match[1]);
+        }
+      }
+    }
+  };
+  scanSourceBlocks(path.join(projectRoot, "src"));
+  for (const id of [...sourceBlocks].sort()) loadRuntime('packages/components-html/src/blocks/' + id + '.js');
   if (input?.pageModules?.length) loadRuntime("packages/components-html/src/shared/business-module.js");
   const controlledModules = input?.pageModules?.some(module => Array.isArray(module.consumerBindings));
   if (controlledModules) loadRuntime("packages/components-html/src/shared/consumer-options.js");

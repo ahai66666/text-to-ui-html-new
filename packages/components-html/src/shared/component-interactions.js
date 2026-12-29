@@ -2,6 +2,7 @@ import { selectSidebarItem } from "./sidebar-behavior.js";
 import { toggleDisclosure } from "./disclosure-behavior.js";
 import { bindInputTagEntry } from "../input/behavior.js";
 import { bindTitlebarOverflow } from "../titlebar-overflow.js";
+import { bindCustomAssetInspector } from "./custom-asset-inspector.js";
 
 const alignDropdownPanel = (menu, trigger) => {
   if (!menu || menu.hidden) return;
@@ -1094,6 +1095,7 @@ export const bindComponentInteractions = (root, options = {}) => {
     onAction: (action) => onStatus(`Titlebar · Main Detail · ${action}`)
   });
   const removeInputTagEntry = bindInputTagEntry(root);
+  const removeAssetInspector = bindCustomAssetInspector(root);
 
   return () => {
     delete root.dataset.interactionsBound;
@@ -1109,6 +1111,7 @@ export const bindComponentInteractions = (root, options = {}) => {
     ownerDocument?.removeEventListener?.("click", onDocumentClick);
     removeTitlebarOverflow();
     removeInputTagEntry();
+    removeAssetInspector();
     directOverlayAbort.abort();
   };
 };

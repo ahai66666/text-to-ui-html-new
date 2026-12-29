@@ -28,7 +28,7 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "98b60707d582cbaf72a10f46a190d2c1f700a84fad03ea1d977c88e17186273e",
+          "sha256": "b43488d13224e9dd7bb4ca8dd98ddfe80748ff6a0d75a7f057b354380e4f1ff6",
           "availability": "local"
         },
         {
@@ -353,7 +353,12 @@
         },
         {
           "path": "assets/project-scaffold/README.md",
-          "sha256": "6240306e7c80728e9585b12f6755baf0847774cbd9c4480229476f9b08b2bc59",
+          "sha256": "6e5ac74794452c3c0432ed1501bd8528c2218cfe8e1c20b3dc4439cf97e5df2f",
+          "availability": "local"
+        },
+        {
+          "path": "assets/project-scaffold/gitignore",
+          "sha256": "245d4342da04dd9fe0bad961157328b1b257d1fafd4c36eaca75e192d6d6b6a7",
           "availability": "local"
         },
         {
@@ -993,7 +998,7 @@
         },
         {
           "path": "packages/components-html/src/shared/component-interactions.js",
-          "sha256": "ce913d83c900aedfc9c82df2c0008c8630f1ae2d16a7ff1a76d3c84503470e34",
+          "sha256": "e99b4143410ad02e1a2220180ae7401eeaa5a6e1548434f041e4590b25438cc5",
           "availability": "local"
         },
         {
@@ -1029,6 +1034,11 @@
         {
           "path": "packages/components-html/src/shared/core-slot.js",
           "sha256": "b09e91fde7bcc53b81c3b99c833c33144d29608fde8bc58bd7c2a3a5961af154",
+          "availability": "local"
+        },
+        {
+          "path": "packages/components-html/src/shared/custom-asset-inspector.js",
+          "sha256": "f4338c15d59f90c9a30f39efe23d4ee0a8a0109562f106ddc6aa9ca823ec08b1",
           "availability": "local"
         },
         {
@@ -1332,6 +1342,11 @@
           "availability": "local"
         },
         {
+          "path": "references/custom-asset-workflow.md",
+          "sha256": "0542b3f1f6522cc012699c5d4d4d813b797fd4d88408db5eaf84a7e1a6b8b773",
+          "availability": "local"
+        },
+        {
           "path": "references/domains/email-workbench.md",
           "sha256": "570ca8fc863be8d4c7956c7e39be907ccaa5f632f2f5fa030a1e729dac86f816",
           "availability": "local"
@@ -1399,6 +1414,11 @@
         {
           "path": "references/motion-rules.md",
           "sha256": "c47a772ed4027de63f90f7f041ce8b20a47e566c055ebf9369c97ee0b1378dba",
+          "availability": "local"
+        },
+        {
+          "path": "references/multi-page-collaboration.md",
+          "sha256": "bd4845c3659a298569d7982ba4be6338567293a130d58c6926aa0ffea67c743f",
           "availability": "local"
         },
         {
@@ -2042,6 +2062,11 @@
           "availability": "local"
         },
         {
+          "path": "scripts/audit-custom-assets.mjs",
+          "sha256": "6bdc02ec63cf7fc5ff422d5b19163ff1451df57c88331143149cbc389c97ea10",
+          "availability": "local"
+        },
+        {
           "path": "scripts/audit-icons.mjs",
           "sha256": "96a172c7993cbcd4d27999175f0159bbac94fcf9e54ed85c739e1862a352f3ab",
           "availability": "local"
@@ -2098,7 +2123,7 @@
         },
         {
           "path": "scripts/check-project.mjs",
-          "sha256": "d7f5f68cb957e959856bd15f592ae0912d871794faecedbfa8741ef0e5bad9f6",
+          "sha256": "799f9147f130c28438428d0fe6121136a43e69c080c6da04362be46560da6fc1",
           "availability": "local"
         },
         {
@@ -2218,7 +2243,7 @@
         },
         {
           "path": "scripts/page-runtime-paths.mjs",
-          "sha256": "af1545818506a859756726eb57ff3f2a796b13722ad0ee388dced3961be9e606",
+          "sha256": "79c6f9cf1744aa795282e804d401d7ca975733f1462ea8e6f33d333dc693c618",
           "availability": "local"
         },
         {
@@ -2243,7 +2268,7 @@
         },
         {
           "path": "scripts/page.mjs",
-          "sha256": "e928bd13fbca4c656a29aa65c003f34e02ca9c26663e3fef0116481e1f00e33c",
+          "sha256": "2d8f91fbb1abcea306ea1ec42753192bc5174971d8bb064c1f84423f58c7ac3a",
           "availability": "local"
         },
         {
@@ -2253,7 +2278,7 @@
         },
         {
           "path": "scripts/prepare-page-components.mjs",
-          "sha256": "b133e3ac7918269c0d9430104ab1de3682d6e727c666dc43918c75c02b6b9a26",
+          "sha256": "c1912fa5739f597d22d208bebd0254bfce87b9d30196951a52a7dd81901e1dd1",
           "availability": "local"
         },
         {
@@ -2278,7 +2303,7 @@
         },
         {
           "path": "scripts/project-init.mjs",
-          "sha256": "782b3f8f57e4dd5100b97fc389242c275a5b04e788af1d3bcfd92ba5aa50a5ed",
+          "sha256": "8b3083b67939d888abae109bed72739f49c7bcf22a33c88c4efd20f135a62677",
           "availability": "local"
         },
         {

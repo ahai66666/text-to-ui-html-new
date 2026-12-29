@@ -31,15 +31,17 @@ node scripts/consumer.mjs describe <组件或能力别名> --context <场景>
 
 ```sh
 node scripts/page.mjs init --artifact-folder "<output-root>" --name <slug>
+node scripts/page.mjs add-page --project "<PROJECT_DIR>" --page <page-id> --label "<页面名>"
+node scripts/page.mjs add-custom-asset --project "<PROJECT_DIR>" --id <asset-id> --name "<资产名>" --reason "<缺口原因>"
 node scripts/fetch-icons.mjs --dir "<PROJECT_DIR>" --offline
 node scripts/page.mjs build --project "<PROJECT_DIR>"
 node scripts/page.mjs check --project "<PROJECT_DIR>"
 node scripts/page.mjs entry --project "<PROJECT_DIR>"
 ```
 
-1. 仅新项目执行 init。按[消费输入](references/consumer-input.md)的相关章节写入业务事实、页面结构、交互和双语需求。UI 放在 `src/pages/`，Mock 放在 `src/api/mock/` 或页面服务目录，源码保持可读缩进。
+1. 仅新项目执行 init；新增独立子页可用 `add-page`。按[消费输入](references/consumer-input.md)的相关章节写入业务事实、页面结构、交互和双语需求。UI 放在 `src/pages/<page-id>/`，Mock 放在 `src/api/mock/`，源码遵守[输出规范](references/html-output-rules.md)与[多人多页协作规范](references/multi-page-collaboration.md)（按页作用域 CSS、`mount/unmount` 生命周期、禁止跨页直连与组件副本）。
 2. 图标首次使用或变更时按[图标选择](references/icon-selection.md)更新。优先 HarmonyOS Symbol，缺失时用 Lucide。联网可去掉 `--offline`，无网可设 `TUI_OFFLINE_ICONS=1`。
-3. 只用公开参数。Pattern 管窗格、标题、滚动和窗口控件。禁止覆盖内部样式、固定参数和生成文件，禁止复制第二份组件库。缺口先查组合，再用[业务模块](references/business-extension.md)处理动态内容、状态和事件，布局用 `businessCss`。
+3. 只用公开参数。Pattern 管窗格、标题、滚动和窗口控件。禁止覆盖内部样式、固定参数和生成文件，禁止复制第二份组件库（官方 Block 可直接从 `@text-to-ui/components-html/blocks/<id>` 导入）。缺口先查组合；确需新增特殊设计资产时按[特殊设计资产规范](references/custom-asset-workflow.md)用 `add-custom-asset` 登记并打 `data-custom-asset` 标签（离线页按 `Alt+Shift+A` / `Ctrl+Shift+A` 一键透视，用 `audit-custom-assets.mjs` 跨项目盘点），再用[业务模块](references/business-extension.md)处理动态内容、状态和事件，布局用 `businessCss`。
 4. build 和 check 通过后按[离线交付](references/offline-delivery.md)交付完整工程，包含输入、源码、`public/library/` 和 `htmlPath` 指向的 `index.<项目名>.html`。用 entry 确认正式入口，干净导出用 package。禁止手写单文件替代工程。保留原手写参考文件。
 5. 区分构建、浏览器交互、视觉检查与真实后端能力。没有执行工具时只交输入并标明待生成。
 
