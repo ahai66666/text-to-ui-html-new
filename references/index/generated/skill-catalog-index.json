@@ -368,7 +368,7 @@
         },
         {
           "path": "consumer/catalog.json",
-          "sha256": "d620eeb00d92485eabf11893867d55b4cb1b7efe2737acbb7ca24c39cec8ac14",
+          "sha256": "4b81af3707505705818acbd432e20d65e505fbad2f087d4d51b06385ac8d7099",
           "availability": "local"
         },
         {
@@ -658,7 +658,7 @@
         },
         {
           "path": "packages/component-styles/src/index.css",
-          "sha256": "9689cee54fb5ec0bcc2541c9f1d505fb8694ebaf4a1ae21a84539cc570851b5f",
+          "sha256": "0897c626820e13cda78fa0e95abbae22da38779c2ffb9325acad4ff2cd23948e",
           "availability": "local"
         },
         {
@@ -833,12 +833,12 @@
         },
         {
           "path": "packages/components-html/src/form-field/index.js",
-          "sha256": "da016d40503a6aba6e978b0ee57cb530b0346e33349c0053b0de34b1449ed28b",
+          "sha256": "35c07cd3de94eb043638f53a9e8a9a0f21d1f20931e051f5fd3d50a5602cb9b8",
           "availability": "local"
         },
         {
           "path": "packages/components-html/src/gallery.js",
-          "sha256": "d1bcb501d2862297e3251854e27d2c0158c46797b7d697049ec3c7016ec7da64",
+          "sha256": "98bb1bd1d984838b1064d0c6e8ed1f1c2b92b5366e1330d811b5a43346b044f6",
           "availability": "local"
         },
         {
@@ -1238,12 +1238,12 @@
         },
         {
           "path": "preview/assets/app.css",
-          "sha256": "673dd64258e58c2a62b87b44b06a48ff9db9abcbcbed00c08dc4e83c6f5a7e1e",
+          "sha256": "e340646fda9d57b40262644c62e76a4a97a3403e16f8ed3e2684049ad3ecea21",
           "availability": "local"
         },
         {
           "path": "preview/assets/app.js",
-          "sha256": "777b4dbb3bde21bfec95d04b2e9d8039651304c3859a67013aaad7d1880c6347",
+          "sha256": "50298db2621f72133763f0d2bc69901fbf5502a6f09e40d71d2219ea602bed25",
           "availability": "local"
         },
         {

@@ -1385,6 +1385,10 @@
 .tui-form-field[data-layout="inline"] > .tui-form-field__control { flex: 1 1 auto; width: auto; min-width: 0; }
 .tui-form-field[data-layout="inline"][data-required="true"] > .tui-form-field__control { margin-inline-start: 0; width: auto; }
 .tui-form-field[data-layout="inline"] > .tui-form-field__error { flex: 1 0 100%; }
+.tui-form-field[data-layout="readonly"] { display: flex; align-items: baseline; gap: var(--space-6); }
+.tui-form-field[data-layout="readonly"] + .tui-form-field[data-layout="readonly"] { margin-top: var(--space-4); }
+.tui-form-field[data-layout="readonly"] > [data-slot="label"] { flex: 0 0 auto; white-space: nowrap; color: var(--color-text-muted); }
+.tui-form-field[data-layout="readonly"] > .tui-form-field__readonly-value { flex: 1 1 auto; min-width: 0; color: var(--color-text); }
 .tui-select { position: relative; width: 100%; display: grid; gap: var(--gap-field-label); color: var(--color-text); font-family: var(--font-sans); }
 .tui-select > [data-slot="label"] { color: var(--color-text); }
 .tui-select__trigger { min-height: var(--height-input); width: 100%; display: inline-flex; align-items: center; gap: var(--gap-menu-item-content); padding: 0 var(--padding-select-x); border: 1px solid transparent; border-radius: var(--radius-input); color: var(--color-text); background: var(--color-input-bg-on-default); font-family: var(--font-sans); cursor: pointer; text-align: start; }
@@ -1789,7 +1793,7 @@
 .tui-advanced-popover, .tui-advanced-hover-card { position: relative; width: max-content; max-width: 100%; display: inline-flex; }
 .tui-advanced-popover[data-state="open"] > .tui-button { background: linear-gradient(var(--state-layer-pressed), var(--state-layer-pressed)), var(--color-button-secondary-bg); }
 .tui-advanced-popover__panel, .tui-advanced-hover-card__panel { z-index: 10; position: absolute; left: 0; bottom: calc(100% + var(--space-2)); display: grid; gap: var(--space-2); min-width: min(220px, calc(100vw - 32px)); max-width: min(320px, calc(100vw - 32px)); overflow-wrap: anywhere; padding: var(--padding-tooltip); border: 1px solid var(--color-border); border-radius: var(--radius-tooltip); color: var(--color-tooltip-text); background: var(--color-tooltip-bg); box-shadow: var(--shadow-2); }
-.tui-advanced-hover-card__panel { opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+.tui-advanced-hover-card__panel { padding: calc(var(--space-5) + var(--space-2)); border-radius: var(--radius-4); opacity: 0; pointer-events: none; transition: opacity .12s ease; }
 .tui-advanced-hover-card:hover .tui-advanced-hover-card__panel, .tui-advanced-hover-card:focus-within .tui-advanced-hover-card__panel { opacity: 1; pointer-events: auto; }
 .tui-slider { --tui-slider-track-size: var(--height-progress); --tui-slider-thumb-size: var(--size-5); --tui-slider-track-radius: var(--radius-full); --tui-slider-thumb-fill: var(--color-brand-100); --tui-slider-thumb-offset: 0px; width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); color: var(--color-text); }
 .tui-slider--style-1 { --tui-slider-track-size: var(--height-progress); --tui-slider-thumb-size: var(--size-5); }
@@ -2019,7 +2023,7 @@
 .tui-generated__floating-panel { min-width: 220px; display: grid; gap: var(--space-2); padding: var(--padding-tooltip); border: 1px solid var(--color-border); border-radius: var(--radius-tooltip); background: var(--color-tooltip-bg); color: var(--color-tooltip-text); }
 .tui-generated[data-component="tooltip"] .tui-generated__floating-panel { box-shadow: var(--shadow-1); }
 .tui-generated[data-component="popover"] .tui-generated__floating-panel,
-.tui-generated[data-component="hover-card"] .tui-generated__floating-panel { box-shadow: var(--shadow-2); }
+.tui-generated[data-component="hover-card"] .tui-generated__floating-panel { padding: calc(var(--space-5) + var(--space-2)); border-radius: var(--radius-4); box-shadow: var(--shadow-2); }
 .tui-generated__floating-panel span { color: var(--color-text-muted); font-size: var(--type-body-m-size); line-height: var(--type-body-m-leading); }
 .tui-generated--table { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-table); background: var(--color-surface); overflow-x: auto; }
 .tui-generated__heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }

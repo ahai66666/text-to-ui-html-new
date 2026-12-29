@@ -15,8 +15,10 @@ export const formFieldState = ({
   options = [],
   tags = [],
   disabled = false,
+  readonly = false,
   layout
 } = {}) => {
+  const isReadonly = Boolean(readonly) || control === "readonly";
   const resolvedLabel = label !== undefined
     ? label
     : control === "select"
@@ -24,6 +26,9 @@ export const formFieldState = ({
       : control === "tag-entry"
         ? "参与成员"
         : "项目名称";
+  if (isReadonly) {
+    return `<section class="tui-component tui-form-field" ${attrs("form-field", "Form Field/Readonly", "readonly", disabled ? "disabled" : "default", ` data-surface="${surface}" data-layout="readonly" data-readonly="true"`)}><span data-slot="label" data-typography-role="body-m">${escapeHtml(resolvedLabel)}</span><span class="tui-form-field__readonly-value" data-slot="value" data-typography-role="body-m">${escapeHtml(value)}</span></section>`;
+  }
   const resolvedLayout = layout ?? (control === "tag-entry" ? "inline" : "stacked");
   const resolvedState = disabled ? "disabled" : error ? "error" : "default";
   const input = `<label class="tui-component tui-input" ${attrs("input", "Input/White Surface/Default", "default", resolvedState, ` data-surface="${surface}"`)}><input data-slot="value" data-typography-role="body-l" type="text" value="${escapeHtml(value)}" aria-label="${escapeHtml(resolvedLabel)}"${disabled ? " disabled" : ""}${error ? " aria-invalid=\"true\"" : ""}/></label>`;
