@@ -1248,7 +1248,7 @@
         },
         {
           "path": "preview/assets/gallery-data.js",
-          "sha256": "79f0e98dbc0ae68e7bbce5321f35c090aa876ed0f5ddeb1e212306df217d1e70",
+          "sha256": "c037fcb835f521c984e9cca95d901eac1bbf857b18054bb8435358c5c1483e0d",
           "availability": "local"
         },
         {
@@ -1268,7 +1268,7 @@
         },
         {
           "path": "references/blocks/index.json",
-          "sha256": "72de5622b89e035a4ceee5b98f8306b6ca4f75ed1567f2200a39f6226033ea09",
+          "sha256": "17128f048408ae973ab059fb3ae7603a45c939592e8a2d64cc4933fc4534203c",
           "availability": "local"
         },
         {
@@ -1343,7 +1343,7 @@
         },
         {
           "path": "references/components_index.md",
-          "sha256": "b289386092e97830527a1e31a6f61cee1e74901276b7f48e828ad8a38047abea",
+          "sha256": "09eb3237337340fd52059bd8318cb2856c075f42d8844ff8bd5afe15493d3251",
           "availability": "local"
         },
         {

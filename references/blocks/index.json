@@ -73,7 +73,7 @@
         {
           "id": "checkbox-card-groups",
           "name": "复选卡片分组（日历/筛选列表）",
-          "description": "传入 itemType: \"checkbox\" 时，展开内容直接复用 card Block 的 checkbox-card 变体（40px 高、左内边距 4px、超长省略号、hover 浅灰底与小尺寸删除按钮）。"
+          "description": "传入 itemType: \"checkbox\" 时，展开内容直接复用 card Block 的 checkbox-card 变体（40px 高、内边距 8px、复选框盒 20×20、超长省略号、hover 浅灰底与小尺寸删除按钮）。"
         }
       ],
       "rules": [
