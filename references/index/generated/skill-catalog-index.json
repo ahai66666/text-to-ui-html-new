@@ -2123,7 +2123,7 @@
         },
         {
           "path": "scripts/check-project.mjs",
-          "sha256": "799f9147f130c28438428d0fe6121136a43e69c080c6da04362be46560da6fc1",
+          "sha256": "503f84b212f1f2f69f4eaa1d470b10a9a403acd3eb9cb3554217e3fe7bc14972",
           "availability": "local"
         },
         {
@@ -2268,7 +2268,7 @@
         },
         {
           "path": "scripts/page.mjs",
-          "sha256": "2d8f91fbb1abcea306ea1ec42753192bc5174971d8bb064c1f84423f58c7ac3a",
+          "sha256": "d74fc7f3b39f0f25067bef4aaa4a55efa1b76113a6e38fb51d774fb31fc34d94",
           "availability": "local"
         },
         {

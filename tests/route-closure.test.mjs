@@ -56,7 +56,7 @@ async function render(t, input) {
   fs.writeFileSync(path.join(dir,'page-input.json'),JSON.stringify(input));
   run('page','build','--project',dir);
   run('page','check','--project',dir);
-  const page = await import(pathToFileURL(path.join(dir,'generated-page.js')).href);
+  const page = await import(pathToFileURL(path.join(dir,'.text-to-ui/build/generated-page.js')).href);
   return page.renderGeneratedPage();
 }
 

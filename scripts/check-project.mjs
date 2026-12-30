@@ -548,7 +548,9 @@ export function checkPageProject(projectDir) {
   }
 
   // Lightweight smoke check: verify declared literal labels/titles appear in generated output if present.
-  const generatedPage = path.join(root, "generated-page.js");
+  const generatedPage = fs.existsSync(path.join(root, ".text-to-ui/build/generated-page.js"))
+    ? path.join(root, ".text-to-ui/build/generated-page.js")
+    : path.join(root, "generated-page.js");
   if (pageInput && fs.existsSync(generatedPage)) {
     const genText = fs.readFileSync(generatedPage, "utf8");
     const specimenHits = [];

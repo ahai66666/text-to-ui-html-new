@@ -117,10 +117,12 @@ test("built project omits component wrappers, sets HTML title, passes check, and
   const build = runNode("page.mjs", ["build", "--project", project]);
   assert.equal(build.status, 0, build.stderr);
 
-  // No per-component forwarding wrappers or duplicated contract copies.
-  assert.equal(fs.existsSync(path.join(project, "components/button/index.js")), false);
-  assert.equal(fs.existsSync(path.join(project, "components/button/contract.json")), false);
-  assert.ok(fs.existsSync(path.join(project, "components/index.js")));
+  // Build intermediates are stashed under .text-to-ui/build/ to keep project root GitHub-clean.
+  assert.equal(fs.existsSync(path.join(project, "components")), false);
+  assert.equal(fs.existsSync(path.join(project, "generated-page.js")), false);
+  assert.equal(fs.existsSync(path.join(project, ".text-to-ui/build/components/button/index.js")), false);
+  assert.equal(fs.existsSync(path.join(project, ".text-to-ui/build/components/button/contract.json")), false);
+  assert.ok(fs.existsSync(path.join(project, ".text-to-ui/build/components/index.js")));
 
   // Static HTML title matches page-input title.
   const input = JSON.parse(fs.readFileSync(path.join(project, "page-input.json"), "utf8"));
@@ -416,11 +418,9 @@ test("coremail-inbox builds offline bundle with shared component-interactions ru
   const build = runNode("page.mjs", ["build", "--project", project]);
   assert.equal(build.status, 0, build.stderr);
 
-  const runtimeInteractions = path.join(project, "components/_runtime/packages/components-html/src/shared/component-interactions.js");
+  const runtimeInteractions = path.join(project, ".text-to-ui/build/components/_runtime/packages/components-html/src/shared/component-interactions.js");
   assert.ok(fs.existsSync(runtimeInteractions), "generated project must include component-interactions.js");
 
-  const bundle = runNode("offline.mjs", ["--project", project]);
-  assert.equal(bundle.status, 0, bundle.stderr);
   const appJs = fs.readFileSync(path.join(project, "public/library/runtime/app.js"), "utf8");
   assert.match(appJs, /bindComponentInteractions|interactionsBound/);
 });

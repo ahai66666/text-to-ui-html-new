@@ -118,9 +118,9 @@ test('CLI generates all four Patterns without Vite and retains the single-file o
   const report=JSON.parse(cp.stdout.trim());
   assert.match(report.output,/^index\.[a-z0-9-]+\.html$/);assert.equal(report.distribution,'project');
   assert(!fs.existsSync(path.join(root,'vite.config.mjs')));
-  const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
+  const pkg=JSON.parse(fs.readFileSync(path.join(root,'.text-to-ui/build/package.json'),'utf8'));
   assert(!Object.values(pkg.scripts).some(x=>x.includes('vite')));
-  const pageModule=await import(pathToFileURL(path.join(root,'generated-page.js')).href);
+  const pageModule=await import(pathToFileURL(path.join(root,'.text-to-ui/build/generated-page.js')).href);
   assert.match(pageModule.renderGeneratedPage(),/data-tui-pattern=/);
   const html=fs.readFileSync(path.join(root,report.output),'utf8');
   assert.doesNotMatch(html,/type="module"/);

@@ -18,6 +18,52 @@ const project=path.resolve(value('--project')||'.');
 function run(script,args){const cp=spawnSync(process.execPath,[path.join(ROOT,'scripts',script),...args],{cwd:ROOT,encoding:'utf8',maxBuffer:20*1024*1024});fs.mkdirSync(path.join(project,'.text-to-ui/logs'),{recursive:true});fs.writeFileSync(path.join(project,'.text-to-ui/logs',script+'.log'),cp.stdout+cp.stderr);if(cp.status!==0)throw Error(script+': '+(cp.stderr||cp.stdout).slice(-4500));return cp.stdout;}
 const json=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');};
 function keys(object,allowed,label){for(const k of Object.keys(object))if(!allowed.includes(k))throw Error(`UNKNOWN_FIELD: ${label}.${k}`);}
+const BUILD_INTERMEDIATES = [
+  'components',
+  'styles',
+  'scripts',
+  'package.json',
+  'main.js',
+  'generated-entry.js',
+  'generated-page.js',
+  'component-usage.json',
+  'html-page-manifest.json',
+  'titlebar-scene.json',
+  'ui-scene.json'
+];
+
+function isBuildIntermediate(rel) {
+  const normalized = String(rel || '').replaceAll(path.sep, '/');
+  return BUILD_INTERMEDIATES.some(name => normalized === name || normalized.startsWith(name + '/'));
+}
+
+function stashBuildIntermediates(projectDir) {
+  const stashDir = path.join(projectDir, '.text-to-ui/build');
+  fs.mkdirSync(stashDir, { recursive: true });
+  for (const name of BUILD_INTERMEDIATES) {
+    const from = path.join(projectDir, name);
+    if (!fs.existsSync(from)) continue;
+    const to = path.join(stashDir, name);
+    fs.rmSync(to, { recursive: true, force: true });
+    fs.renameSync(from, to);
+  }
+  return stashDir;
+}
+
+function restoreBuildIntermediates(projectDir) {
+  const stashDir = path.join(projectDir, '.text-to-ui/build');
+  const restored = [];
+  if (!fs.existsSync(stashDir)) return restored;
+  for (const name of BUILD_INTERMEDIATES) {
+    const from = path.join(stashDir, name);
+    const to = path.join(projectDir, name);
+    if (!fs.existsSync(from) || fs.existsSync(to)) continue;
+    fs.renameSync(from, to);
+    restored.push(name);
+  }
+  return restored;
+}
+
 function exportPreview(){
  const readIf=name=>fs.existsSync(path.join(project,name))?read(path.join(project,name)):{};
  const input=readIf('page-input.json'),blueprint=readIf('page-blueprint.json'),bindings=readIf('page-bindings.json');
@@ -32,8 +78,13 @@ function exportPreview(){
   exportOffline(project,{title,format:'project'});
  }
  const report=exportOffline(project,{title,output,format,includeSources:!args.includes('--no-sources')});
+ const managedProject=format==='project'&&hasProjectPreviewHost(fs.readFileSync(path.join(project,htmlEntry),'utf8'));
+ const deliveryReport=managedProject&&report.sourceDigests
+  ? {...report,sourceDigests:Object.fromEntries(Object.entries(report.sourceDigests).filter(([rel])=>!isBuildIntermediate(rel)))}
+  : report;
  json(path.join(project,'.text-to-ui/offline-preview.json'),report);
- markDelivery(project,'ready',report);
+ markDelivery(project,'ready',deliveryReport);
+ if(managedProject&&!args.includes('--keep-intermediates'))stashBuildIntermediates(project);
  const {files,sourceDigests,...summary}=report;
  return {...summary,htmlPath:path.resolve(project,report.output),...(files?{fileCount:Object.keys(files).length}: {})};
 }
@@ -94,7 +145,8 @@ function placeNavigationGroup(group, rendered, bindings, mode, slots) {
 function previousLayout(state,pageId){
  const saved=path.join(state,'layout-selection.json');
  if(fs.existsSync(saved))return read(saved);
- const files=[path.join(state,'context-packet.json'),path.join(state,'compiled/page-blueprint.json'),path.join(project,'titlebar-scene.json'),path.join(project,'html-page-manifest.json')];
+ const pick=name=>fs.existsSync(path.join(project,name))?path.join(project,name):path.join(state,'build',name);
+ const files=[path.join(state,'context-packet.json'),path.join(state,'compiled/page-blueprint.json'),pick('titlebar-scene.json'),pick('html-page-manifest.json')];
  if(!files.every(file=>fs.existsSync(file)))return null;
  const [context,blueprint,scene,manifest]=files.map(read);
  if(blueprint.id!==pageId||context.layout?.id!==scene.pattern?.id||!context.route?.id)return null;
@@ -384,6 +436,11 @@ try{
  if(args.includes('--low-level')){if(args.includes('--revision'))throw Error('--revision is for page-input projects');if(command==='compile')throw Error('Low-level mode uses existing inputs directly');if(fs.existsSync(path.join(project,'.text-to-ui/input-mode.json'))&&read(path.join(project,'.text-to-ui/input-mode.json')).mode==='consumer')throw Error('INPUT_MODE_CONFLICT');const task=value('--task');if(!task)throw Error('--low-level requires --task');run('generate-compliant-page.mjs',['--project',project,'--repo',ROOT,'--skill-root',ROOT,'--task',task,...(value('--pattern')?['--pattern',value('--pattern')]:[])]);}
  else {const c=compile();layoutSelection=c.layoutSelection;if(command==='compile'){console.log(JSON.stringify({ok:true,skill:'text-to-ui-html-new',pattern:c.pattern,navigationMode:c.navigationMode,compiled:'.text-to-ui/compiled'}));process.exit(0);}run('generate-compliant-page.mjs',[...c.common,'--project',project,'--blueprint',path.join(c.expanded,'page-blueprint.json'),'--content-recipes',path.join(c.expanded,'page-content-recipes.json'),'--bindings',path.join(c.expanded,'page-bindings.json'),'--page-css',path.join(project,'styles/page-composition.css')]);}
  const report=exportPreview();if(layoutSelection)json(path.join(project,'.text-to-ui/layout-selection.json'),layoutSelection);json(path.join(project,'.text-to-ui/skill.json'),{name:'text-to-ui-html-new',version:'0.1.1'});console.log(JSON.stringify({ok:true,...report}));
- }else if(command==='export'){markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);console.log(JSON.stringify({ok:true,...exportPreview()}));}
+ }else if(command==='export'){
+  markDelivery(project,'building');assertSingleEntry(project);verifyProjectLocales(project);
+  const restored=restoreBuildIntermediates(project);
+  try{console.log(JSON.stringify({ok:true,...exportPreview()}));}
+  finally{if(restored.length)stashBuildIntermediates(project);}
+ }
  else console.log('page.mjs init --name <slug> [--artifact-folder <dir> | --project-dir <dir>] [--input <page-input.json>] [--i18n] | add-page --project <dir> --page <slug> [--label <name>] [--icon <alias>] | add-custom-asset --project <dir> --id <slug> --name <label> --reason <text> [--category block-candidate|variant-gap|business-only] [--query <text>] [--based-on <a,b>] [--page <slug>] [--owner <name>] | build --project <dir> [--revision] | check --project <dir> | package --project <dir> [--out <dir>] | entry --project <dir> | compile --project <dir> | generate --low-level --project <dir> --task <task> | export --project <dir> [--format project|multi-file|single-file] [--out <path>]');
 }catch(e){if(['generate','export'].includes(command)){try{markDelivery(project,'failed',null,e.message);}catch{}}console.error(e.message);if(/RUNTIME_RESOURCE_LOAD|EXTERNAL_RESOURCE/.test(e.message))console.error('下一步：离线交付不支持真实服务调用；明确原型演示与服务接入边界，不另写整页 HTML 绕过。');else if(/UNKNOWN_COMPOSITION|unsupported kind|bypasses the component|module requires/.test(e.message))console.error('下一步：先查询公开接口；若缺少业务编排，使用 business-module.mjs init 在现有分组内扩展，再重新生成同一项目。');process.exitCode=1;}

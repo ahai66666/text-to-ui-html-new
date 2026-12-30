@@ -93,7 +93,7 @@ test('disclosure text slots survive the complete consumer generation pipeline',t
  input.id='disclosure-slots';input.groups[1].children=[{id:'disclosure',use:'accordion',options:{contentId:'real-panel'},slots:{label:'业务分组',content:'业务内容 & 详情'},behavior:'disclose'}];
  input.interactions=[input.interactions[0],{id:'disclose',kind:'component-native',triggers:['disclosure'],outcome:'展开业务内容'}];
  fs.writeFileSync(path.join(dir,'page-input.json'),JSON.stringify(input));const response=run('page.mjs',['generate','--project',dir]);assert.equal(response.status,0,response.stderr);
- const rendered=fs.readFileSync(path.join(dir,'generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.readdirSync(dir).some(f=>/^index\.[a-z0-9-]+\.html$/.test(f)));
+ const rendered=fs.readFileSync(path.join(dir,'.text-to-ui/build/generated-page.js'),'utf8');assert.match(rendered,/业务分组/);assert.match(rendered,/业务内容 &amp; 详情/);assert(fs.readdirSync(dir).some(f=>/^index\.[a-z0-9-]+\.html$/.test(f)));
 });
 
 test('explicit Pattern B Titlebar owns the detail action and replaces the structural default', t => {
@@ -111,7 +111,7 @@ test('explicit Pattern B Titlebar owns the detail action and replaces the struct
  fs.writeFileSync(path.join(dir, 'page-input.json'), JSON.stringify(input));
  const response = run('page.mjs', ['generate', '--project', dir]);
  assert.equal(response.status, 0, response.stderr);
- const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'html-page-manifest.json')));
+ const manifest = JSON.parse(fs.readFileSync(path.join(dir, '.text-to-ui/build/html-page-manifest.json')));
  const detail = manifest.registered.filter(binding => binding.slot === 'main-detail-title');
  assert.deepEqual(detail.map(binding => binding.id), ['detail-title']);
  assert.deepEqual(detail[0].actionBehaviors, {inspect: 'inspect-record'});
